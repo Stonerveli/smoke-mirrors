@@ -258,6 +258,7 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
   <button data-go="reflib"><span class="ic"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z'/><path d='M8 7h7M8 11h7'/></svg></span>References</button>
   <button data-go="croom2"><span class="ic"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'/><circle cx='5' cy='6' r='2'/><circle cx='19' cy='6' r='2'/><circle cx='5' cy='18' r='2'/><circle cx='19' cy='18' r='2'/><path d='M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3'/></svg></span>Creative Room</button>
   <button data-go="art2"><span class="ic"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><circle cx='9' cy='9.5' r='1.2'/><circle cx='15' cy='9.5' r='1.2'/><circle cx='9.5' cy='15' r='1.2'/><path d='M12 21a3 3 0 010-6'/></svg></span>Art Dir</button>
+  <button data-go="moves"><span class="ic"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='4.5' r='2'/><path d='M12 6.5v6l-3 8M12 12.5l3 8'/><path d='M6 9l6 1.5L18 9'/></svg></span>Movement</button>
   <button data-go="spec"><span class="ic"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M3 12h18'/><circle cx='12' cy='12' r='3'/><circle cx='12' cy='4' r='1.5'/><circle cx='20' cy='12' r='1.5'/><circle cx='12' cy='20' r='1.5'/><circle cx='4' cy='12' r='1.5'/></svg></span>Specialty</button>
   <button data-go="master"><span class="ic"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6h16M4 12h16M4 18h10'/><path d='M18 15l3 3-3 3'/></svg></span>Compile</button>
   <button data-go="songvid"><span class="ic"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M10 9l5 3-5 3z'/></svg></span>Lip-Sync</button>
@@ -937,6 +938,7 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 <section class="view" id="view-reflib"><div class="wrap" id="refLibBody"></div></section>
 <section class="view" id="view-croom2"><div class="wrap" id="croom2Body"></div></section>
 <section class="view" id="view-art2"><div class="wrap" id="art2Body"></div></section>
+<section class="view" id="view-moves"><div class="wrap" id="movesBody"></div></section>
 <section class="view" id="view-spec"><div class="wrap" id="specBody"></div></section>
 <section class="view" id="view-master"><div class="wrap" id="masterBody"></div></section>
 <section class="view" id="view-fight"><div class="wrap" id="fightBody"></div><div class="row" style="margin-top:10px;padding:0 2px"><button class="btn ghost sm" id="fightSaveProjBtn" style="flex:0">+ Save to drop</button></div></section>
@@ -1339,7 +1341,7 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
   <label class="fld" style="margin-top:14px">Restore from backup (replaces everything)</label>
   <input type="file" accept=".json,application/json" onchange="bkImport(this)">
 </div>
-<div class="appfooter">Smoke &amp; Mirrors v11.10 · Stoneralia Studio · runs on <a href="https://fal.ai" target="_blank">fal</a></div>
+<div class="appfooter">Smoke &amp; Mirrors v11.20 · Stoneralia Studio · runs on <a href="https://fal.ai" target="_blank">fal</a></div>
 </section>
 </main>
 </div></div>
@@ -1493,7 +1495,7 @@ const blank={
   apiKey:"",llmModel:"google/gemini-2.5-flash",llmProvider:"fal",openaiKey:"",openaiModel:"gpt-4o-mini",taskBrains:{lyrics:"fal:anthropic/claude-sonnet-4.5",suno:"openai:gpt-5.6-luna",storyboard:"openai:gpt-5.6-sol",ideas:"fal:anthropic/claude-sonnet-4.5",continuity:"fal:anthropic/claude-sonnet-4.5"},station:"image",
   picked:{image:"fal-ai/nano-banana-2",edit:"fal-ai/nano-banana-2/edit",video:"bytedance/seedance-2.5/reference-to-video",audio:"fal-ai/elevenlabs/sound-effects"},
   stash:[],story:{title:"",body:""},shots:[],reel:[],timeline:[],
-  board:{script:"",grade:"auto",grid:"3x3",style:"frames",charRefs:[],adjust:[],lastUrl:""},imgRes:"1K",rhythm:null,intensity:null,conseq:null,camFav:[],camUI:null,story2:null,action:null,creatures:null,refLib:null,croom2:null,refNotes:null,refPick:null,refPickOpen:"",refNameMode:"text",styleCand:null,art:null,stylelock:null,spec:null,specUI:null,master:null,fight:{framework:"12",sheetKey:"duel",hero:"",villain:"",extras:[{c:"",side:"auto"},{c:"",side:"auto"},{c:"",side:"auto"},{c:"",side:"auto"}],loc:"",locCustom:"",angle:"auto",grade:"auto",film:"auto",emo:"",discipline:"auto",styleRefs:"",ftype:"auto",archetype:"auto",scenario:"auto",camstruct:"auto",tone:"auto",envuse:"auto",beatEdits:{}},
+  board:{script:"",grade:"auto",grid:"3x3",style:"frames",charRefs:[],adjust:[],lastUrl:""},imgRes:"1K",rhythm:null,intensity:null,conseq:null,camFav:[],camUI:null,story2:null,action:null,creatures:null,refLib:null,croom2:null,refNotes:null,refPick:null,refPickOpen:"",refNameMode:"text",styleCand:null,mxPick:null,mxUI:null,proof:null,imgZoom:"",art:null,stylelock:null,spec:null,specUI:null,master:null,fight:{framework:"12",sheetKey:"duel",hero:"",villain:"",extras:[{c:"",side:"auto"},{c:"",side:"auto"},{c:"",side:"auto"},{c:"",side:"auto"}],loc:"",locCustom:"",angle:"auto",grade:"auto",film:"auto",emo:"",discipline:"auto",styleRefs:"",ftype:"auto",archetype:"auto",scenario:"auto",camstruct:"auto",tone:"auto",envuse:"auto",beatEdits:{}},
   stashFilter:"All",
   cast:[],sets:[],castInit:false,customGenres:[],sunoProjects:[],sunoDraft:{preset:"",creator:"Auto / Recommend",use:"Standalone Single"},sunoAdv:{},sunoUserPresets:[],sunoStruct:[],csb:{cat:"Auto / Recommend",mode:"Auto / Recommend",use:"Auto",format:"Auto",panels:"Auto",runtime:"Auto",aspect:"Auto",treatment:"Auto",camera:"Auto",dialogue:"Auto",audio:"Auto",ending:"Auto",chieff:"Auto",title:"",logline:"",concept:"",beats:"",avoid:"",styleRefs:"",castIds:[],setId:"",tempLoc:"",projects:[]},episodes:[],currentEp:null,castFilter:"All",lawIndex:0,chieffSightings:0,ctSeason:"hidden",ctHidden:false,ctLead:"",ctMechanic:"",ctMode:"side",comics:[],curComic:null,comicKind:"strip3",comicLook:"toon",comicLead:"",comicSet:"",comicMechanic:"",comicIdea3:{setup:"",problem:"",twist:""},comicKind:"",comicCharRefs:[],comicMode:"silent",vo:{script:"",voice:"",speed:1,pitch:0,format:"mp3",lastUrl:"",lastName:"",lastDur:0},vibe:{mode:"describe",tool:"auto",input:"",json:"",lib:[]},run:{lane:"comic",day:"",steps:{},streak:0,lastDone:"",platform:"ig",cap:null},socials:{accounts:[],log:[]},wardrobeLock:true,noMusic:true,recipes:[],mv:null,rp:null,brand:{avatars:[],out:null},loras:[],activeLora:"",loraOn:false,slang:[],roaches:[],daily:{log:[],last:null},networks:[],netMig:0,ads:[],adWardrobe:[],allowExtras:true,cine:{render:"stoneralia_animated",pace:"balanced",model:"seedance25"},sketch:{mode:"ensemble",phil:null,type:"",length:"short",output:"game",obs:"",cast:[],setId:"",last:""},comedy:{family:"",dna:[],mix:null,output:"premise",brief:"",cast:[],setId:"",last:""},sitcom:{engine:"",writers:[],era:"general",format:"neighborhood",mode:"multi",broadcast:"original",audience:"on",output:"scene",cast:[],setId:"",situation:"",last:""},rcStyle:{id:"",name:"",n:0},tpl:{mode:"photoreal",open:"",cast:[],setId:"",vars:{},out:""},templates:[],vlog:{writers:[],type:"day",era:"modern",cam:"mixed",engine:"classic",edit:"natural",output:"short",cast:[],holder:"",setId:"",situation:"",last:""},datasets:[],dsActive:"",
   projects:[],activeProject:"",navGroup:"create",songvid:{mode:"perform",lastUrl:"",lastName:""},canon:{notes:""},assetFilter:"all",frDismissed:false,
@@ -1988,7 +1990,7 @@ const VIEW_GROUP={
   /* CREATE — where you start */
   chief:"create",run:"create",studio:"create",vibe:"create",
   /* WRITE — develop the idea */
-  story:"write",episodes:"write",comedy:"write",sketch:"write",talent:"write",sitcom:"write",vlog:"write",fight:"write",story2:"write",action:"write",creature:"universe",reflib:"universe",croom2:"create",art2:"visual",spec:"visual",master:"create",
+  story:"write",episodes:"write",comedy:"write",sketch:"write",talent:"write",sitcom:"write",vlog:"write",fight:"write",story2:"write",action:"write",creature:"universe",reflib:"universe",croom2:"create",art2:"visual",spec:"visual",master:"create",moves:"write",
   /* VISUALIZE — turn writing into pictures */
   board:"visual",csb:"visual",scenes:"visual",comics:"visual",cloudtoons:"visual",songvid:"visual",camera:"visual",intensity:"visual",conseq:"universe",
   /* AUDIO */
@@ -2032,6 +2034,7 @@ function go(name){
   if(name==="talent")renderTalent();
   try{apbMount();}catch(e){}
   try{if(name==="run"){var _f=DropStore.read();if(_f)S.dropRun=_f;}}catch(e){}
+  try{if(name==="art2"&&typeof scReconcile==="function")scReconcile();}catch(e){}
   try{if(MODE_CFG[name])modeRender(name);}catch(e){}
   try{if(VIEW_GROUP[name]==="create"&&name!=="chief")recTouch("station",name,navLabel(name)||name,name);}catch(e){}
   if(name==="templates")renderTemplates();
@@ -2054,6 +2057,7 @@ function go(name){
   if(name==="reflib")renderRefLib();
   if(name==="croom2")renderCRoom2();
   if(name==="art2")renderArt2();
+  if(name==="moves")renderMoves();
   if(name==="spec")renderSpec();
   if(name==="master")renderMaster();
   if(name==="vibe")renderVibe();
@@ -4978,7 +4982,8 @@ function rhyCompile(){
   try{if(typeof artLaw==="function")body+=artLaw();}catch(e){}
   try{if(typeof lk2Law==="function")body+=lk2Law();}catch(e){}
   try{if(typeof specLaw==="function")body+=specLaw();}catch(e){}
-  try{if(/impact|fight|strike/.test(s.channel)&&typeof actionDoctrine==="function")body+=actionDoctrine();}catch(e){}
+  try{if(/impact|fight|strike|move|evade/.test(s.channel)&&typeof actionDoctrine==="function")body+=actionDoctrine();}catch(e){}
+  try{if(/impact|fight|strike|move|evade/.test(s.channel)&&typeof mxLaw==="function"){var _ml=mxLaw();if(_ml)body+=_ml;}}catch(e){}
   if(ad&&ad.notes)body+=" "+ad.notes;
   out.push(body);
  });
@@ -5968,7 +5973,9 @@ function renderAction(){
  if(A.tab==="arts"||!A.tab)maPaint();
 }
 function act2FullLaw(){
- return refCraftLaw(refPickList("action"),"action choreography","picture")+actionDoctrine();
+ var s=refCraftLaw(refPickList("action"),"action choreography","picture")+actionDoctrine();
+ try{if(typeof mxLaw==="function")s+=mxLaw();}catch(e){}
+ return s;
 }
 function renderActionSoft(){/* sliders update state without rebuilding the DOM under the finger */}
 function maPaint(){
@@ -6859,19 +6866,17 @@ function renderArt2(){
   '<input id="scDesc" placeholder="1986 TV anime Chieff on the stoop, sodium key, heavy grain">'+
   '<label class="fld">What it is</label>'+
   '<select id="scOrigin">'+REF_ORIGIN.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join("")+'</select>'+
-  '<label class="fld">Link or file name (optional)</label><input id="scUrl" placeholder="where the image lives">'+
-  '<button class="btn green sm" style="margin-top:8px" onclick="scAdd()">Add candidate</button>'+
+  '<label class="fld">Source link (optional)</label><input id="scUrl" placeholder="where the image lives">'+
+  '<label class="fld">The image itself</label><input type="file" accept="image/*" id="scFile">'+
+  '<div class="hint" style="text-transform:none;letter-spacing:0">An image is required before a candidate can be approved - a description alone cannot be handed to a model as a reference.</div>'+
+  '<button class="btn green sm" style="margin-top:8px" onclick="scAdd2()">Add candidate</button>'+
   (SC.list.length?('<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:8px">'+SC.list.length+' on file &middot; '+
     SC.list.filter(function(c){return c.approved;}).length+' approved &middot; '+
     SC.list.filter(function(c){return c.origin==="historical";}).length+' historical</div>'):"")+
   '</div>');
- if(cmp.length>1)H.push('<div class="card gold"><h3 style="margin:0 0 4px">Comparing '+cmp.length+'</h3>'+
-  cmp.map(function(c){return '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)">'+
-   '<b>'+esc(c.desc)+'</b><div class="hint" style="text-transform:none;letter-spacing:0;margin:0">'+
-   (c.origin==="original"?"original":"historical")+(c.refs&&c.refs.length?(' &middot; made with '+esc(refTitles(c.refs).join(" + "))):"")+'</div></div>';}).join("")+
-  '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px">Pick the one that looks like the show, approve it, and every later shot inherits it.</div></div>');
+ H.push(scCompareHTML());
  if(SC.list.length)H.push('<div class="card" style="padding:8px"><h3 style="margin:0 0 4px;padding:0 4px">Candidates</h3>'+
-  SC.list.slice().reverse().map(function(c){return scCandidateCard(c,true);}).join("")+'</div>');
+  SC.list.slice().reverse().map(function(c){return scCandidateCard2(c,true);}).join("")+'</div>');
  H.push('<div class="card"><h3 style="margin:0 0 4px">Animation styles <span class="hint" style="margin:0">'+ART_ANIM.length+'</span></h3>'+
   '<div style="max-height:300px;overflow:auto">'+ART_ANIM.map(function(a){
    return '<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)">'+
@@ -6936,7 +6941,7 @@ function lk2Rename(level,v){
 function lk2Open(level){var L=lk2State();L.editing=(L.editing===level)?"":level;save();renderArt2();}
 function art2FullLaw(){
  var ids=refPickList("art");
- return refCraftLaw(ids,"art direction","picture")+artLaw()+lk2Law()+scLaw();
+ return refCraftLaw(ids,"art direction","picture")+artLaw()+lk2Law()+scLaw2();
 }
 function art2SaveArt(){
  var ids=refPickList("art");
@@ -7069,7 +7074,8 @@ var MASTER_ORDER=[
     if(ids.length)out+=refCraftLaw(ids,b[1],tgt);});
    return out;}],
  ["art","Art direction",function(){return (typeof artLaw==="function")?artLaw():"";}],
- ["cand","Style candidates",function(){return (typeof scLaw==="function")?scLaw():"";}],
+ ["cand","Style candidates",function(){return (typeof scLaw2==="function")?scLaw2():"";}],
+ ["moves","Movement",function(){return (typeof mxLaw==="function")?mxLaw():"";}],
  ["lock","Style lock",function(){return (typeof lk2Law==="function")?lk2Law():"";}],
  ["camera","Camera and timing",function(){
    var c=(S.master&&S.master.cam)||"",t=(S.master&&S.master.tmp)||"";
@@ -7094,6 +7100,57 @@ var MASTER_ORDER=[
 ];
 function masterState(){S.master=S.master||{brief:"",shot:"",model:"",cam:"",tmp:"",cast:[],creatures:[],
  off:{},last:"",qc:[]};return S.master;}
+
+/* ---- PROJECT ISOLATION ------------------------------------------------------
+   The Next Generation modules keep their settings per production, so switching
+   project cannot leak one production's look, references or continuity into
+   another. The live keys stay where every module already reads them; a snapshot
+   per project is parked in S.projCreative and swapped on switch. ------------ */
+var PROJ_CREATIVE_KEYS=["art","stylelock","styleCand","croom2","story2","spec","refPick",
+ "refNameMode","mxPick","conseq","creatures","action","intensity","rhythm","master","camFav"];
+function projCreativeSnapshot(){
+ var out={};
+ PROJ_CREATIVE_KEYS.forEach(function(k){out[k]=(S[k]===undefined)?null:S[k];});
+ return out;
+}
+function projCreativeStash(pid){
+ if(!pid)return;
+ S.projCreative=S.projCreative||{};
+ S.projCreative[pid]=projCreativeSnapshot();
+}
+function projCreativeLoad(pid){
+ S.projCreative=S.projCreative||{};
+ var snap=S.projCreative[pid];
+ if(!snap){PROJ_CREATIVE_KEYS.forEach(function(k){S[k]=(k==="refNameMode")?"text":null;});return false;}
+ PROJ_CREATIVE_KEYS.forEach(function(k){S[k]=(snap[k]===undefined)?null:snap[k];});
+ return true;
+}
+/* called when the active production changes */
+function projCreativeSwitch(fromId,toId){
+ if(fromId===toId)return;
+ if(fromId)projCreativeStash(fromId);
+ projCreativeLoad(toId);
+ /* the switch owns the active id, so the two cannot drift out of step and make
+    the isolation audit report a desync as if it were a leak */
+ S.activeProject=toId||"";
+ if(typeof scReconcile==="function")try{scReconcile();}catch(e){}
+ save();
+}
+/* does anything belonging to another production leak into this one? */
+function projIsolationAudit(){
+ var cur=S.activeProject||"",store=S.projCreative||{},issues=[];
+ var others=Object.keys(store).filter(function(k){return k!==cur;});
+ if(!cur&&others.length)issues.push("No active production is selected, but "+others.length+
+  " production"+(others.length===1?" has":"s have")+" creative settings parked. Pick a production before compiling.");
+ /* a snapshot that is byte-identical to the live state under a DIFFERENT id means
+    a switch did not actually swap */
+ var live=JSON.stringify(projCreativeSnapshot());
+ others.forEach(function(k){
+  if(JSON.stringify(store[k])===live&&live!=="{}")
+   issues.push("The settings now live are identical to those parked for another production. Switch production once to resynchronise.");
+ });
+ return {active:cur,tracked:Object.keys(store).length,issues:issues};
+}
 function masterOff(k){var M=masterState();M.off[k]=M.off[k]?0:1;save();renderMaster();}
 function masterPick(list,id){var M=masterState();M[list]=M[list]||[];
  var i=M[list].indexOf(id);if(i<0)M[list].push(id);else M[list].splice(i,1);save();renderMaster();}
@@ -7131,6 +7188,31 @@ function masterQC(){
   if(uu.length&&refNameMode()==="all"&&refIsPicture(M.model))
    f.push({sev:"major",msg:"References - name policy is 'named in every prompt' and the target is a picture model. Naming a living creator to a picture model tends to return their actual characters and frames. Watch the output closely on anything commercial."});
  }
+ /* visual references: approved images and adapter capacity */
+ if(typeof scApprovedAssets==="function"&&typeof scAdapterPlan==="function"){
+  var plan=scAdapterPlan(M.model);
+  if(plan.overflow)f.push({sev:"minor",msg:"Style Lock - "+plan.assets.length+" approved reference image"+(plan.assets.length===1?"":"s")+
+   " but "+plan.label+" accepts "+plan.cap+". The extra "+plan.overflow+" will be described, not attached."});
+  var cands=(S.styleCand&&S.styleCand.list)||[];
+  var noImg=cands.filter(function(c){return c.origin==="original"&&!imgIsReal(c.img);});
+  if(noImg.length)f.push({sev:"minor",msg:"Style candidates - "+noImg.length+" original candidate"+(noImg.length===1?" has":"s have")+
+   " no image attached, so "+(noImg.length===1?"it":"they")+" cannot be approved as a visual reference."});
+ }
+ /* project isolation */
+ if(typeof projIsolationAudit==="function"){
+  var iso=projIsolationAudit();
+  iso.issues.forEach(function(x){f.push({sev:"major",msg:"Production isolation - "+x});});
+ }
+ /* movement eligibility against Combat DNA */
+ if(typeof mxPicked==="function"&&typeof mxEligible==="function"){
+  (M.cast||[]).forEach(function(cid){
+   var c=(S.cast||[]).filter(function(x){return x.id===cid;})[0],nm=c?c.name:cid;
+   mxPicked().forEach(function(mid){
+    var e=mxEligible(cid,mid);
+    if(!e.ok)f.push({sev:"major",msg:"Movement - "+nm+" cannot perform this: "+e.why});
+   });
+  });
+ }
  /* intensity vs provider */
  if(typeof INT_CONTROLS!=="undefined"&&typeof intCapped==="function"){
   var capped=INT_CONTROLS.filter(function(c){return intCapped(c[0]);});
@@ -7154,7 +7236,17 @@ function masterCompile(){
     the name policy is - transparency does not depend on the prompt setting */
  var allRefIds=["art","story","action"].reduce(function(a,b){return a.concat(refPickList(b));},[]);
  var seenR={},uniqR=allRefIds.filter(function(i){if(seenR[i])return false;seenR[i]=1;return true;});
- if(uniqR.length)parts.push("REFERENCE CREDIT (for your records; the direction below is original): "+refTitles(uniqR).join(" + ")+".");
+ /* The credit block is part of the payload, so the naming policy governs it too.
+    Under "names in the app only" NOTHING named reaches a provider; the credit is
+    still recorded in the artifact metadata and shown in the interface. */
+ M.creditShown=false;
+ if(uniqR.length){
+  var _mode=refNameMode(),_dest=refTarget(M.model);
+  if(_mode==="all"||(_mode==="text"&&_dest==="text")){
+   parts.push("REFERENCE CREDIT (for your records; the direction below is original): "+refTitles(uniqR).join(" + ")+".");
+   M.creditShown=true;
+  }
+ }
  parts.push("SHOT: "+(M.shot||"(not described)")+".");
  MASTER_ORDER.forEach(function(row){
   if(M.off[row[0]])return;
@@ -7243,6 +7335,22 @@ function renderMaster(){
    return '<div class="hint" style="text-transform:none;letter-spacing:0;color:'+col+'"><b>'+x.sev.toUpperCase()+'</b> &middot; '+esc(x.msg)+'</div>';}).join("")+
   '</div>');
  else H.push('<div class="card"><div class="hint" style="text-transform:none;letter-spacing:0;color:#9ac6a0">Quality control: nothing to flag.</div></div>');
+ var _rids=["art","story","action"].reduce(function(a,b){return a.concat(refPickList(b));},[]);
+ var _sr={},_uq=_rids.filter(function(i){if(_sr[i])return false;_sr[i]=1;return true;});
+ if(_uq.length){
+  var _mode=refNameMode(),_dest=refTarget(M.model),_inPayload=(_mode==="all"||(_mode==="text"&&_dest==="text"));
+  H.push('<div class="card"><h3 style="margin:0 0 4px">Reference credit</h3>'+
+   '<div class="hint" style="text-transform:none;letter-spacing:0">'+
+    refTitles(_uq).map(function(x){return "&middot; "+esc(x);}).join("<br>")+'</div>'+
+   '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px;color:'+(_inPayload?"#e0b46a":"#9ac6a0")+'">'+
+    (_inPayload
+      ? "These names are travelling in the prompt as well. Watch the output on anything commercial."
+      : "These names stay here and in the saved artifact. The prompt carries the craft without them.")+
+   '</div>'+
+   '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:2px">Policy: '+
+    esc((REF_NAMEMODE.filter(function(m){return m[0]===_mode;})[0]||REF_NAMEMODE[0])[1])+
+    ' &middot; destination: '+esc(_dest)+'. Change the policy in References.</div></div>');
+ }
  H.push('<div class="card"><div class="row"><button class="btn green" onclick="masterCompile()">Compile this shot</button>'+
   '<button class="btn ghost sm" onclick="masterSaveArt()">Save to Registry</button></div>'+
   '<textarea id="masterOut" rows="14" readonly style="margin-top:8px">'+esc(M.last||"")+'</textarea>'+
@@ -7469,18 +7577,8 @@ function refPickerHTML(bucket,label){
 /* ---- STYLE CANDIDATES: preview, compare, combine and approve original
         artwork before it becomes the production's Style Lock reference ---- */
 function scState(){S.styleCand=S.styleCand||{list:[],compare:[]};return S.styleCand;}
-function scAdd(){
- var d=((($("scDesc")||{}).value)||"").trim();
- if(!d){toast("Describe the candidate first",1);return;}
- var C=scState();
- C.list.push({id:"SC-"+uid(),desc:d,origin:((($("scOrigin")||{}).value)||"original"),
-  url:((($("scUrl")||{}).value)||"").trim(),refs:refPickList("art").slice(),
-  approved:0,ts:Date.now()});
- save();if($("scDesc"))$("scDesc").value="";if($("scUrl"))$("scUrl").value="";
- renderArt2();toast("Candidate added");
-}
-function scDel(id){var C=scState();C.list=C.list.filter(function(x){return x.id!==id;});
- C.compare=C.compare.filter(function(x){return x!==id;});save();renderArt2();}
+
+
 function scCompare(id){
  var C=scState(),i=C.compare.indexOf(id);
  if(i<0){if(C.compare.length>=3){toast("Three at a time is the limit",1);return;}C.compare.push(id);}
@@ -7488,51 +7586,10 @@ function scCompare(id){
  save();renderArt2();
 }
 function scGet(id){var C=scState(),i;for(i=0;i<C.list.length;i++)if(C.list[i].id===id)return C.list[i];return null;}
-function scApprove(id,level,name){
- var c=scGet(id);if(!c)return;
- if(c.origin!=="original"){
-  toast("Historical references cannot become a Style Lock reference",1);return;}
- c.approved=1;
- if(typeof lk2Get==="function"){
-  var lv=level||"production",nm=(name!==undefined)?name:((S.stylelock&&S.stylelock.active&&S.stylelock.active[lv])||"default");
-  var e=lk2Get(lv,nm),prev=e.refs||"";
-  e.refs=(prev?prev+" | ":"")+"APPROVED ORIGINAL: "+c.desc;
-  if(typeof lk2Active==="function"&&(!S.stylelock.active||S.stylelock.active[lv]===undefined))lk2Active(lv,nm);
- }
- save();renderArt2();toast("Approved and registered as a Style Lock reference");
-}
-function scUnapprove(id){var c=scGet(id);if(c){c.approved=0;save();renderArt2();}}
-/* provenance law: the model must never be handed a historical reference to copy */
-function scLaw(){
- var C=scState(),app=C.list.filter(function(c){return c.approved&&c.origin==="original";});
- var hist=C.list.filter(function(c){return c.origin==="historical";});
- var s="";
- if(app.length)s+=" APPROVED ORIGINAL STYLE REFERENCE - match these, which are original S&M artwork already approved by the founder: "+
-  app.map(function(c){return c.desc;}).join("; ")+".";
- if(hist.length)s+=" HISTORICAL REFERENCES ON FILE ("+hist.length+") are recorded for study and comparison only."+
-  " They are other people's existing work: they are NOT style targets, they are never to be matched or reproduced,"+
-  " and nothing about them is to be carried into this image.";
- return s;
-}
-function scCandidateCard(c,showCompare){
- var or=REF_ORIGIN.filter(function(o){return o[0]===c.origin;})[0]||REF_ORIGIN[0];
- var inC=scState().compare.indexOf(c.id)>-1;
- return '<div class="card" style="padding:10px;border-color:'+(c.approved?"rgba(140,210,160,.5)":"rgba(255,255,255,.08)")+'">'+
-  '<div class="row" style="justify-content:space-between;align-items:flex-start">'+
-   '<div><b>'+esc(c.desc.slice(0,70))+'</b>'+
-   '<div class="hint" style="text-transform:none;letter-spacing:0;margin:0;color:'+(c.origin==="original"?"#9ac6a0":"#e0b46a")+'">'+or[1]+(c.approved?' &middot; APPROVED':'')+'</div></div>'+
-   '<button class="btn ghost sm" style="padding:1px 8px" onclick="scDel(&quot;'+c.id+'&quot;)">&times;</button></div>'+
-  (c.url?'<div class="hint" style="text-transform:none;letter-spacing:0;word-break:break-all">'+esc(c.url)+'</div>':"")+
-  (c.refs&&c.refs.length?'<div class="hint" style="text-transform:none;letter-spacing:0">made with: '+esc(refTitles(c.refs).join(" + "))+'</div>':"")+
-  '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:2px">'+esc(or[2])+'</div>'+
-  '<div class="row" style="margin-top:6px;flex-wrap:wrap">'+
-   (showCompare?'<button class="btn '+(inC?"green":"ghost")+' sm" style="padding:1px 8px" onclick="scCompare(&quot;'+c.id+'&quot;)">'+(inC?"comparing":"compare")+'</button>':"")+
-   (c.origin==="original"
-     ?(c.approved?'<button class="btn ghost sm" style="padding:1px 8px" onclick="scUnapprove(&quot;'+c.id+'&quot;)">withdraw approval</button>'
-                 :'<button class="btn green sm" style="padding:1px 8px" onclick="scApprove(&quot;'+c.id+'&quot;)">approve as Style Lock reference</button>')
-     :'<span class="hint" style="margin:0;text-transform:none;letter-spacing:0">historical - cannot be approved</span>')+
-  '</div></div>';
-}
+
+
+
+
 
 /* ---- References room, rebuilt around named selection (founder correction) ---- */
 function refState(){S.refLib=S.refLib||{q:"",disc:"",open:"",by:"creator",era:""};
@@ -7612,18 +7669,822 @@ function refPaint(){
       '<label class="fld">Source</label><input value="'+esc(refNotes(r[0]).source)+'" placeholder="where you checked it" oninput="refSetSource(&quot;'+r[0]+'&quot;,this.value)">'+
       '<label class="fld">Founder notes</label><input value="'+esc(refNotes(r[0]).note)+'" placeholder="your own note on this one" oninput="refSetNote(&quot;'+r[0]+'&quot;,this.value)">'+
       '<label class="fld">Attributed examples</label>'+
-      '<div class="hint" style="text-transform:none;letter-spacing:0">Record what you have looked at, and mark what it is. Historical references stay for study; only original S&amp;M artwork can ever become a Style Lock reference.</div>'+
-      ((refNotes(r[0]).examples||[]).length?('<div style="margin-top:4px">'+refNotes(r[0]).examples.map(function(x){
-        return '<div class="row" style="justify-content:space-between;align-items:center;padding:2px 0">'+
-         '<span class="hint" style="margin:0;text-transform:none;letter-spacing:0;color:'+(x.origin==="original"?"#9ac6a0":"#e0b46a")+'">'+
-         (x.origin==="original"?"original":"historical")+': '+esc(x.desc)+'</span>'+
-         '<button class="btn ghost sm" style="padding:0 6px" onclick="refDelExample(&quot;'+r[0]+'&quot;,&quot;'+x.id+'&quot;)">&times;</button></div>';}).join("")+'</div>'):"")+
-      '<div class="row" style="margin-top:4px"><input id="refEx_'+r[0]+'" placeholder="describe it" style="flex:1">'+
-       '<select id="refExO_'+r[0]+'" style="flex:0 0 auto">'+REF_ORIGIN.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+'</select>'+
-       '<button class="btn green sm" onclick="refAddExample(&quot;'+r[0]+'&quot;)">add</button></div>'+
+      refExampleHTML(r[0])+
       '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px;color:#9ac6a0"><b>Compiles as:</b> '+
        esc((refCraftLaw([r[0]],"",refNameMode()==="all"?"text":"picture")||"").trim().slice(0,400))+'...</div>'+
       '</div>'):"")+
+    '</div>';
+  }).join("");
+}
+
+/* ============================================================================
+   PHASE 15.1 — ROSTER RECONCILIATION + REAL IMAGE ASSETS
+   (SM-CREATIVE-REF-LIB contract 3)
+
+   Every creator named in the master specification is now registered. The
+   verified flag is 1 ("checked against a source") ONLY where the credit and
+   year were actually confirmed during this build; everything else stays 0.
+   ========================================================================== */
+var REF_CONTRACT3=3;
+var REF_LIB_ADD=[
+ ["R-61","Tetsuo Hara",["manga","artist"],"1980s","Fist of the North Star; Fist of the Blue Sky",
+  "Muscle, sinew and the physics of a punch that ends a man.",
+  "hyper-rendered musculature with visible tendon and vein; explosive impact frames with debris; stoic hero in a ruined world; clothing destruction as a measure of force; enormous antagonist silhouettes",
+  ["post-apocalyptic","martial arts","shonen"],["duels","finishing blows","wasteland"],["R-11","R-07"],[],1,
+  "Fist of the North Star (1983); Fist of the Blue Sky (2001)","Apocalyptic Muscle Manga"],
+ ["R-62","Hiroaki Samura",["manga"],"1990s-2010s","Blade of the Immortal",
+  "Brush-ink period violence with a draughtsman's patience.",
+  "loose expressive brush line against tight rendering; Edo-period texture; sudden blade violence framed almost casually; characters who are tired rather than heroic; negative space as dread",
+  ["historical","dark action","drama"],["duels","aftermath","travel"],["R-08","R-11"],[],1,
+  "Blade of the Immortal (1993)","Brush-Ink Period Violence"],
+ ["R-63","Yoshiyuki Sadamoto",["artist","manga"],"1990s-2010s","Neon Genesis Evangelion character design; Evangelion manga",
+  "Faces that carry more interior weather than the dialogue does.",
+  "clean economical character line; costume design that reads as uniform rather than fashion; adolescent faces with adult exhaustion; restrained palettes; expression carried in the eyelids",
+  ["sci-fi","drama","mecha"],["character sheets","quiet beats","reveals"],["R-26","R-03"],[],1,
+  "Neon Genesis Evangelion character design (1995); Evangelion manga (1994)","Interior Character Design"],
+ ["R-64","Takashi Okazaki",["manga","artist"],"1990s-2000s","Afro Samurai",
+  "Hip-hop and samurai myth cut together with a scalpel.",
+  "jagged high-contrast ink with deliberate roughness; Black protagonist design centred and cool; streetwear against period dress; stark black-red-white palettes; violence as punctuation",
+  ["action","urban","historical fusion"],["duels","entrances","title cards"],["R-48","R-30"],[],1,
+  "Afro Samurai dojinshi (1998); Afro Samurai anime (2007)","Hip-Hop Samurai Ink"],
+ ["R-65","Mamoru Hosoda",["animdir"],"2000s-2010s","Wolf Children; Summer Wars; The Girl Who Leapt Through Time",
+  "Family logistics treated with the weight of a battle.",
+  "wide flat compositions with deep perspective; extended family as ensemble; the ordinary household rendered in full detail; summer light; digital space drawn as bright abstraction",
+  ["family","sci-fi","drama"],["domestic scenes","gatherings","summer"],["R-21","R-24"],[],1,
+  "The Girl Who Leapt Through Time (2006); Summer Wars (2009); Wolf Children (2012)","Family-Scale Fantasy"],
+ ["R-66","Kunihiko Ikuhara",["animdir"],"1990s-2010s","Revolutionary Girl Utena; Sarazanmai",
+  "Theatre, repetition and symbols you are meant to decode.",
+  "repeated stylised transformation sequences as ritual; stage-theatre staging and silhouette; symbolism foregrounded over plot mechanics; recurring motifs as structure; queer reading built into the form",
+  ["surreal","drama","magical"],["transformations","duels","rituals"],["R-06","R-22"],[],1,
+  "Revolutionary Girl Utena (1997); Sarazanmai (2019)","Theatrical Symbolism"],
+ ["R-67","Mamoru Oshii",["animdir","filmdir"],"1980s-2000s","Ghost in the Shell; Patlabor 2; Angel's Egg",
+  "Long silences, rain, and a question nobody answers.",
+  "extended wordless sequences on architecture and water; philosophy carried by image rather than speech; procedural realism in fantastic settings; dogs, rain and reflective surfaces; deliberate pacing that refuses urgency",
+  ["sci-fi","philosophical","thriller"],["establishing","interrogation","silence"],["R-16","R-26"],["R-28"],1,
+  "Angel's Egg (1985); Patlabor 2 (1993); Ghost in the Shell (1995)","Contemplative Cyberpunk"],
+ ["R-68","Takeshi Koike",["animdir"],"2000s-2010s","Redline; The Animatrix - World Record; Lupin the IIIrd",
+  "Every frame a poster, every motion a smear.",
+  "extreme angular character design with heavy black shapes; smear and streak frames carrying all the speed; impossible perspective; high-contrast limited palettes; motion so stylised it reads as graphic design",
+  ["action","racing","crime"],["chases","impacts","entrances"],["R-33","R-28"],[],1,
+  "The Animatrix - World Record (2003); Redline (2009); Lupin the IIIrd (2014)","Graphic Smear Action"],
+ ["R-69","Will Ferrell",["comedian","performer"],"2000s","Anchorman; Talladega Nights; Step Brothers",
+  "Total commitment to a man with no self-awareness whatsoever.",
+  "absolute sincerity inside an absurd premise; sudden volume as a punchline; physical confidence in the completely wrong direction; improvised digressions held past comfort",
+  ["comedy"],["arguments","escalation","monologues"],["R-40","R-41"],[],0,
+  "Anchorman (2004); Talladega Nights (2006); Step Brothers (2008)","Committed Absurd Lead"],
+ ["R-70","Judd Apatow",["filmdir","screen"],"2000s-2010s","The 40-Year-Old Virgin; Knocked Up; Freaks and Geeks",
+  "Jokes long enough to become character studies.",
+  "improvisational scene length with real emotional stakes underneath; ensembles of friends who insult each other affectionately; raunch sitting next to sincerity; growing-up as the actual subject",
+  ["comedy","drama"],["hangouts","arguments","confessions"],["R-71","R-42"],[],0,
+  "Freaks and Geeks (1999); The 40-Year-Old Virgin (2005); Knocked Up (2007)","Sincere Raunch"],
+ ["R-71","Seth Rogen",["screen","comedian","performer"],"2000s-2010s","Superbad; This Is the End; Pineapple Express",
+  "Friends failing together, and genuinely liking each other.",
+  "overlapping naturalistic dialogue between friends; stoner logic applied with total rigour; genre premise played straight while the characters panic; loyalty as the emotional core",
+  ["comedy","action comedy"],["hangouts","chases","panic"],["R-72","R-70"],[],0,
+  "Superbad (2007); Pineapple Express (2008); This Is the End (2013)","Loyal Panic Comedy"],
+ ["R-72","Evan Goldberg",["screen"],"2000s-2010s","Superbad; This Is the End; Preacher",
+  "Structure underneath the chaos.",
+  "high-concept premise delivered through small human stakes; escalation that still resolves; genre machinery assembled carefully then detonated; dialogue written to be improvised over",
+  ["comedy","action comedy","fantasy"],["setups","escalation","finales"],["R-71"],[],0,
+  "Superbad (2007); This Is the End (2013); Preacher (2016)","Structured Chaos"],
+ ["R-73","Rodney Barnes",["screen","comic","writer"],"2000s-2020s","Winning Time; Killadelphia; The Boondocks",
+  "Black American history written as genre, without flinching.",
+  "period-accurate Black cultural specificity; horror and crime used to carry real history; multiple timelines braided; dialogue with regional precision; institutions examined through the people inside them",
+  ["drama","horror","satire"],["history","confrontations","family"],["R-45","R-44"],[],1,
+  "The Boondocks (2005); Killadelphia (2019); Winning Time (2022)","Historical Genre Drama"],
+ ["R-74","Paul Mooney",["comedian","satirist"],"1970s-2000s","stand-up and television writing",
+  "The joke as an accusation you cannot argue with.",
+  "confrontational satire delivered flatly; racial politics addressed with no cushioning; repetition as rhetorical hammer; refusal to let the audience off the hook",
+  ["satire","comedy"],["monologues","stand-up","confrontations"],["R-45","R-44"],[],0,
+  "Stand-up and television writing (1970s-2000s)","Confrontational Satire"],
+ ["R-75","Mel Brooks",["filmdir","screen","comedian"],"1960s-1990s","Blazing Saddles; Young Frankenstein; The Producers",
+  "Parody that loves the genre more than the genre loved itself.",
+  "meticulous genre pastiche broken by anachronism; fourth-wall collapse as a finale; song-and-dance inside a comedy; jokes aimed at bigots rather than their targets; running gags built across the whole film",
+  ["comedy","parody","musical"],["parody","musical numbers","finales"],["R-49","R-76"],[],0,
+  "The Producers (1967); Blazing Saddles (1974); Young Frankenstein (1974)","Loving Genre Parody"],
+ ["R-76","Christopher Guest",["filmdir","screen","comedian"],"1990s-2000s","Best in Show; Waiting for Guffman; This Is Spinal Tap",
+  "Ordinary people, documented, taking themselves extremely seriously.",
+  "mockumentary interview grammar with improvised dialogue; affection for the subjects even at their most ridiculous; ensemble of specialists in a tiny world; stakes that matter enormously to nobody else",
+  ["comedy","mockumentary"],["confessionals","competitions","ensembles"],["R-77","R-43"],[],1,
+  "This Is Spinal Tap (1984); Waiting for Guffman (1996); Best in Show (2000)","Affectionate Mockumentary"],
+ ["R-77","Eugene Levy",["screen","performer","comedian"],"1980s-2010s","Best in Show; Waiting for Guffman; Schitt's Creek",
+  "Warmth played completely straight inside the absurd.",
+  "deadpan delivery of ludicrous specifics; characters with unshakeable dignity; improvised detail that builds a whole biography; comedy from politeness under pressure",
+  ["comedy","mockumentary","sitcom"],["confessionals","family scenes"],["R-76","R-42"],[],1,
+  "Waiting for Guffman (1996); Best in Show (2000); Schitt's Creek (2015)","Dignified Deadpan"],
+ ["R-78","F. Gary Gray",["filmdir"],"1990s-2010s","Friday; Set It Off; Straight Outta Compton",
+  "The neighbourhood shot like it deserves a wide lens.",
+  "clean composed widescreen on streets usually shot handheld; ensemble comedy and crime in the same geography; music-led sequences; heat, daylight and stillness as texture",
+  ["comedy","crime","drama","music"],["block scenes","heists","performance"],["R-44","R-46"],[],0,
+  "Friday (1995); Set It Off (1996); Straight Outta Compton (2015)","Composed Street Cinema"],
+ ["R-79","Stephen King",["author"],"1970s-2000s","The Shining; It; Salem's Lot",
+  "Small-town normality, then the thing underneath it.",
+  "exhaustive ordinary detail before any horror arrives; children as the ones who see clearly; evil tied to a place rather than a plan; vernacular interior monologue; the monster less frightening than the neighbours",
+  ["horror","drama"],["small towns","dread","childhood"],["R-09","R-12"],[],0,
+  "Salem's Lot (1975); The Shining (1977); It (1986)","Small-Town Dread"],
+ ["R-80","H. P. Lovecraft",["author"],"1920s-1930s","The Call of Cthulhu; At the Mountains of Madness",
+  "A universe entirely indifferent to you, glimpsed once.",
+  "the unseen described only by its effect on witnesses; documents, letters and reports as structure; scale that reduces humanity to an accident; geometry and architecture that are wrong; dread of knowledge itself",
+  ["horror","cosmic horror"],["discoveries","documents","reveals"],["R-09","R-16"],[],0,
+  "The Call of Cthulhu (1928); At the Mountains of Madness (1936)","Cosmic Indifference"],
+ ["R-81","George Orwell",["author","writer"],"1930s-1940s","Nineteen Eighty-Four; Animal Farm",
+  "Plain language against a lie, which is why it works.",
+  "deliberately unornamented prose; political mechanism made concrete and physical; language itself as the battleground; allegory with exact real-world referents; endings that refuse comfort",
+  ["dystopia","satire","political"],["institutions","interrogations","endings"],["R-57","R-56"],[],0,
+  "Animal Farm (1945); Nineteen Eighty-Four (1949)","Plain-Language Dystopia"],
+ ["R-82","Douglas Adams",["author"],"1970s-1990s","The Hitchhiker's Guide to the Galaxy",
+  "The universe as an administrative error, described cheerfully.",
+  "digression as a structural device; absurd scale delivered in bureaucratic register; footnote and aside comedy; sentences that turn in their last clause; science fiction used as a setup",
+  ["sci-fi","comedy"],["explainers","digressions","openings"],["R-56","R-40"],[],0,
+  "The Hitchhiker's Guide to the Galaxy (1979)","Bureaucratic Cosmic Comedy"],
+ ["R-83","Agatha Christie",["author"],"1920s-1970s","Murder on the Orient Express; And Then There Were None",
+  "Fair-play puzzles where the answer was on the page all along.",
+  "closed-circle casts with motive distributed evenly; clues planted in plain sight and buried under manners; the reveal as a staged performance; misdirection through social assumption",
+  ["mystery","crime"],["interrogations","reveals","closed settings"],["R-12","R-54"],[],0,
+  "Murder on the Orient Express (1934); And Then There Were None (1939)","Fair-Play Puzzle"],
+ ["R-84","Michael Crichton",["author","screen"],"1960s-1990s","Jurassic Park; The Andromeda Strain; Westworld",
+  "The technology works perfectly, which is the problem.",
+  "procedural technical exposition that reads as thriller; systems failing in sequence rather than all at once; expert characters explaining to each other; documents, diagrams and transcripts; hubris as the real antagonist",
+  ["sci-fi","thriller"],["explainers","system failures","set pieces"],["R-51","R-57"],[],0,
+  "The Andromeda Strain (1969); Westworld (1973); Jurassic Park (1990)","Procedural Techno-Thriller"],
+ ["R-85","Frank Herbert",["author"],"1960s-1980s","Dune; Dune Messiah",
+  "Ecology, religion and politics as one single machine.",
+  "deep systemic worldbuilding where environment drives belief; interior monologue running under dialogue; prophecy as political engineering; appendices and glossaries as part of the text; long time horizons",
+  ["sci-fi","political","epic"],["worldbuilding","councils","prophecy"],["R-57","R-51"],[],0,
+  "Dune (1965); Dune Messiah (1969)","Systemic Epic"],
+ ["R-86","Robert Kirkman",["comic","writer"],"2000s-2010s","The Walking Dead; Invincible",
+  "The genre keeps going after the point most stories stop.",
+  "long-form serialisation with no safe characters; genre premise used to examine community; sudden brutal consequence breaking a comfortable rhythm; superhero and horror conventions inverted mid-run",
+  ["horror","superhero","drama"],["community","shocks","long arcs"],["R-59","R-60"],[],0,
+  "The Walking Dead (2003); Invincible (2003)","Relentless Serial Genre"],
+ ["R-87","Yasumi Matsuno",["writer","screen"],"1990s-2000s","Tactics Ogre; Final Fantasy Tactics; Vagrant Story",
+  "Civil war told through law, class and paperwork.",
+  "political factions with defensible competing claims; class and religion as plot engines; medieval legal and military detail; branching moral choices with no clean option; heraldry and naming as worldbuilding",
+  ["fantasy","political","war"],["councils","battles","betrayals"],["R-85","R-10"],[],0,
+  "Tactics Ogre (1995); Final Fantasy Tactics (1997); Vagrant Story (2000)","Political War Fantasy"],
+ ["R-88","Naoki Kobayashi",["choreo","performer"],"2010s-2020s","dance and action choreography",
+  "Dance vocabulary used as fight vocabulary.",
+  "choreography built on dance phrasing rather than martial exchange; full-body rhythm with musical accenting; group unison breaking into solos; performance awareness kept in the body",
+  ["action","music-led","dance"],["fights","performance","montage"],["R-21","R-36"],[],0,
+  "Dance and action choreography (2010s-2020s)","Dance-Grammar Action"]
+];
+/* registered additively: no existing row is touched */
+(function(){
+ var have={},i;
+ for(i=0;i<REF_LIB.length;i++)have[REF_LIB[i][0]]=1;
+ for(i=0;i<REF_LIB_ADD.length;i++)if(!have[REF_LIB_ADD[i][0]])REF_LIB.push(REF_LIB_ADD[i]);
+})();
+
+/* --- which master-spec creators are present, and which are not --- */
+var REF_SPEC_ROSTER=["Akira Toriyama","Masashi Kishimoto","Osamu Tezuka","Katsuhiro Otomo","Hiroshi Nagai",
+ "Naoko Takeuchi","Yusuke Murata","Takehiko Inoue","Junji Ito","Hiromu Arakawa","Kentaro Miura",
+ "Naoki Urasawa","Kim Jung Gi","Eiichiro Oda","Tatsuki Fujimoto","Tetsuo Hara","Hiroaki Samura",
+ "Taiyo Matsumoto","Tsutomu Nihei","Hirohiko Araki","Yoshitaka Amano","Yoshiyuki Sadamoto","Takashi Okazaki",
+ "Hayao Miyazaki","Satoshi Kon","Makoto Shinkai","Mamoru Hosoda","Isao Takahata","Shinichiro Watanabe",
+ "Hideaki Anno","Masaaki Yuasa","Hiroyuki Imaishi","Kunihiko Ikuhara","Naoko Yamada","Mamoru Oshii",
+ "Yoshiaki Kawajiri","Takeshi Koike","Ryan Coogler","Jordan Peele","Adam McKay","Will Ferrell",
+ "Judd Apatow","Tim Robinson","Seth Rogen","Evan Goldberg","Greg Daniels","Michael Schur",
+ "Quentin Tarantino","Aaron McGruder","Rodney Barnes","Paul Mooney","Mel Brooks","Christopher Guest",
+ "Eugene Levy","John Singleton","Spike Lee","F. Gary Gray","RZA","Stephen Chow","Guillermo del Toro",
+ "Octavia E. Butler","James Baldwin","Toni Morrison","Walter Mosley","Chester Himes","Stephen King",
+ "H. P. Lovecraft","George Orwell","Ursula K. Le Guin","Terry Pratchett","Douglas Adams","Agatha Christie",
+ "Elmore Leonard","Michael Crichton","Frank Herbert","Robert Kirkman","Dwayne McDuffie","Gen Urobuchi",
+ "Yasumi Matsuno","Kohei Horikoshi","Yutaka Nakamura","Norio Matsumoto","Yoshinori Kanada","Naoki Kobayashi",
+ "Jackie Chan","Yuen Woo-ping","Donnie Yen","Chad Stahelski"];
+function refRosterAudit(){
+ var have={},i;
+ for(i=0;i<REF_LIB.length;i++)have[REF_LIB[i][1]]=1;
+ var missing=REF_SPEC_ROSTER.filter(function(n){return !have[n];});
+ var extra=REF_LIB.map(function(r){return r[1];}).filter(function(n){return REF_SPEC_ROSTER.indexOf(n)<0;});
+ return {requested:REF_SPEC_ROSTER.length,registered:REF_LIB.length,missing:missing,extra:extra,
+  verified:REF_LIB.filter(function(r){return refVerified(r[0])>=1;}).length};
+}
+
+/* ============================ REAL IMAGE ASSETS ==========================
+   Images live in the app's existing IndexedDB blob vault: a data URL placed
+   anywhere in state is dehydrated to an "idb:" pointer on save and hydrated
+   back on load, so an <img src> renders the actual picture.
+
+   No third-party artwork ships with this app. A historical reference is
+   recorded by attribution and an optional source link; the founder adds any
+   image they have the right to hold, and it is marked historical so it can
+   never become a Style Lock target.
+   ======================================================================== */
+function imgRead(file,cb){
+ if(!file){cb(null,"no file");return;}
+ if(!/^image\//.test(file.type||"")){cb(null,"that is not an image file");return;}
+ if(file.size>4*1024*1024){cb(null,"that image is over 4 MB - resize it first");return;}
+ var fr=new FileReader();
+ fr.onload=function(){cb(String(fr.result),"");};
+ fr.onerror=function(){cb(null,"could not read that file");};
+ fr.readAsDataURL(file);
+}
+function imgIsReal(v){return typeof v==="string"&&(v.indexOf("data:image/")===0||v.indexOf("idb:")===0);}
+function imgThumb(src,size,alt,onclick){
+ if(!imgIsReal(src))return "";
+ var s=size||84;
+ return '<img src="'+esc(src)+'" alt="'+esc(alt||"reference")+'" '+
+  'style="width:'+s+'px;height:'+s+'px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.14);cursor:zoom-in;display:block"'+
+  (onclick?(' onclick="'+onclick+'"'):"")+'>';
+}
+/* expandable preview: one at a time, rendered large in place */
+function imgZoom(key){S.imgZoom=(S.imgZoom===key)?"":key;save();
+ if(typeof renderRefLib==="function"&&CUR_VIEW==="reflib")refPaint();
+ if(typeof renderArt2==="function"&&CUR_VIEW==="art2")renderArt2();}
+function imgLarge(src,alt){
+ if(!imgIsReal(src))return "";
+ return '<img src="'+esc(src)+'" alt="'+esc(alt||"reference")+'" '+
+  'style="width:100%;max-height:420px;object-fit:contain;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#0d0d10;display:block;margin-top:6px">';
+}
+/* ---- reference examples, now with real images ---- */
+function refExAdd(id){
+ var f=$("refExFile_"+id),d=$("refEx_"+id),o=$("refExO_"+id),u=$("refExUrl_"+id);
+ var desc=((d||{}).value||"").trim(),origin=((o||{}).value||"historical"),url=((u||{}).value||"").trim();
+ var file=(f&&f.files&&f.files[0])||null;
+ if(!desc&&!file){toast("Describe it or attach an image",1);return;}
+ var push=function(img){
+  refNotes(id).examples.push({id:uid(),desc:desc||(file?file.name:"untitled"),origin:origin,
+   url:url,img:img||"",ts:Date.now()});
+  save();
+  if(d)d.value="";if(u)u.value="";if(f)f.value="";
+  refPaint();toast(img?"Image added":"Attribution added");
+ };
+ if(file)imgRead(file,function(dataUrl,err){if(err){toast(err,1);return;}push(dataUrl);});
+ else push("");
+}
+function refExampleHTML(id){
+ var ex=refNotes(id).examples||[],H=[];
+ H.push('<div class="hint" style="text-transform:none;letter-spacing:0">Attach images you hold the rights to, or record an attribution with a source link. No third-party artwork ships inside this app. Anything marked historical can never become a Style Lock target.</div>');
+ if(ex.length){
+  H.push('<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+
+   ex.map(function(x){
+    var zk="ref:"+id+":"+x.id;
+    return '<div style="text-align:center">'+
+     (imgIsReal(x.img)?imgThumb(x.img,76,x.desc,"imgZoom(&quot;"+zk+"&quot;)")
+       :'<div style="width:76px;height:76px;border-radius:6px;border:1px dashed rgba(255,255,255,.2);display:grid;place-items:center;font-size:10px;color:#9a9aa2">no image</div>')+
+     '<div class="hint" style="margin:2px 0 0;font-size:10px;color:'+(x.origin==="original"?"#9ac6a0":"#e0b46a")+'">'+(x.origin==="original"?"original":"historical")+'</div>'+
+     '</div>';}).join("")+'</div>');
+  ex.forEach(function(x){
+   var zk="ref:"+id+":"+x.id;
+   if(S.imgZoom===zk)H.push('<div style="margin-top:6px;padding:6px;border:1px solid rgba(255,255,255,.14);border-radius:8px">'+
+    '<b>'+esc(x.desc)+'</b> <span class="hint" style="margin:0;color:'+(x.origin==="original"?"#9ac6a0":"#e0b46a")+'">'+(x.origin==="original"?"original S&amp;M artwork":"historical reference - study only")+'</span>'+
+    imgLarge(x.img,x.desc)+
+    (x.url?'<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:4px"><a href="'+esc(x.url)+'" target="_blank" rel="noopener" style="color:#8cd2a0;word-break:break-all">'+esc(x.url)+'</a></div>':"")+
+    '<div class="row" style="margin-top:6px"><button class="btn ghost sm" style="padding:1px 8px" onclick="imgZoom(&quot;'+zk+'&quot;)">close</button>'+
+    '<button class="btn ghost sm" style="padding:1px 8px" onclick="refDelExample(&quot;'+id+'&quot;,&quot;'+x.id+'&quot;)">remove</button></div></div>');
+  });
+  H.push('<div style="margin-top:4px">'+ex.filter(function(x){return x.url&&!imgIsReal(x.img);}).map(function(x){
+   return '<div class="hint" style="text-transform:none;letter-spacing:0">&middot; '+esc(x.desc)+' &mdash; <a href="'+esc(x.url)+'" target="_blank" rel="noopener" style="color:#8cd2a0">source</a> '+
+    '<button class="btn ghost sm" style="padding:0 6px" onclick="refDelExample(&quot;'+id+'&quot;,&quot;'+x.id+'&quot;)">&times;</button></div>';}).join("")+'</div>');
+ }
+ H.push('<div class="row" style="margin-top:6px"><input id="refEx_'+id+'" placeholder="what it is" style="flex:1">'+
+  '<select id="refExO_'+id+'" style="flex:0 0 auto">'+REF_ORIGIN.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+'</select></div>'+
+  '<div class="row" style="margin-top:4px"><input id="refExUrl_'+id+'" placeholder="source link (optional)" style="flex:1"></div>'+
+  '<div class="row" style="margin-top:4px"><input type="file" accept="image/*" id="refExFile_'+id+'" style="flex:1">'+
+  '<button class="btn green sm" onclick="refExAdd(&quot;'+id+'&quot;)">add</button></div>');
+ return H.join("");
+}
+
+/* ============================================================================
+   PHASE 15.2 — VISUAL STYLE LOCK
+   Real candidate images, compared side by side, approved into the Style Lock as
+   an actual image asset wired to the generation adapters. Withdrawing approval
+   or deleting a candidate removes its lock reference.
+   ========================================================================== */
+var SC_CONTRACT2=2;
+/* a lock reference is now a record, not a sentence */
+function lk2Assets(level,name){
+ var e=lk2Get(level,name);
+ if(!Array.isArray(e.assets))e.assets=[];
+ return e.assets;
+}
+function scAdd2(){
+ var d=$("scDesc"),o=$("scOrigin"),u=$("scUrl"),f=$("scFile");
+ var desc=((d||{}).value||"").trim(),origin=((o||{}).value||"original"),url=((u||{}).value||"").trim();
+ var file=(f&&f.files&&f.files[0])||null;
+ if(!desc&&!file){toast("Describe it or attach the image",1);return;}
+ var push=function(img){
+  var C=scState();
+  C.list.push({id:"SC-"+uid(),desc:desc||(file?file.name:"candidate"),origin:origin,url:url,
+   img:img||"",refs:refPickList("art").slice(),approved:0,lockLevel:"",lockName:"",ts:Date.now()});
+  save();if(d)d.value="";if(u)u.value="";if(f)f.value="";
+  renderArt2();toast(img?"Candidate added with image":"Candidate added (no image attached)");
+ };
+ if(file)imgRead(file,function(dataUrl,err){if(err){toast(err,1);return;}push(dataUrl);});
+ else push("");
+}
+/* approval attaches the ACTUAL asset to the lock */
+function scApprove2(id,level,name){
+ var c=scGet(id);if(!c)return;
+ if(c.origin!=="original"){
+  toast("Historical artwork cannot become a Style Lock reference",1);return;}
+ if(!imgIsReal(c.img)){
+  toast("Attach the image before approving it as a visual reference",1);return;}
+ var lv=level||((S.stylelock&&S.stylelock.active&&S.stylelock.active.production!==undefined)?"production":"production");
+ var nm=(name!==undefined)?name:((S.stylelock&&S.stylelock.active&&S.stylelock.active[lv])||"default");
+ if(typeof lk2Active==="function"&&(!S.stylelock.active||S.stylelock.active[lv]===undefined))lk2Active(lv,nm);
+ var assets=lk2Assets(lv,nm);
+ if(!assets.some(function(a){return a.candId===id;}))
+  assets.push({id:"LA-"+uid(),candId:id,desc:c.desc,img:c.img,origin:"original",ts:Date.now()});
+ var e=lk2Get(lv,nm);
+ e.refs=assets.map(function(a){return "APPROVED ORIGINAL: "+a.desc;}).join(" | ");
+ c.approved=1;c.lockLevel=lv;c.lockName=nm;
+ save();renderArt2();toast("Approved - the image is now the Style Lock reference");
+}
+/* withdrawal and deletion BOTH remove the lock reference */
+function scDetach(id){
+ var c=scGet(id);if(!c)return;
+ var lv=c.lockLevel,nm=c.lockName;
+ if(lv){
+  var assets=lk2Assets(lv,nm);
+  var kept=assets.filter(function(a){return a.candId!==id;});
+  var e=lk2Get(lv,nm);
+  e.assets=kept;
+  e.refs=kept.map(function(a){return "APPROVED ORIGINAL: "+a.desc;}).join(" | ");
+ }
+ c.approved=0;c.lockLevel="";c.lockName="";
+ save();
+}
+function scUnapprove2(id){scDetach(id);renderArt2();toast("Approval withdrawn and the lock reference removed");}
+function scDel2(id){
+ scDetach(id);
+ var C=scState();
+ C.list=C.list.filter(function(x){return x.id!==id;});
+ C.compare=C.compare.filter(function(x){return x!==id;});
+ if(S.imgZoom&&S.imgZoom.indexOf("cand:"+id)===0)S.imgZoom="";
+ save();renderArt2();toast("Candidate deleted and its lock reference removed");
+}
+/* any lock asset whose candidate no longer exists is swept on load */
+function scReconcile(){
+ var C=scState(),L=(S.stylelock&&S.stylelock.levels)||{},ids={},n=0;
+ C.list.forEach(function(c){ids[c.id]=1;});
+ Object.keys(L).forEach(function(k){
+  var e=L[k];
+  if(!Array.isArray(e.assets))return;
+  var kept=e.assets.filter(function(a){return !a.candId||ids[a.candId];});
+  if(kept.length!==e.assets.length){
+   n+=e.assets.length-kept.length;
+   e.assets=kept;
+   e.refs=kept.map(function(a){return "APPROVED ORIGINAL: "+a.desc;}).join(" | ");
+  }
+ });
+ /* and any candidate that thinks it is approved but has no asset is corrected */
+ C.list.forEach(function(c){
+  if(!c.approved)return;
+  var lv=c.lockLevel,nm=c.lockName;
+  var has=lv&&((L[lk2Key(lv,nm)]||{}).assets||[]).some(function(a){return a.candId===c.id;});
+  if(!has){c.approved=0;c.lockLevel="";c.lockName="";n++;}
+ });
+ if(n)save();
+ return n;
+}
+/* the approved images, ready to hand to a generation adapter as reference images */
+function scApprovedAssets(){
+ var out=[],L=(S.stylelock&&S.stylelock.levels)||{};
+ LOCK2_LEVELS.forEach(function(lv){
+  var nm=(S.stylelock&&S.stylelock.active)?S.stylelock.active[lv[0]]:undefined;
+  if(nm===undefined)return;
+  var e=L[lk2Key(lv[0],nm)];if(!e||!Array.isArray(e.assets))return;
+  e.assets.forEach(function(a){if(imgIsReal(a.img))out.push({level:lv[1],desc:a.desc,img:a.img});});
+ });
+ return out;
+}
+/* adapter wiring: how many of the approved images this model will actually take */
+function scAdapterPlan(model){
+ var assets=scApprovedAssets();
+ var ad=null;try{ad=adapterFor(model);}catch(e){}
+ var cap=(ad&&typeof ad.refs==="number")?ad.refs:0;
+ var syn=(ad&&ad.refSyntax)||"@Image1";
+ return {assets:assets,cap:cap,used:Math.min(assets.length,cap),
+  overflow:Math.max(0,assets.length-cap),syntax:syn,label:(ad&&ad.label)||model||"generic"};
+}
+function scLaw2(){
+ var plan=scAdapterPlan((S.master&&S.master.model)||""),C=scState();
+ var hist=C.list.filter(function(c){return c.origin==="historical";});
+ var s="";
+ if(plan.assets.length){
+  var used=plan.assets.slice(0,plan.used||plan.assets.length);
+  s+=" APPROVED ORIGINAL STYLE REFERENCE - "+used.length+" approved image"+(used.length===1?"":"s")+
+   " attached as visual reference"+(plan.cap?(" ("+plan.syntax+" style, this model takes "+plan.cap+")"):"")+": "+
+   used.map(function(a,i){return "["+(i+1)+"] "+a.desc+" (locked at "+a.level+" level)";}).join("; ")+"."+
+   " Match these images. They are original S&M artwork already approved by the founder, so matching them"+
+   " is the correct behaviour - they are not somebody else's work.";
+  if(plan.overflow)s+=" "+plan.overflow+" further approved image"+(plan.overflow===1?" is":"s are")+
+   " on file but beyond this model's reference limit, so they are described rather than attached.";
+ }
+ if(hist.length)s+=" HISTORICAL REFERENCES ON FILE ("+hist.length+") are recorded for study and comparison only."+
+  " They are other people's existing work: they are NOT style targets, they are never attached as a reference"+
+  " image, they are never to be matched or reproduced, and nothing about them is to be carried into this image.";
+ return s;
+}
+/* ---- the visual compare board: up to three, actual images, side by side ---- */
+function scCompareHTML(){
+ var C=scState(),cmp=C.compare.map(scGet).filter(Boolean);
+ if(cmp.length<2)return "";
+ var w=Math.floor(100/cmp.length);
+ return '<div class="card gold"><h3 style="margin:0 0 6px">Comparing '+cmp.length+' side by side</h3>'+
+  '<div style="display:flex;gap:6px;align-items:flex-start">'+
+   cmp.map(function(c){
+    return '<div style="flex:0 0 '+w+'%;max-width:'+w+'%;text-align:center">'+
+     (imgIsReal(c.img)
+       ?'<img src="'+esc(c.img)+'" alt="'+esc(c.desc)+'" style="width:100%;height:150px;object-fit:cover;border-radius:6px;border:2px solid '+(c.approved?"#8cd2a0":"rgba(255,255,255,.14)")+'">'
+       :'<div style="width:100%;height:150px;border-radius:6px;border:1px dashed rgba(255,255,255,.2);display:grid;place-items:center;font-size:10px;color:#9a9aa2;padding:4px">no image attached</div>')+
+     '<div class="hint" style="margin:3px 0 0;text-transform:none;letter-spacing:0;font-size:11px">'+esc(c.desc.slice(0,60))+'</div>'+
+     '<div class="hint" style="margin:0;font-size:10px;color:'+(c.origin==="original"?"#9ac6a0":"#e0b46a")+'">'+(c.origin==="original"?"original":"historical")+(c.approved?" &middot; APPROVED":"")+'</div>'+
+     (c.origin==="original"&&imgIsReal(c.img)
+       ?('<button class="btn '+(c.approved?"ghost":"green")+' sm" style="padding:1px 6px;margin-top:4px;font-size:11px" onclick="'+(c.approved?'scUnapprove2':'scApprove2')+'(&quot;'+c.id+'&quot;)">'+(c.approved?"withdraw":"approve")+'</button>')
+       :"")+
+     '</div>';}).join("")+
+  '</div>'+
+  '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:8px">Pick the one that looks like the show and approve it. The image itself becomes the Style Lock reference and is handed to the model as a reference image, not as a sentence describing it.</div>'+
+  '</div>';
+}
+function scCandidateCard2(c,showCompare){
+ var or=REF_ORIGIN.filter(function(o){return o[0]===c.origin;})[0]||REF_ORIGIN[0];
+ var inC=scState().compare.indexOf(c.id)>-1,zk="cand:"+c.id,zoom=S.imgZoom===zk;
+ return '<div class="card" style="padding:10px;border-color:'+(c.approved?"rgba(140,210,160,.5)":"rgba(255,255,255,.08)")+'">'+
+  '<div class="row" style="align-items:flex-start;gap:8px">'+
+   (imgIsReal(c.img)?imgThumb(c.img,76,c.desc,"imgZoom(&quot;"+zk+"&quot;)")
+     :'<div style="width:76px;height:76px;flex:0 0 auto;border-radius:6px;border:1px dashed rgba(255,255,255,.2);display:grid;place-items:center;font-size:10px;color:#9a9aa2;text-align:center;padding:4px">no image</div>')+
+   '<div style="flex:1"><b>'+esc(c.desc.slice(0,70))+'</b>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0;margin:0;color:'+(c.origin==="original"?"#9ac6a0":"#e0b46a")+'">'+or[1]+
+     (c.approved?(' &middot; APPROVED at '+esc(c.lockLevel||"production")+' level'):'')+'</div>'+
+    (c.refs&&c.refs.length?'<div class="hint" style="text-transform:none;letter-spacing:0;margin:0">made with: '+esc(refTitles(c.refs).join(" + "))+'</div>':"")+
+    (c.url?'<div class="hint" style="text-transform:none;letter-spacing:0;margin:0"><a href="'+esc(c.url)+'" target="_blank" rel="noopener" style="color:#8cd2a0;word-break:break-all">'+esc(c.url.slice(0,48))+'</a></div>':"")+
+   '</div>'+
+   '<button class="btn ghost sm" style="padding:1px 8px;flex:0 0 auto" onclick="scDel2(&quot;'+c.id+'&quot;)">&times;</button>'+
+  '</div>'+
+  (zoom?imgLarge(c.img,c.desc):"")+
+  '<div class="row" style="margin-top:6px;flex-wrap:wrap">'+
+   (showCompare?'<button class="btn '+(inC?"green":"ghost")+' sm" style="padding:1px 8px" onclick="scCompare(&quot;'+c.id+'&quot;)">'+(inC?"comparing":"compare")+'</button>':"")+
+   (c.origin==="original"
+     ?(c.approved?'<button class="btn ghost sm" style="padding:1px 8px" onclick="scUnapprove2(&quot;'+c.id+'&quot;)">withdraw approval</button>'
+        :(imgIsReal(c.img)
+          ?'<button class="btn green sm" style="padding:1px 8px" onclick="scApprove2(&quot;'+c.id+'&quot;)">approve as Style Lock reference</button>'
+          :'<span class="hint" style="margin:0;text-transform:none;letter-spacing:0;color:#e0b46a">attach the image to approve it</span>'))
+     :'<span class="hint" style="margin:0;text-transform:none;letter-spacing:0">historical - cannot be approved</span>')+
+  '</div></div>';
+}
+
+/* ============================================================================
+   PHASE 15.3 — UNIVERSAL MOVEMENT LIBRARY   (SM-MOVE-LIB contract 2)
+
+   Prepopulated cinematic movement assets. Fields, in order:
+   [0] id  [1] name  [2] category  [3] collection  [4] one-line
+   [5] visual performance  [6] disciplines (MA ids)  [7] eligibility
+   [8] start pose  [9] end pose  [10] recommended transitions
+   [11] compatible cameras (CAM ids)  [12] temporal (TMP ids)
+   [13] intended fictional outcome  [14] continuity implications
+   [15] reference source  [16] documented (1) or original fictional asset (0)
+
+   Cinematic performance and fictional outcome only. Nothing here is instruction
+   in how to injure a person.
+   ========================================================================== */
+var MOVEX_CONTRACT=2;
+var MOVE_COLLECTIONS=[
+ ["general","General cinematic","The shared vocabulary every production can draw on."],
+ ["52blocks","52 Blocks","Documented defensive concepts from the African-American boxing tradition, plus original S&M assets built on them. There is no universally agreed list of exactly 52 techniques, and nothing here claims to be one."],
+ ["augustus","Rhythmic Boxing (Augustus-inspired)","Original S&M movement assets built from the general characteristics of Emanuel Augustus: dance-like carriage, expressive footwork, irregular cadence, showmanship. These are NOT documented boxing terminology."],
+ ["drunken","Chinese Drunken Boxing","Zui quan as it appears in Chinese martial arts cinema: collapse, sway and recovery."],
+ ["chinesecinema","Classic Chinese martial arts cinema","The staging vocabulary of Hong Kong and mainland martial arts film."],
+ ["52proof","52 Proof (in development)","An original SMH discipline under separate creative development. Not canon, not assigned to any character."]
+];
+var MOVEX=[
+/* ---------------- STRIKING ---------------- */
+["MX-001","Straight Lead","strike","general","A direct lead-hand strike down the centre.","shoulder rotates, hand travels the shortest line, rear heel pivots","MA-30,MA-02","any trained striker","orthodox guard, weight centred","lead arm extended, chin behind the shoulder","MX-002,MX-011,MX-031","CAM-33,CAM-30","TMP-02,TMP-11","opponent's head is displaced; no injury implied","none unless it lands clean","documented boxing fundamental",1],
+["MX-002","Rear Cross","strike","general","The power hand, thrown off a turning hip.","back foot screws into the floor, hip and shoulder arrive together","MA-30,MA-27","any trained striker","orthodox guard","rear arm extended, body turned square","MX-003,MX-012","CAM-30,CAM-14","TMP-04,TMP-11","heavy displacement; a knockdown is available","a clean landing may end the exchange","documented boxing fundamental",1],
+["MX-003","Lead Hook","strike","general","A short arc into the side of the head or body.","elbow fixed at ninety degrees, whole torso rotates, feet planted","MA-30,MA-11","any trained striker","hips loaded to the lead side","torso rotated through, guard recovering","MX-002,MX-009","CAM-33,CAM-02","TMP-04,TMP-16","stuns; vision disrupted","grogginess carries into the next beat","documented boxing fundamental",1],
+["MX-004","Uppercut","strike","general","Rising strike up the centre from a dropped base.","knees bend then drive, fist travels vertically, shoulder shrugs","MA-30,MA-16","any trained striker","crouched, weight low","extended upward, chest open","MX-003,MX-010","CAM-18,CAM-30","TMP-04,TMP-11","head snaps back; balance lost","neck strain readable afterwards","documented boxing fundamental",1],
+["MX-005","Chain Punch","strike","general","Continuous short punches straight down the centre line.","elbows stay in, hands alternate without retracting fully","MA-02","Wing Chun at competent or above","centre-line guard, hands high","hands still working, opponent backing up","MX-034,MX-001","CAM-33,CAM-04","TMP-01,TMP-15","drives the opponent back; overwhelms the guard","opponent's guard is broken for the next beat","documented Wing Chun concept",1],
+["MX-006","Palm Strike","strike","general","Open-hand impact with the heel of the palm.","fingers back, wrist locked, force through the base of the hand","MA-03,MA-15,MA-09","any trained striker","open stance, hands relaxed","palm extended, fingers spread","MX-007,MX-021","CAM-33,CAM-30","TMP-04,TMP-11","heavy push rather than a cut; no blood implied","opponent displaced in space","documented Chinese martial arts concept",1],
+["MX-007","Elbow Arc","strike","general","Short elbow swung at close range.","shoulder leads, forearm folds, hip turns through","MA-20,MA-16,MA-25","Muay Thai, Bajiquan or Silat at competent","clinch range, hands high","elbow past the target, body turned","MX-008,MX-041","CAM-33,CAM-30","TMP-04,TMP-11","cuts and stuns; the hardest impact at close range","visible mark on the brow if intensity allows","documented Muay Thai concept",1],
+["MX-008","Knee Drive","strike","general","Knee lifted into the body from a clinch.","hands pull down as the knee rises, hips thrust forward","MA-20","Muay Thai at competent","clinch, head control","knee extended, opponent folded","MX-007,MX-019","CAM-08,CAM-30","TMP-04,TMP-18","winded; body folds forward","breathing is affected for the rest of the fight","documented Muay Thai concept",1],
+["MX-009","Overhand","strike","general","A looping power punch over the top of a guard.","shoulder rolls over, feet square, head slips to the outside","MA-30,MA-44","competent striker","slightly crouched, head off centre","arm swung across, head outside the line","MX-003,MX-031","CAM-02,CAM-30","TMP-04,TMP-09","clean knockdown available","a landing may incapacitate for several beats","documented boxing concept",1],
+["MX-010","Shovel Hook","strike","general","Angled hook into the ribs or liver.","forty-five degree arc, elbow in, knees dip","MA-30,MA-44","competent striker","body loaded low","bent slightly, arm folded in","MX-004,MX-003","CAM-33,CAM-08","TMP-04,TMP-11","body shot; opponent drops a hand","reduced mobility and guard for later beats","documented boxing concept",1],
+["MX-011","Backfist","strike","general","Spinning or whipping strike with the back of the hand.","wrist relaxed then snapped, body spins or torques","MA-19,MA-23","competent striker","side-on or turning","turned through, arm whipped out","MX-012,MX-025","CAM-16,CAM-13","TMP-01,TMP-16","surprising, flashy, light damage","none","documented karate and wushu concept",1],
+["MX-012","Tiger Claw Rake","strike","general","Clawed hand dragged across the guard or face.","fingers hooked and tensed, forearm pronates","MA-07,MA-18","Tiger Style or Eagle Claw at competent","high clawed guard","hand hooked past the target","MX-002,MX-038","CAM-33,CAM-14","TMP-03,TMP-04","disorients; opens the guard","superficial marks; stays visible","documented Chinese martial arts concept",1],
+/* ---------------- KICKING ---------------- */
+["MX-013","Low Shin Kick","kick","general","Round kick to the outside of the thigh.","no chamber, whole leg swings like a bat, hip rolls over","MA-20","Muay Thai at competent","square stance, weight even","pivoted on the ball of the standing foot","MX-014,MX-008","CAM-08,CAM-30","TMP-02,TMP-04","mobility reduced; a limp develops","a limp persists for the rest of the fight","documented Muay Thai concept",1],
+["MX-014","Round Kick","kick","general","Mid or high round kick with the shin or instep.","standing foot pivots fully, arm swings down as counterweight","MA-20,MA-22,MA-23","competent kicker","bladed stance","turned through, leg recovering","MX-013,MX-016","CAM-02,CAM-06","TMP-03,TMP-08","heavy impact to body or head","ribs or jaw carry it forward","documented kickboxing fundamental",1],
+["MX-015","Side Kick","kick","general","Linear kick driven from the hip with the heel.","knee chambers then extends, body leans away","MA-22,MA-23,MA-35","competent kicker","side-on, knee raised","leg extended, body angled back","MX-016,MX-032","CAM-06,CAM-17","TMP-02,TMP-04","pushes the opponent away hard","distance is reset","documented karate and taekwondo fundamental",1],
+["MX-016","Spinning Back Kick","kick","general","Turn away, then drive the heel back through the target.","full rotation, eyes find the target late, heel leads","MA-22,MA-19","skilled kicker","turning away","landed facing the target again","MX-011,MX-017","CAM-02,CAM-16","TMP-03,TMP-08","the single hardest kick in the vocabulary","a clean landing ends the fight","documented taekwondo concept",1],
+["MX-017","Hook Kick","kick","general","Leg passes the target then snaps back into it.","straight then folding at the knee, heel whips in","MA-22","skilled kicker","chambered high","leg folded, body turned","MX-016,MX-018","CAM-02,CAM-33","TMP-03,TMP-08","lands from a direction the guard does not cover","none","documented taekwondo concept",1],
+["MX-018","Axe Kick","kick","general","Leg raised high then dropped straight down.","maximum flexion, heel falls like a hammer","MA-22,MA-17","high flexibility required","leg lifted vertically","heel down, stance recovered","MX-015,MX-017","CAM-18,CAM-10","TMP-03,TMP-06","drops the guard; dramatic silhouette","none","documented taekwondo concept",1],
+["MX-019","Sweep","kick","general","Low leg sweep taking the base out.","drops to a deep base, leg scythes across the floor","MA-21,MA-05,MA-28","competent grappler or kicker","low crouch","opponent on the floor, you standing","MX-020,MX-048","CAM-08,CAM-17","TMP-02,TMP-11","the opponent goes down","floor contact and displacement are recorded","documented grappling fundamental",1],
+["MX-020","Capoeira Meia Lua","kick","general","Crescent kick thrown out of a swaying rhythm.","continuous ginga sway, kick arrives from the swing","MA-21","Capoeira at competent","swaying, weight shifting","back in the sway","MX-022,MX-019","CAM-02,CAM-26","TMP-17,TMP-20","unpredictable arrival, musical timing","none","documented capoeira concept",1],
+["MX-021","Stomp Step Kick","kick","general","Low driving kick with a stamp of the standing foot.","foot slams, hip drives forward, short range","MA-16,MA-11","Bajiquan or Hung Gar at competent","rooted stance","stamped, rooted forward","MX-007,MX-006","CAM-08,CAM-30","TMP-04,TMP-11","breaks the base; the floor reacts","floor surface is displaced visibly","documented Chinese martial arts concept",1],
+["MX-022","Scorpion Kick","kick","general","Inverted kick thrown from hands on the floor.","hands plant, body inverts, leg whips over","MA-21,MA-42","Capoeira or acrobatics at skilled","hands planted, hips rising","landed back on the feet","MX-020,MX-049","CAM-16,CAM-08","TMP-06,TMP-03","spectacular; difficult to see coming","hands and clothing pick up floor dirt","documented capoeira and tricking concept",1],
+/* ---------------- DEFENCE ---------------- */
+["MX-023","High Guard","defend","general","Hands up, elbows in, chin tucked.","forearms vertical, gloves at the temples, small constant adjustment","MA-30,MA-27","any","upright, weight centred","same, absorbing","MX-024,MX-001","CAM-33,CAM-31","TMP-02,TMP-14","strikes land on the arms instead","arms bruise and tire","documented boxing fundamental",1],
+["MX-024","Parry","defend","general","Redirect a strike with a small hand movement.","minimal motion, palm or wrist deflects at the last instant","MA-02,MA-30,MA-31","competent","guard up","hand extended slightly off line","MX-001,MX-034","CAM-33,CAM-04","TMP-11,TMP-14","the strike misses by inches","none","documented defensive fundamental",1],
+["MX-025","Bridging Arm","defend","general","Forearm crosses to jam and control an incoming limb.","heavy committed forearm contact, rooted stance","MA-11,MA-02","Hung Gar or Wing Chun at competent","rooted, arms forward","arms crossed with the opponent's","MX-005,MX-035","CAM-33,CAM-30","TMP-11,TMP-14","the attack is stopped dead","forearms mark up","documented Chinese martial arts concept",1],
+["MX-026","Catch and Pin","defend","general","Trap a kick or punch against the body.","arm wraps the limb, body turns to pin it","MA-34,MA-29","competent","close range","opponent's limb held","MX-048,MX-052","CAM-33,CAM-23","TMP-11,TMP-18","the opponent is stuck on one leg","opponent balance compromised","documented sanda and MMA concept",1],
+["MX-027","Crane Wing Deflect","defend","general","Wide sweeping arm deflection from a one-leg stance.","arms arc like wings, body balanced on one foot","MA-08","Crane Style at competent","one leg raised, arms wide","arms swept through, still balanced","MX-018,MX-006","CAM-02,CAM-18","TMP-03,TMP-15","elegant, surprising; nothing lands","none","documented Chinese martial arts concept",1],
+["MX-028","Tai Chi Redirect","defend","general","Absorb force and return it along its own line.","no resistance, a turn and a yielding arm, then the opponent falls","MA-15,MA-31","Tai Chi or Aikido at skilled","relaxed, rooted, hands soft","opponent displaced, you unmoved","MX-052,MX-053","CAM-02,CAM-31","TMP-18,TMP-15","the opponent's own force unbalances them","opponent on the floor, you untouched","documented internal arts concept",1],
+["MX-029","Cross Block","defend","general","Both forearms crossed against a descending attack.","arms form an X above the head, knees absorb","MA-23,MA-03","any","hands rising","arms crossed overhead","MX-018,MX-025","CAM-18,CAM-30","TMP-11,TMP-04","the attack is held off, barely","arms take the damage","documented karate fundamental",1],
+["MX-030","Baguazhang Circle Step","defend","general","Walk a circle so no attack ever arrives square.","continuous smooth circling, palms turning over","MA-13","Baguazhang at competent","circling, palms up","behind or beside the opponent","MX-028,MX-052","CAM-02,CAM-27","TMP-02,TMP-15","the opponent cannot find you","none","documented Chinese internal arts concept",1],
+["MX-031","Shoulder Roll","defend","52blocks","Turn the lead shoulder in so the punch slides off it.","lead shoulder rises to the chin, rear hand high, weight back","MA-44,MA-30","52 Blocks or Boxing at competent","shell: lead shoulder forward, chin down","shoulder rolled through, counter loading","MX-009,MX-002","CAM-33,CAM-30","TMP-11,TMP-16","the punch is deflected and a counter is already loading","none","documented defensive concept in boxing and 52 Blocks",1],
+["MX-032","Cross-Arm Shell","defend","52blocks","Arms crossed high, elbows out, head behind them.","forearms stacked across the face, elbows pointed forward","MA-44","52 Blocks at competent","compact, elbows high","shell held, opponent punching into elbows","MX-031,MX-033","CAM-33,CAM-04","TMP-02,TMP-14","the opponent hurts their hands on your elbows","opponent's hands are damaged","documented defensive concept associated with 52 Blocks",1],
+/* ---------------- 52 BLOCKS collection ---------------- */
+["MX-033","Rolling Cover","defend","52blocks","Continuous shoulder-and-elbow rolling under a flurry.","unbroken rolling motion, head always moving, hands never static","MA-44","52 Blocks at skilled","tight shell, weight shifting","still rolling, opponent emptying out","MX-031,MX-036","CAM-33,CAM-32","TMP-01,TMP-15","the flurry lands on nothing; the opponent tires","opponent fatigue increases sharply","documented defensive concept associated with 52 Blocks",1],
+["MX-034","Elbow Curtain","defend","52blocks","Elbows held forward as a wall the opponent must come through.","elbows lifted and pointed out, small lateral steps","MA-44","52 Blocks at competent","elbows forward, chin hidden","wall held, opponent hesitating","MX-032,MX-007","CAM-33,CAM-18","TMP-02,TMP-14","the opponent stops committing","opponent's confidence visibly drops","documented defensive concept associated with 52 Blocks",1],
+["MX-035","Pocket Slip","evade","52blocks","Stay in range and let the punch pass the ear.","minimal head movement, feet do not retreat, eyes stay on target","MA-44,MA-30","52 Blocks or Boxing at skilled","square, in range","head off line, still in range","MX-010,MX-003","CAM-33,CAM-30","TMP-04,TMP-11","the punch misses by nothing and the counter is free","none","documented defensive concept",1],
+["MX-036","Frame and Walk Down","defend","52blocks","Arms framed out, advancing behind them relentlessly.","forearms forward like a plough, steady forward pressure","MA-44,MA-11","52 Blocks at skilled","framed, advancing","opponent backed into a corner or a wall","MX-033,MX-041","CAM-07,CAM-04","TMP-02,TMP-01","the opponent runs out of room","environment is now a factor","original S&M asset built on 52 Blocks defensive concepts",0],
+["MX-037","Blind Angle Step","evade","52blocks","Step off the line into the opponent's blind side.","short lateral step, body turns, hands stay up","MA-44","52 Blocks at competent","shell, weight loading one side","beside the opponent, outside their vision","MX-031,MX-002","CAM-02,CAM-23","TMP-11,TMP-16","the opponent swings at empty air","none","original S&M asset built on 52 Blocks footwork concepts",0],
+["MX-038","Clapping Trap","defend","52blocks","Both hands clap onto an extended arm to pin it.","sharp two-handed contact, immediate control","MA-44,MA-18","52 Blocks at skilled","hands low and open","opponent's arm pinned across their body","MX-012,MX-048","CAM-33,CAM-14","TMP-11,TMP-04","the opponent is briefly disarmed of one hand","none","original S&M asset built on 52 Blocks trapping concepts",0],
+["MX-039","Stoop Counter","strike","52blocks","Drop under the punch, come back up with the counter.","deep knee bend, head under the arc, rising strike","MA-44,MA-30","52 Blocks at skilled","crouching fast","risen, counter extended","MX-004,MX-035","CAM-18,CAM-30","TMP-04,TMP-09","the opponent is hit while still committed","none","original S&M asset built on 52 Blocks concepts",0],
+["MX-040","Wall Work","envint","52blocks","Use a wall behind you as a brace and a weapon.","back finds the wall, feet brace, hands work from a fixed base","MA-44,MA-40","52 Blocks at skilled","back to a wall","opponent pushed off, wall marked","MX-036,MX-059","CAM-08,CAM-18","TMP-11,TMP-04","the wall becomes an advantage instead of a trap","wall is visibly damaged or marked","original S&M asset",0],
+["MX-041","Short Pocket Flurry","strike","52blocks","Fast close-range hands thrown from inside the shell.","hands fire without the shell opening, elbows stay in","MA-44","52 Blocks at skilled","tight shell","hands out, shell re-closing","MX-033,MX-003","CAM-33,CAM-04","TMP-01,TMP-15","the opponent is hit from a guard they thought was passive","none","original S&M asset built on 52 Blocks concepts",0],
+["MX-042","Give the Mirror","sig","52blocks","Offer an opening on purpose, then punish the taker.","deliberate, readable drop of one hand; eyes stay level","MA-44","52 Blocks at expert","shell with one hand lowered","counter landed, opponent exposed","MX-031,MX-039","CAM-33,CAM-30","TMP-14,TMP-16","the opponent walks into it","opponent is now cautious for the rest of the fight","original S&M asset",0],
+/* ---------------- AUGUSTUS-INSPIRED RHYTHMIC BOXING ---------------- */
+["MX-043","Rhythm Carriage","sig","augustus","A loose, dance-like carriage that never stops moving.","shoulders and hips moving independently, arms relaxed and low","MA-45,MA-30","Rhythmic Boxing at competent","loose, swaying, hands low","still moving, unreadable","MX-044,MX-046","CAM-01,CAM-31","TMP-17,TMP-20","the opponent cannot read the next movement","none","original S&M asset inspired by general characteristics of Emanuel Augustus",0],
+["MX-044","Cadence Break","sig","augustus","Establish a rhythm for three beats, then land off it.","three visible on-beat movements, then one deliberately late","MA-45","Rhythmic Boxing at skilled","swaying on a beat","landed off the beat, opponent blocking nothing","MX-043,MX-045","CAM-33,CAM-30","TMP-16,TMP-20","the opponent defends against the rhythm that just stopped","none","original S&M asset inspired by general characteristics of Emanuel Augustus",0],
+["MX-045","Showboat Pause","comic","augustus","Stop entirely, address the room, then resume.","hands down, a look to the crowd or camera, total stillness","MA-45,MA-41","Rhythmic Boxing at skilled","arms spread, completely open","back in guard before the reply arrives","MX-043,MX-047","CAM-25,CAM-33","TMP-10,TMP-14","the crowd reacts; the opponent is humiliated","opponent emotional state shifts to anger","original S&M asset inspired by general characteristics of Emanuel Augustus",0],
+["MX-046","Shimmy Slip","evade","augustus","A shoulder shimmy that is also a head movement.","hips and shoulders counter-rotate, head leaves the line as a by-product","MA-45","Rhythmic Boxing at competent","swaying","off line, still swaying","MX-035,MX-044","CAM-33,CAM-02","TMP-11,TMP-17","the punch misses and it looks like dancing","none","original S&M asset inspired by general characteristics of Emanuel Augustus",0],
+["MX-047","Hands Down Invitation","sig","augustus","Drop both hands completely and dare them.","arms hanging loose, chin up, feet still working","MA-45","Rhythmic Boxing at expert","arms down, fully open","countered cleanly off their commitment","MX-044,MX-039","CAM-31,CAM-33","TMP-14,TMP-16","the opponent commits badly","opponent is rattled for several beats","original S&M asset inspired by general characteristics of Emanuel Augustus",0],
+["MX-048","Rolling Shoulder Walk","defend","augustus","Advance while rolling both shoulders in alternation.","continuous alternating shoulder roll, forward pressure, hands low","MA-45,MA-44","Rhythmic Boxing at skilled","rolling, advancing","in range, opponent having to retreat","MX-033,MX-041","CAM-07,CAM-04","TMP-02,TMP-17","you arrive without ever being hit on the way in","none","original S&M asset",0],
+["MX-049","Off-Beat Triple","strike","augustus","Three punches, none of them on the beat.","deliberately uneven spacing, musical but wrong","MA-45","Rhythmic Boxing at skilled","loose, hands low","hands out, opponent timing broken","MX-044,MX-041","CAM-33,CAM-30","TMP-15,TMP-20","the opponent's blocking rhythm is useless","none","original S&M asset inspired by general characteristics of Emanuel Augustus",0],
+["MX-050","Walk-Off Taunt","comic","augustus","Turn the back and walk away mid-exchange.","deliberate exit, hands spread, no guard at all","MA-45,MA-41","Rhythmic Boxing at expert","turned away entirely","turned back just in time","MX-045,MX-047","CAM-05,CAM-25","TMP-14,TMP-10","the crowd erupts; the opponent loses discipline","opponent's temperament shifts","original S&M asset",0],
+/* ---------------- DRUNKEN BOXING ---------------- */
+["MX-051","Drunken Sway","evade","drunken","A continuous stagger that happens to avoid everything.","loose spine, knees soft, upper body falling and catching itself","MA-01","Drunken Boxing at competent","swaying, apparently off balance","still swaying, untouched","MX-052,MX-054","CAM-02,CAM-32","TMP-15,TMP-18","every strike misses and it looks like luck","none","documented zui quan concept",1],
+["MX-052","Stumble Entry","strike","drunken","Fall forward into range and strike out of the fall.","genuine loss of balance converted into a committed strike","MA-01","Drunken Boxing at skilled","falling forward","arrived, strike landed, balance recovered","MX-051,MX-055","CAM-04,CAM-30","TMP-13,TMP-16","arrives from a direction nobody defends","none","documented zui quan concept",1],
+["MX-053","Cup Hand Strike","strike","drunken","Strike thrown as if holding a cup that must not spill.","hand held in a cup shape, wrist leading, elbow loose","MA-01","Drunken Boxing at competent","hand cupped, arm hanging","hand turned over, cup empty","MX-052,MX-006","CAM-33,CAM-14","TMP-03,TMP-11","comic and effective at once","none","documented zui quan concept",1],
+["MX-054","Collapse Recovery","defend","drunken","Drop to the floor entirely, then come up striking.","total collapse, a roll or a sit, then a rising strike","MA-01,MA-05","Drunken Boxing at skilled","on the floor, apparently finished","standing, opponent hit","MX-051,MX-039","CAM-08,CAM-11","TMP-12,TMP-13","the opponent thinks it is over","clothing picks up floor dirt","documented zui quan concept",1],
+["MX-055","Wine Pour Deflect","defend","drunken","Deflect a strike with a motion like pouring a drink.","smooth arcing forearm, wrist rolling over","MA-01,MA-15","Drunken Boxing at competent","arm raised, wrist loose","arm poured through, opponent off line","MX-053,MX-028","CAM-33,CAM-02","TMP-15,TMP-03","the attack slides past, elegantly","none","documented zui quan concept",1],
+["MX-056","Lean Past Vertical","evade","drunken","Lean so far back that gravity should have taken over.","spine arched impossibly, one foot anchoring","MA-01,MA-15","Drunken Boxing at expert","leaning past balance","snapped upright, countering","MX-051,MX-052","CAM-18,CAM-16","TMP-09,TMP-18","the audience does not believe it","none","documented zui quan concept staged cinematically",1],
+["MX-057","Sit and Serve","comic","drunken","Sit down on a surface mid-fight, still fighting.","finds a chair, crate or step, keeps working from seated","MA-01,MA-40","Drunken Boxing at skilled","seated, relaxed","standing again, opponent down","MX-054,MX-058","CAM-17,CAM-31","TMP-14,TMP-12","comic, infuriating, effective","furniture is damaged or moved","original S&M asset built on zui quan staging",0],
+["MX-058","Eight Immortals Chain","sig","drunken","A linked sequence of eight collapsing postures.","eight distinct lurching postures flowing without a stop","MA-01,MA-03","Drunken Boxing at expert","first posture, arms loose","eighth posture, opponent overwhelmed","MX-051,MX-052","CAM-35,CAM-02","TMP-15,TMP-01","a showpiece; the fight turns","opponent is comprehensively beaten","documented zui quan form tradition, staged as original choreography",1],
+/* ---------------- CLASSIC CHINESE MARTIAL ARTS CINEMA ---------------- */
+["MX-059","Bench Fight","envint","chinesecinema","A long wooden bench used as reach, shield and weapon.","bench spun, braced, ridden; both hands committed","MA-03,MA-12,MA-40","competent, any discipline","bench lifted","bench broken or planted","MX-060,MX-040","CAM-02,CAM-06","TMP-01,TMP-04","reach advantage; the environment becomes the fight","the bench is destroyed and stays destroyed","documented Hong Kong cinema staging tradition",1],
+["MX-060","Pole Spin Standoff","weapon","chinesecinema","A staff spun to establish distance before anyone moves.","continuous figure-eight spin, feet planted wide","MA-03,MA-19","Shaolin or Wushu at competent","staff spinning","staff stopped, pointed at the opponent","MX-059,MX-061","CAM-02,CAM-25","TMP-01,TMP-14","nobody has moved and the fight is already decided","none","documented wushu and cinema staging",1],
+["MX-061","Ladder Ascent Exchange","envint","chinesecinema","A fight conducted while climbing something.","hands and feet both occupied, strikes thrown one-handed","MA-03,MA-42","skilled acrobat","on the structure, mid-climb","at the top or fallen","MX-062,MX-071","CAM-12,CAM-09","TMP-01,TMP-06","vertical geography becomes the stakes","the structure is damaged","documented Hong Kong cinema staging tradition",1],
+["MX-062","Rooftop Travel","aerial","chinesecinema","Crossing rooftops as if gravity were negotiable.","long weightless strides, tile and dust displaced on landing","MA-03,MA-19","skilled, with a wuxia or fantasy register","launching from a roof edge","landed on another roof","MX-061,MX-073","CAM-09,CAM-24","TMP-06,TMP-18","distance covered impossibly; a chase begins or ends","tiles are dislodged and remain so","documented wuxia cinema convention",1],
+["MX-063","Table Clearance","envint","chinesecinema","A table cleared, flipped and used in one motion.","sweep of the arm, table upended, cups and food scatter","MA-40,MA-12","any","hand on the table edge","table on its side as cover","MX-059,MX-064","CAM-17,CAM-13","TMP-01,TMP-11","the room changes shape mid-fight","debris on the floor stays there","documented Hong Kong cinema staging tradition",1],
+["MX-064","Many Against One Circle","team","chinesecinema","One fighter surrounded, attackers arriving in sequence.","attackers wait their turn by framing, not by standing still","MA-03,MA-12","skilled","centred, surrounded","attackers down around you","MX-065,MX-030","CAM-17,CAM-02","TMP-01,TMP-03","the hero's competence is established","several bodies on the floor","documented Hong Kong cinema staging tradition",1],
+["MX-065","Sequential Dispatch","team","chinesecinema","Each opponent handled with a single distinct technique.","one technique per body, no repeats, continuous flow","MA-03,MA-19","skilled","first opponent arriving","last opponent down","MX-064,MX-066","CAM-35,CAM-01","TMP-01,TMP-04","economy reads as mastery","all opponents accounted for on the floor","documented Hong Kong cinema staging tradition",1],
+["MX-066","Weapon Disarm Flow","weapon","chinesecinema","Take the weapon and keep the motion unbroken.","contact, rotation, the weapon changes hands mid-arc","MA-39,MA-03","skilled","opponent armed, you empty-handed","you armed, opponent empty-handed","MX-060,MX-067","CAM-33,CAM-02","TMP-11,TMP-03","the balance of the fight reverses in one beat","weapon ownership is now reversed","documented Filipino and Chinese martial arts cinema staging",1],
+["MX-067","Stance Declaration","sig","chinesecinema","Settle into a formal stance and hold it.","a complete stop, perfect posture, held long enough to read","MA-03,MA-11,MA-19","any trained character","moving","stance set, absolutely still","MX-060,MX-068","CAM-25,CAM-31","TMP-10,TMP-14","the audience is told what style this is","none","documented Chinese martial arts cinema convention",1],
+["MX-068","Form Opening","sig","chinesecinema","The opening salute of a form, performed before a fight.","hands brought together, a bow, then the hands separate","MA-03,MA-19,MA-23","any trained character","hands together","hands apart, guard set","MX-067,MX-060","CAM-33,CAM-04","TMP-02,TMP-14","respect established, then violence","none","documented Chinese martial arts convention",1],
+/* ---------------- EVASION ---------------- */
+["MX-069","Slip","evade","general","Head moves off the line, feet stay.","small rotation at the waist, eyes never leave the target","MA-30","any trained striker","guard up","head off centre","MX-001,MX-035","CAM-33,CAM-30","TMP-11,TMP-04","the punch passes the ear","none","documented boxing fundamental",1],
+["MX-070","Duck Under","evade","general","Drop under a high strike and come up behind it.","knees bend deep, head low, hands up","MA-30,MA-28","any","crouching","behind or beside the opponent","MX-039,MX-019","CAM-08,CAM-23","TMP-04,TMP-11","you are now where their guard is not","none","documented fundamental",1],
+["MX-071","Shoulder Roll Dive","evade","general","Commit to a forward roll to cross distance safely.","tuck, roll over one shoulder, rise facing the target","MA-42,MA-24","competent acrobat","diving forward","risen, facing the opponent","MX-070,MX-049","CAM-08,CAM-24","TMP-01,TMP-13","distance crossed without being hit","clothing picks up floor dirt","documented movement fundamental",1],
+["MX-072","Matrix Lean","evade","general","Lean back under a horizontal strike with impossible balance.","spine bends back, one foot anchors, arms spread","MA-21,MA-42","skilled, fantastical register","leaning back past balance","snapped upright","MX-056,MX-069","CAM-16,CAM-06","TMP-09,TMP-18","spectacular; reserved for one moment","none","cinematic convention, staged as original choreography",0],
+["MX-073","Wall Run Escape","evade","general","Run along a wall to get out of a corner.","two or three steps on the vertical, then a drop or a push off","MA-42","skilled acrobat","cornered","past the opponent, behind them","MX-061,MX-062","CAM-06,CAM-12","TMP-01,TMP-08","the corner stops being a trap","wall is scuffed where the feet landed","documented parkour and cinema convention",1],
+["MX-074","Pivot Out","evade","general","Step and turn so the attack goes past into empty space.","one foot pivots, body rotates, attacker carried past","MA-13,MA-31","competent","side-on","behind the attacker","MX-030,MX-052","CAM-02,CAM-27","TMP-11,TMP-16","the attacker's momentum is used against them","attacker is off balance","documented defensive fundamental",1],
+/* ---------------- GRAPPLING AND THROWS ---------------- */
+["MX-075","Collar Tie","grapple","general","One hand controls the neck at close range.","hand behind the neck, elbow heavy, opponent's posture broken","MA-20,MA-28","competent grappler","clinch","opponent's head pulled down","MX-008,MX-076","CAM-33,CAM-23","TMP-18,TMP-02","posture broken; knees become available","neck strain readable","documented clinch fundamental",1],
+["MX-076","Double Leg","grapple","general","Drop, take both legs, drive through.","level change, head up, hips drive forward","MA-28,MA-29","Wrestling or MMA at competent","upright, then crouched","opponent on their back, you on top","MX-077,MX-080","CAM-08,CAM-04","TMP-01,TMP-11","the fight goes to the floor","both bodies pick up floor dirt","documented wrestling fundamental",1],
+["MX-077","Hip Throw","throw","general","Load the opponent over the hip and turn them over.","grip, turn in, hips lower than theirs, rotate","MA-24,MA-33","Judo or Sambo at competent","gripping, turning in","opponent on the floor, you standing","MX-076,MX-078","CAM-02,CAM-10","TMP-04,TMP-06","a hard landing; wind knocked out","floor impact mark; opponent winded","documented judo fundamental",1],
+["MX-078","Shoulder Slam","throw","general","Lift and drive the opponent into the floor.","full lift, both arms, driven down rather than dropped","MA-28,MA-41","Wrestling at skilled, high power","lifting","opponent flat, you over them","MX-077,MX-079","CAM-10,CAM-30","TMP-04,TMP-09","heaviest throw available; floor reacts","the floor or surface is damaged","documented wrestling and professional wrestling staging",1],
+["MX-079","Joint Lock Control","grapple","general","Isolate a joint and hold it short of damage.","wrist or elbow isolated, body weight applied slowly","MA-31,MA-32,MA-26","Aikido, Hapkido or BJJ at competent","holding a limb","opponent immobilised, compliant","MX-080,MX-026","CAM-33,CAM-17","TMP-18,TMP-14","the opponent stops, without injury","opponent's limb is sore afterwards","documented joint control fundamental",1],
+["MX-080","Guard Sweep","grapple","general","From your back, reverse the position entirely.","hips lift, legs lever, the top position changes hands","MA-26","BJJ at competent","on your back, legs engaged","on top, opponent beneath","MX-076,MX-079","CAM-17,CAM-08","TMP-02,TMP-11","the floor fight reverses","both bodies dirtier","documented BJJ fundamental",1],
+["MX-081","Standing Choke Release","grapple","general","Escape a choke from behind without striking.","chin tucked, hips drop, turn into the arm","MA-24,MA-26","competent grappler","being choked from behind","free, facing the attacker","MX-079,MX-074","CAM-33,CAM-23","TMP-18,TMP-13","escape without harm","breathing affected briefly","documented escape fundamental",1],
+["MX-082","Fireman Carry","throw","general","Pick them up across the shoulders and drop them.","duck under, both arms, straighten, turn, release","MA-28,MA-41","Wrestling at skilled, high power","ducked under","opponent down behind you","MX-078,MX-077","CAM-02,CAM-10","TMP-03,TMP-06","theatrical and decisive","floor impact; opponent winded","documented wrestling and staged wrestling convention",1],
+/* ---------------- ACROBATICS AND AERIAL ---------------- */
+["MX-083","Kip Up","acro","general","From flat on the back to standing in one motion.","legs whip over, hips snap, hands push, land on the feet","MA-42,MA-21","competent acrobat","flat on the back","standing, guard set","MX-071,MX-054","CAM-08,CAM-11","TMP-01,TMP-13","momentum is restored instantly","floor dirt on the back","documented acrobatic fundamental",1],
+["MX-084","Butterfly Twist","acro","general","Horizontal spinning aerial with no hands.","body turns flat and inverted, legs trailing, lands facing forward","MA-43,MA-19","Tricking or Wushu at skilled","loading on one leg","landed facing forward","MX-022,MX-085","CAM-02,CAM-16","TMP-06,TMP-03","pure display; reads as superhuman","none","documented tricking and wushu move",1],
+["MX-085","Vault Over","acro","general","Clear an obstacle without slowing down.","hands touch the surface, legs tuck through, no pause","MA-42","competent acrobat","running at the obstacle","past it, still running","MX-073,MX-086","CAM-06,CAM-24","TMP-01,TMP-08","the obstacle is not an obstacle","surface is scuffed or displaced","documented parkour fundamental",1],
+["MX-086","Drop Landing","aerial","general","Land from a height and absorb it properly.","knees and hips absorb, one hand touches down, head stays up","MA-42","any","falling","crouched, risen immediately","MX-085,MX-083","CAM-10,CAM-08","TMP-04,TMP-06","arrival with weight; the floor records it","dust and debris displaced; impact mark","documented movement fundamental",1],
+["MX-087","Flying Knee","aerial","general","Leap and drive the knee at head height.","both feet leave the floor, knee leads, arms pull down","MA-20,MA-29","Muay Thai at skilled","running or stepping in","landed past the opponent","MX-008,MX-086","CAM-02,CAM-30","TMP-04,TMP-09","fight-ending impact","a clean landing incapacitates","documented Muay Thai concept",1],
+["MX-088","Aerial Pass","aerial","general","Pass over the opponent entirely and land behind them.","jump, tuck or twist above them, land facing their back","MA-42,MA-21","skilled acrobat","launching","behind the opponent","MX-084,MX-074","CAM-24,CAM-16","TMP-06,TMP-18","position reversed; spectacular","none","cinematic convention, staged as original choreography",0],
+/* ---------------- ENVIRONMENTAL ---------------- */
+["MX-089","Corner Trap","envint","general","Drive the opponent into a corner and keep them there.","steady forward pressure, angles cut off, no retreat offered","MA-30,MA-44","competent","advancing","opponent cornered","MX-036,MX-041","CAM-07,CAM-04","TMP-02,TMP-01","the opponent runs out of options","none","documented ring strategy",1],
+["MX-090","Throw Into Furniture","envint","general","Send the opponent through the set.","grip, turn, release toward something breakable","MA-28,MA-40","competent","holding the opponent","opponent amongst wreckage","MX-077,MX-063","CAM-06,CAM-13","TMP-04,TMP-09","the location takes damage with the body","furniture destroyed and stays destroyed","documented cinema staging",1],
+["MX-091","Improvised Object","envint","general","Pick up whatever is there and use it once.","grabbed without looking, used immediately, discarded or broken","MA-40","any","hand finding an object","object broken or dropped","MX-063,MX-090","CAM-33,CAM-34","TMP-01,TMP-11","the fight is dirtier than it was","object is gone from the set afterwards","documented cinema staging",1],
+["MX-092","Doorway Choke Point","envint","general","Use a narrow space so only one can come at a time.","back to the frame, body filling the gap","MA-02,MA-40","any","in the doorway","opponents stacked outside it","MX-034,MX-089","CAM-17,CAM-04","TMP-02,TMP-14","numbers stop mattering","doorframe is damaged","documented cinema staging",1],
+["MX-093","Surface Displacement","envint","general","Movement that visibly disturbs the floor covering.","every step throws up grain, dust, water or ash","MA-40","any","standing on the surface","surface permanently marked","MX-086,MX-019","CAM-08,CAM-17","TMP-04,TMP-18","the floor records the whole fight","displacement accumulates and never resets","original S&M asset",0],
+["MX-094","Rain Fight Adjustment","envint","general","Fighting wet: grip fails, footing fails, vision fails.","hands slip, feet slide on contact, water sprays on impact","MA-40","any","standing in the wet","soaked, footing compromised","MX-093,MX-019","CAM-08,CAM-30","TMP-04,TMP-18","everything is harder and looks better","clothing soaked for the rest of the scene","original S&M asset",0],
+/* ---------------- SILENT COMEDY AND CARTOON ---------------- */
+["MX-095","Delayed Fall","comic","general","Stand upright for a beat too long, then fall.","held stillness, then a stiff topple with no attempt to catch it","MA-41","any","upright, apparently fine","flat on the floor","MX-096,MX-083","CAM-31,CAM-25","TMP-12,TMP-14","the laugh is in the wait","comically dusty","documented silent comedy convention",1],
+["MX-096","Double Take","comic","general","Look, look away, look again faster.","two head turns, the second sharper, eyes widening","MA-41","any","looking away","staring, frozen","MX-095,MX-097","CAM-33,CAM-14","TMP-12,TMP-10","the audience sees the realisation arrive","none","documented comedy convention",1],
+["MX-097","Chase Pile-Up","comic","general","Several bodies arriving in the same doorway.","sequential collisions, each one worse, nobody hurt","MA-41","any","running in sequence","heap on the floor","MX-095,MX-092","CAM-17,CAM-13","TMP-01,TMP-12","slapstick with no consequence","furniture scattered","documented slapstick convention",1],
+["MX-098","Exaggerated Wind-Up","comic","general","Telegraph a punch so far it becomes a joke.","arm circles several times, whole body loads absurdly","MA-41","any","winding up visibly","swung and missed entirely","MX-096,MX-099","CAM-02,CAM-25","TMP-14,TMP-12","the opponent has time to leave","none","documented cartoon convention",1],
+["MX-099","Stretch and Snap","comic","general","A limb extends further than anatomy allows, then snaps back.","smooth impossible extension, elastic return","","cartoon or exaggerated register only","arm loading","arm snapped back to normal","MX-098,MX-100","CAM-06,CAM-14","TMP-08,TMP-16","pure cartoon physics","no injury; anatomy resets","documented cartoon animation convention",1],
+["MX-100","Hole in the Wall Exit","comic","general","Leave through a wall, leaving a body-shaped hole.","impact, then a clean silhouette hole with dust","","cartoon register only","driven backwards","gone, outline left behind","MX-090,MX-099","CAM-05,CAM-25","TMP-01,TMP-10","the biggest laugh in the fight","the hole stays in the wall","documented cartoon animation convention",1],
+["MX-101","Squash Landing","comic","general","Compress on impact, then pop back to shape.","body flattens on contact then rebounds taller","","cartoon register only","falling","standing, slightly too tall","MX-099,MX-083","CAM-08,CAM-30","TMP-11,TMP-08","weight without injury","none","documented squash-and-stretch principle",1],
+["MX-102","Silent Pursuit Tiptoe","comic","general","Exaggerated quiet movement that is obviously loud.","high knees, pointed toes, enormous care, something squeaks","MA-41","any","creeping","discovered","MX-096,MX-097","CAM-08,CAM-23","TMP-01,TMP-14","tension and comedy at once","none","documented silent comedy convention",1],
+["MX-103","Mirror Routine","comic","general","Two characters moving as reflections of each other.","perfectly matched movement, one eventually failing","MA-41","any, two performers","facing each other","the mismatch revealed","MX-096,MX-095","CAM-17,CAM-31","TMP-02,TMP-12","classic two-person comedy","none","documented silent comedy convention",1],
+/* ---------------- SUPERNATURAL ---------------- */
+["MX-104","Impact Shockwave","super","general","A strike that moves the air and everything in it.","visible pressure ring, dust and debris thrown outward","","registered supernatural capability required","striking","shockwave expanding, environment reacting","MX-105,MX-093","CAM-02,CAM-36","TMP-04,TMP-09","environmental destruction from a single blow","location damage is permanent","original S&M asset",0],
+["MX-105","Afterimage Step","super","general","Move so fast a copy is left behind for a beat.","body gone, translucent residue holding the previous pose","","registered supernatural capability required","standing","elsewhere, image fading","MX-104,MX-106","CAM-13,CAM-20","TMP-09,TMP-19","the opponent attacks an image","none","original S&M asset",0],
+["MX-106","Ground Fracture Stance","super","general","Set the feet and the floor cracks.","weight drops, radial cracks spread from the feet","","registered supernatural capability required","settling into stance","rooted, floor broken","MX-104,MX-067","CAM-08,CAM-18","TMP-14,TMP-04","power demonstrated without a strike","floor is permanently cracked","original S&M asset",0],
+["MX-107","Energy Guard","super","general","A visible barrier formed in front of the body.","hands forward, a surface of light or distortion appears","","registered supernatural capability required","hands raised","barrier holding or shattering","MX-029,MX-104","CAM-33,CAM-04","TMP-11,TMP-18","the attack is stopped visibly","barrier cost is visible as fatigue","original S&M asset",0],
+["MX-108","Phase Through","super","general","Pass through a solid attack or object.","body becomes partially transparent, the attack passes","","registered supernatural capability required","solid","solid again, on the other side","MX-105,MX-088","CAM-24,CAM-16","TMP-18,TMP-09","untouchable for one beat only","visible exhaustion after","original S&M asset",0],
+["MX-109","Gravity Hold","super","general","Hold an opponent off the floor without touching them.","hand raised, opponent suspended, limbs limp","","registered supernatural capability required","hand extended","opponent dropped or thrown","MX-104,MX-107","CAM-10,CAM-18","TMP-18,TMP-14","total control; deeply unsettling","opponent is winded on release","original S&M asset",0],
+/* ---------------- TEAM AND TRANSFORMATION ---------------- */
+["MX-110","Squad Wedge","team","general","Three or more moving forward as one shape.","matched footwork, shoulders aligned, one leader at the point","MA-28","any, three or more performers","formed up","wedge driven through","MX-111,MX-089","CAM-07,CAM-09","TMP-02,TMP-01","numbers used as a single body","none","documented formation convention",1],
+["MX-111","Relay Handoff","team","general","One fighter disengages as another arrives.","the first exits frame as the second enters, no gap","MA-29","any, two or more performers","first engaged","second engaged, first recovering","MX-110,MX-112","CAM-28,CAM-01","TMP-01,TMP-02","continuous pressure; nobody tires","first fighter's fatigue is recorded","documented cinema staging",1],
+["MX-112","Back to Back","team","general","Two fighters covering each other's blind side.","spines touching, rotating together as a unit","MA-29","any, two performers","back to back","still paired, attackers down","MX-110,MX-064","CAM-02,CAM-17","TMP-02,TMP-03","the pair cannot be flanked","none","documented cinema staging",1],
+["MX-113","Synchronised Finish","team","general","Two or more land the final strike on the same frame.","identical timing, mirrored or complementary techniques","MA-29","any, two or more performers","loading together","landed together","MX-112,MX-111","CAM-17,CAM-30","TMP-04,TMP-20","the sequence ends on one image","opponents down simultaneously","documented cinema staging",1],
+["MX-114","Transformation Stagger","transform","general","The change happens mid-fight and it hurts.","posture breaking down, one feature changing at a time, one anchor unchanged","","registered transformation ability required","mid-fight, normal","transformed, stance different","MX-115,MX-104","CAM-04,CAM-10","TMP-18,TMP-08","the fight's rules change","the new form persists until reversed","original S&M asset",0],
+["MX-115","Reversion Collapse","transform","general","The transformation ends and the body pays for it.","form falls away, legs give, breathing ragged","","registered transformation ability required","transformed, spent","normal form, on the floor","MX-114,MX-083","CAM-11,CAM-08","TMP-18,TMP-12","vulnerability immediately after power","exhaustion and damage carry forward","original S&M asset",0]
+];
+function mxById(id){for(var i=0;i<MOVEX.length;i++)if(MOVEX[i][0]===id)return MOVEX[i];return null;}
+function mxByCat(cat){return MOVEX.filter(function(m){return m[2]===cat;});}
+function mxByCollection(c){return MOVEX.filter(function(m){return m[3]===c;});}
+function mxSearch(q,cat,coll,docOnly){
+ q=(q||"").toLowerCase().trim();
+ return MOVEX.filter(function(m){
+  if(cat&&m[2]!==cat)return false;
+  if(coll&&m[3]!==coll)return false;
+  if(docOnly===1&&m[16]!==1)return false;
+  if(docOnly===0&&m[16]!==0)return false;
+  if(!q)return true;
+  return (m[1]+" "+m[4]+" "+m[5]+" "+m[7]+" "+m[13]+" "+m[15]).toLowerCase().indexOf(q)>-1;
+ });
+}
+/* eligibility: a move is only available if the character is registered for one of
+   its disciplines, or the move requires none */
+function mxEligible(cid,mid){
+ var m=mxById(mid);if(!m)return {ok:false,why:"unknown movement"};
+ var need=(m[6]||"").split(",").map(function(s){return s.trim();}).filter(Boolean);
+ if(!need.length)return {ok:true,why:m[7]};
+ if(typeof dnaEligible!=="function")return {ok:true,why:m[7]};
+ for(var i=0;i<need.length;i++){var e=dnaEligible(cid,need[i]);if(e.ok)return {ok:true,why:e.why};}
+ var names=need.map(function(id){var a=(typeof maById==="function")?maById(id):null;return a?a[1]:id;});
+ return {ok:false,why:m[1]+" needs "+names.join(" or ")+", and this character has no registered training in any of them. "+m[7]+"."};
+}
+/* selected movements, fed to Action, Rhythm, Fight, Consequence and Compile */
+function mxPicked(){S.mxPick=S.mxPick||[];return S.mxPick;}
+function mxToggle(id){
+ var L=mxPicked(),i=L.indexOf(id);
+ if(i<0)L.push(id);else L.splice(i,1);save();
+ if(CUR_VIEW==="moves"&&typeof renderMoves==="function")renderMoves();
+}
+function mxClear(){S.mxPick=[];save();if(typeof renderMoves==="function")renderMoves();}
+function mxLaw(ids){
+ var list=(ids&&ids.length?ids:mxPicked()).map(mxById).filter(Boolean);
+ if(!list.length)return "";
+ var s=" MOVEMENT ("+list.length+" registered asset"+(list.length===1?"":"s")+", in order) - ";
+ s+=list.map(function(m,i){
+  return "["+(i+1)+"] "+m[1]+": "+m[5]+". Starts "+m[8]+"; ends "+m[9]+". Outcome: "+m[13]+
+   (m[14]&&m[14]!=="none"?(". Continuity: "+m[14]):"");
+ }).join(" ");
+ var cams=[],tmps=[];
+ list.forEach(function(m){
+  (m[11]||"").split(",").forEach(function(c){c=c.trim();if(c&&cams.indexOf(c)<0)cams.push(c);});
+  (m[12]||"").split(",").forEach(function(c){c=c.trim();if(c&&tmps.indexOf(c)<0)tmps.push(c);});
+ });
+ if(cams.length&&typeof camById==="function")
+  s+=" Recommended camera for these: "+cams.slice(0,4).map(function(c){var x=camById(c);return x?x[1]:c;}).join(", ")+".";
+ if(tmps.length&&typeof tmpById==="function")
+  s+=" Recommended timing: "+tmps.slice(0,4).map(function(c){var x=tmpById(c);return x?x[1]:c;}).join(", ")+".";
+ var orig=list.filter(function(m){return m[16]===0;});
+ if(orig.length)s+=" "+orig.length+" of these are ORIGINAL S&M animation assets, not documented traditional techniques:"+
+  " do not present them as authentic named techniques of any real discipline.";
+ s+=" Perform these as staged cinematic choreography with fictional outcomes.";
+ return s;
+}
+/* continuity: push each selected movement's implication into the engine */
+function mxToConsequence(entId){
+ if(typeof cqEnsure!=="function"){toast("Consequence Engine unavailable",1);return;}
+ var list=mxPicked().map(mxById).filter(Boolean),n=0;
+ cqEnsure(entId);
+ list.forEach(function(m){
+  if(m[14]&&m[14]!=="none"){cqEvent(entId,m[1]+" - "+m[14]);n++;}
+ });
+ save();toast(n?(n+" continuity note"+(n===1?"":"s")+" logged"):"These movements leave no continuity marks");
+}
+
+/* ---- 52 PROOF: separate creative development. Structure only.
+   Proposed names are NOT promoted to canon and the discipline is NOT assigned
+   to any character. Sterling's registered discipline remains 52 Blocks. ---- */
+var PROOF_DIVISIONS=[
+ ["shield","The Shield","Defence. Everything that keeps you in the fight.",13],
+ ["stagger","The Stagger","Deception. Everything that makes them wrong about where you are.",13],
+ ["groove","The Groove","Rhythm. Everything that makes the timing yours.",13],
+ ["proof","The Proof","Conclusion. Everything that ends it.",13]
+];
+function proofState(){S.proof=S.proof||{moves:[],status:"development",note:""};return S.proof;}
+function proofCount(div){return proofState().moves.filter(function(m){return m.div===div;}).length;}
+function proofAdd(){
+ var nm=((($("pfName")||{}).value)||"").trim(),dv=((($("pfDiv")||{}).value)||"shield");
+ var ds=((($("pfDesc")||{}).value)||"").trim();
+ if(!nm){toast("Name the movement first",1);return;}
+ var P=proofState();
+ if(proofCount(dv)>=13){toast("That division already holds its thirteen",1);return;}
+ P.moves.push({id:"PF-"+uid(),name:nm,div:dv,desc:ds,status:"proposed",ts:Date.now()});
+ save();if($("pfName"))$("pfName").value="";if($("pfDesc"))$("pfDesc").value="";
+ renderMoves();toast("Proposed - not canon until you approve it");
+}
+function proofSetStatus(id,v){
+ var P=proofState();
+ for(var i=0;i<P.moves.length;i++)if(P.moves[i].id===id){P.moves[i].status=v;save();renderMoves();return;}
+}
+function proofDel(id){var P=proofState();P.moves=P.moves.filter(function(m){return m.id!==id;});save();renderMoves();}
+
+/* ---------------------------- MOVEMENTS ROOM ---------------------------- */
+function mxState(){S.mxUI=S.mxUI||{q:"",cat:"",coll:"",doc:"",tab:"library"};return S.mxUI;}
+function renderMoves(){
+ var b=$("movesBody");if(!b)return;
+ var U=mxState(),picked=mxPicked(),H=[];
+ H.push('<div class="card"><div class="row" style="justify-content:space-between;align-items:center">'+
+  '<h2 style="margin:0">Movement Library</h2><span class="hint" style="margin:0">SM-MOVE-LIB v2</span></div>'+
+  '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:4px">'+MOVEX.length+' movement assets, already registered and individually selectable. Nothing needs filling in first. '+
+  MOVEX.filter(function(m){return m[16]===1;}).length+' are documented techniques; '+
+  MOVEX.filter(function(m){return m[16]===0;}).length+' are original S&amp;M animation assets and are labelled as such.</div>'+
+  '<div class="row" style="margin-top:8px">'+
+   ['library','Library','collections','Collections','picked','Selected ('+picked.length+')','proof','52 Proof'].reduce(function(a,v,i,arr){
+     if(i%2)return a;
+     return a+'<button class="btn '+(U.tab===arr[i]?"green":"ghost")+' sm" onclick="S.mxUI.tab=&quot;'+arr[i]+'&quot;;save();renderMoves()">'+arr[i+1]+'</button>';},"")+
+  '</div></div>');
+
+ if(U.tab==="collections"){
+  H.push('<div class="card"><h3 style="margin:0 0 4px">Collections</h3>'+
+   MOVE_COLLECTIONS.map(function(c){var n=mxByCollection(c[0]).length;
+    return '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)">'+
+     '<div class="row" style="justify-content:space-between;align-items:center">'+
+      '<b>'+esc(c[1])+'</b><span>'+
+      (n?'<button class="btn ghost sm" style="padding:1px 8px" onclick="S.mxUI.tab=&quot;library&quot;;S.mxUI.coll=&quot;'+c[0]+'&quot;;S.mxUI.cat=&quot;&quot;;save();renderMoves()">'+n+' moves</button>':'<span class="hint" style="margin:0">structure only</span>')+
+      '</span></div>'+
+     '<div class="hint" style="text-transform:none;letter-spacing:0;margin:0">'+esc(c[2])+'</div></div>';}).join("")+
+   '</div>');
+ } else if(U.tab==="proof"){
+  var P=proofState(),total=P.moves.length;
+  H.push('<div class="card"><h3 style="margin:0 0 4px">52 Proof <span class="hint" style="margin:0">separate development</span></h3>'+
+   '<div class="hint" style="text-transform:none;letter-spacing:0">A proposed original SMH discipline, target fifty-two movements across four divisions of thirteen. It is held here as a development project: nothing is canon until you approve it, and it is not assigned to any character. Sterling\'s registered discipline remains 52 Blocks.</div>'+
+   '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px">'+total+' of 52 proposed &middot; '+
+    P.moves.filter(function(m){return m.status==="canon";}).length+' approved as canon</div>'+
+   PROOF_DIVISIONS.map(function(d){return '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:4px"><b>'+d[1]+'</b> ('+proofCount(d[0])+'/'+d[3]+') &mdash; '+esc(d[2])+'</div>';}).join("")+
+   '<label class="fld">Propose a movement</label>'+
+   '<div class="row"><input id="pfName" placeholder="name it" style="flex:1">'+
+   '<select id="pfDiv" style="flex:0 0 auto">'+PROOF_DIVISIONS.map(function(d){return '<option value="'+d[0]+'">'+d[1]+'</option>';}).join("")+'</select></div>'+
+   '<input id="pfDesc" placeholder="what it does" style="margin-top:4px">'+
+   '<button class="btn green sm" style="margin-top:6px" onclick="proofAdd()">Propose</button></div>');
+  if(P.moves.length)H.push('<div class="card"><h3 style="margin:0 0 4px">Proposed</h3>'+
+   P.moves.map(function(m){var d=PROOF_DIVISIONS.filter(function(x){return x[0]===m.div;})[0];
+    return '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)">'+
+     '<div class="row" style="justify-content:space-between;align-items:center">'+
+      '<b>'+esc(m.name)+'</b><span>'+
+      '<select onchange="proofSetStatus(&quot;'+m.id+'&quot;,this.value)" style="width:auto">'+
+       ["proposed","provisional","approved","canon","deprecated"].map(function(s){return '<option value="'+s+'"'+(m.status===s?' selected':'')+'>'+s+'</option>';}).join("")+'</select> '+
+      '<button class="btn ghost sm" style="padding:1px 8px" onclick="proofDel(&quot;'+m.id+'&quot;)">&times;</button></span></div>'+
+     '<div class="hint" style="text-transform:none;letter-spacing:0;margin:0">'+(d?d[1]:m.div)+(m.desc?(' &middot; '+esc(m.desc)):'')+'</div></div>';}).join("")+
+   '</div>');
+ } else if(U.tab==="picked"){
+  H.push('<div class="card"><h3 style="margin:0 0 4px">Selected sequence <span class="hint" style="margin:0">'+picked.length+'</span></h3>'+
+   '<div class="hint" style="text-transform:none;letter-spacing:0">These feed Action, Rhythm, the Fight Room, the Consequence Engine and the Master Compiler, in this order.</div>'+
+   (picked.length?('<div style="margin-top:6px">'+picked.map(function(id,i){var m=mxById(id);if(!m)return "";
+     return '<div class="row" style="justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)">'+
+      '<span>'+(i+1)+'. '+esc(m[1])+' <span class="hint" style="margin:0">'+m[0]+'</span></span>'+
+      '<button class="btn ghost sm" style="padding:1px 8px" onclick="mxToggle(&quot;'+id+'&quot;)">&times;</button></div>';}).join("")+
+    '</div><div class="row" style="margin-top:8px;flex-wrap:wrap">'+
+     '<button class="btn ghost sm" onclick="mxClear()">clear all</button>'+
+     ((S.cast||[]).length?'<button class="btn ghost sm" onclick="mxToConsequence((S.cast[0]||{}).id)">log continuity to '+esc(((S.cast[0]||{}).name)||"cast")+'</button>':"")+
+    '</div>'+
+    '<textarea rows="8" readonly style="margin-top:8px">'+esc(mxLaw().trim())+'</textarea>')
+    :'<div class="hint">Nothing selected yet.</div>')+
+   '</div>');
+ } else {
+  H.push('<div class="card">'+
+   '<label class="fld">Category</label><select onchange="S.mxUI.cat=this.value;save();renderMoves()">'+
+    '<option value="">all categories</option>'+
+    MOVE_CATS.map(function(c){var n=mxByCat(c[0]).length;return '<option value="'+c[0]+'"'+(U.cat===c[0]?' selected':'')+'>'+c[1]+' ('+n+')</option>';}).join("")+
+   '</select>'+
+   '<label class="fld">Collection</label><select onchange="S.mxUI.coll=this.value;save();renderMoves()">'+
+    '<option value="">all collections</option>'+
+    MOVE_COLLECTIONS.filter(function(c){return mxByCollection(c[0]).length;}).map(function(c){
+     return '<option value="'+c[0]+'"'+(U.coll===c[0]?' selected':'')+'>'+c[1]+' ('+mxByCollection(c[0]).length+')</option>';}).join("")+
+   '</select>'+
+   '<label class="fld">Provenance</label><select onchange="S.mxUI.doc=this.value;save();renderMoves()">'+
+    '<option value=""'+(U.doc===""?' selected':'')+'>both</option>'+
+    '<option value="1"'+(U.doc==="1"?' selected':'')+'>documented techniques only</option>'+
+    '<option value="0"'+(U.doc==="0"?' selected':'')+'>original S&amp;M assets only</option>'+
+   '</select>'+
+   '<input placeholder="search - try shoulder, floor, comic, rhythm, knockdown" value="'+esc(U.q||"")+'" oninput="S.mxUI.q=this.value;save();mxPaint()" style="margin-top:8px"></div>');
+  H.push('<div id="mxList"></div>');
+ }
+ b.innerHTML=H.join("");
+ if(U.tab==="library"||!U.tab)mxPaint();
+}
+function mxPaint(){
+ var el=$("mxList");if(!el)return;
+ var U=mxState(),doc=U.doc===""?undefined:(+U.doc);
+ var rows=mxSearch(U.q,U.cat,U.coll,doc),picked=mxPicked();
+ if(!rows.length){el.innerHTML='<div class="card"><div class="hint">Nothing matches that.</div></div>';return;}
+ el.innerHTML='<div class="card"><div class="hint">'+rows.length+' of '+MOVEX.length+'</div></div>'+
+  rows.map(function(m){
+   var on=picked.indexOf(m[0])>-1,coll=MOVE_COLLECTIONS.filter(function(c){return c[0]===m[3];})[0];
+   var cat=MOVE_CATS.filter(function(c){return c[0]===m[2];})[0];
+   return '<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;align-items:flex-start">'+
+    '<div><b>'+esc(m[1])+'</b> <span class="hint" style="margin:0">'+m[0]+'</span>'+
+     '<div class="hint" style="text-transform:none;letter-spacing:0;margin:0">'+(cat?cat[1]:m[2])+(coll&&m[3]!=="general"?(' &middot; '+esc(coll[1])):'')+
+     ' &middot; <span style="color:'+(m[16]===1?"#9ac6a0":"#e0b46a")+'">'+(m[16]===1?"documented":"original S&amp;M asset")+'</span></div></div>'+
+    '<button class="btn '+(on?'green':'ghost')+' sm" style="padding:1px 10px" onclick="mxToggle(&quot;'+m[0]+'&quot;)">'+(on?'&#10003;':'+')+'</button></div>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:4px">'+esc(m[4])+'</div>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:4px"><b>Performance:</b> '+esc(m[5])+'</div>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0"><b>Start:</b> '+esc(m[8])+' &rarr; <b>End:</b> '+esc(m[9])+'</div>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0"><b>Eligibility:</b> '+esc(m[7])+'</div>'+
+    (m[6]?'<div class="hint" style="text-transform:none;letter-spacing:0"><b>Disciplines:</b> '+
+      m[6].split(",").map(function(id){var a=(typeof maById==="function")?maById(id.trim()):null;return a?a[1]:id;}).join(", ")+'</div>':"")+
+    '<div class="hint" style="text-transform:none;letter-spacing:0"><b>Camera:</b> '+
+      (m[11]||"").split(",").map(function(c){var x=(typeof camById==="function")?camById(c.trim()):null;return x?x[1]:c;}).join(", ")+
+      ' &middot; <b>Timing:</b> '+
+      (m[12]||"").split(",").map(function(c){var x=(typeof tmpById==="function")?tmpById(c.trim()):null;return x?x[1]:c;}).join(", ")+'</div>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0"><b>Outcome:</b> '+esc(m[13])+'</div>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0"><b>Continuity:</b> '+esc(m[14])+'</div>'+
+    '<div class="hint" style="text-transform:none;letter-spacing:0;color:#9a9aa2"><b>Source:</b> '+esc(m[15])+'</div>'+
     '</div>';
   }).join("");
 }
@@ -7635,7 +8496,7 @@ function uxSetMode(m){if(UX_MODES.indexOf(m)<0)return uxMode();S.uxMode=m;save()
 function projActive(){return (S.projects||[]).find(function(p){return p.id===S.activeProject;})||null;}
 function projCreate(name,concept){var p={id:uid(),name:(name||"New Drop").trim()||"New Drop",concept:(concept||"").trim(),created:Date.now(),updated:Date.now(),items:[]};if(!S.projects)S.projects=[];S.projects.unshift(p);S.activeProject=p.id;save();return p;}
 function projAttach(type,title,content){var p=projActive();if(!p){p=projCreate("New Drop","");toast("Started \u201cNew Drop\u201d \u2014 rename it in Projects.");}p.items.unshift({id:uid(),type:type,title:(title||type),content:(content||""),created:Date.now()});p.updated=Date.now();save();toast("Saved to "+p.name+".");var v=$("view-projects");if(v&&v.classList.contains("active"))renderProjects();return true;}
-function projDelete(id){var p=(S.projects||[]).find(function(x){return x.id===id;});if(!p)return;if(!confirm("Delete \u201c"+p.name+"\u201d and its "+(p.items||[]).length+" item(s)? Can\u2019t be undone."))return;S.projects=(S.projects||[]).filter(function(x){return x.id!==id;});if(S.activeProject===id)S.activeProject=(S.projects[0]&&S.projects[0].id)||"";save();renderProjects();toast("Project deleted.");}
+function projDelete(id){var p=(S.projects||[]).find(function(x){return x.id===id;});if(!p)return;if(!confirm("Delete \u201c"+p.name+"\u201d and its "+(p.items||[]).length+" item(s)? Can\u2019t be undone."))return;S.projects=(S.projects||[]).filter(function(x){return x.id!==id;});if(S.activeProject===id){var _nx=(S.projects[0]&&S.projects[0].id)||"";try{projCreativeSwitch(S.activeProject,_nx);}catch(e){}S.activeProject=_nx;}save();renderProjects();toast("Project deleted.");}
 function projSetActive(id){S.activeProject=id;save();renderProjects();var p=projActive();toast(p?("Active: "+p.name):"No active project.");}
 function projItemDel(pid,iid){var p=(S.projects||[]).find(function(x){return x.id===pid;});if(!p)return;p.items=(p.items||[]).filter(function(i){return i.id!==iid;});p.updated=Date.now();save();renderProjects();}
 function projGrab(kind){

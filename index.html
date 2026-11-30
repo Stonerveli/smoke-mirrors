@@ -17098,9 +17098,7 @@ function crSheet(id){
  H.push('<div class="rbtns"><button class="btn ghost sm" onclick="crSheetClose()">close</button></div>');
  box.innerHTML=H.join("");
  s.classList.add("on");
- crImgResolve(id).then(function(c){
-  if(croState().sheet===id&&c&&c.thumb){var h=box.querySelector(".crhero img");if(h&&h.src!==c.url){crSheet(id);}}
- });
+ try{crSheetAutoResolve(id);}catch(e){}
 }
 /* --------------------------- the prompt preview --------------------------- */
 function crPrevState(){S.crPrev=S.crPrev||{dest:"picture"};return S.crPrev;}
@@ -18579,6 +18577,10 @@ function crSettingsOpen(){
    '<button class="btn ghost sm" onclick="crImgBulk(0,true)">look up all remaining</button>'+
    '<button class="btn ghost sm" onclick="crImgBulkStop()">stop</button>'+
    '<span class="hint" id="crImgProg"></span></div>'+
+  '<div class="rbtns">'+
+   '<button class="btn ghost sm" onclick="if(confirm(&quot;Remove every automatically discovered image? Your uploads and imported packages are kept.&quot;))crImgPurgeDiscovered(false)">remove discovered images</button>'+
+   '<button class="btn ghost sm" onclick="if(confirm(&quot;Remove every discovered image AND block them from returning? Your uploads and imported packages are kept.&quot;))crImgPurgeDiscovered(true)">remove and block</button>'+
+  '</div>'+
   '<div class="crfacts">Discovery accepts freely licensed images only, and only where the file '+
    'evidences the creator&rsquo;s work. Portraits are never used automatically. Where nothing is '+
    'permitted the profile keeps direct links to the real work.</div>'+
@@ -18688,6 +18690,267 @@ function clipWrite(text,okMsg,failMsg){
   if(r===null){if(failMsg&&typeof toast==="function")toast(failMsg,true);return false;}
   if(okMsg&&typeof toast==="function")toast(okMsg);
   return true;
+ });
+}
+
+
+/* ======= v11.60: deleted imagery stays deleted ======= */
+/* ============ v11.60 : rejected imagery stays rejected ====================
+   Five separate paths were restoring deleted images:
+     1 crImgForget deleted the entry, so discovery read it as "never looked up"
+     2 crGalDel removed a gallery item but left the card pointing at it
+     3 crImgResolve OVERWROTE the gallery, bringing deleted hits back wholesale
+     4 crImgBulk treated a cleared card as a candidate
+     5 a resolve already in flight could land after a deletion and rewrite it
+   The ledger below is persisted, so every one of these decisions survives a
+   restart. Nothing here touches curated, uploaded or imported artwork. */
+function crNoState(){S.crImgNo=S.crImgNo||{};return S.crImgNo;}
+function crNo(id){
+ var n=crNoState();
+ if(!n[id])n[id]={fp:[],cleared:0,ts:0};
+ if(!n[id].fp)n[id].fp=[];
+ return n[id];
+}
+function crNoHas(id,fp){return !!fp&&crNo(id).fp.indexOf(fp)>-1;}
+function crNoAdd(id,item){
+ if(!item||!item.url)return;
+ var fp=imgFingerprint(item.url),n=crNo(id);
+ if(n.fp.indexOf(fp)<0)n.fp.push(fp);
+ if(n.fp.length>400)n.fp=n.fp.slice(-400);
+ n.ts=Date.now();
+}
+function crCleared(id){return !!crNo(id).cleared;}
+/* a resolve that was already running when something was deleted must not win */
+var CRIMG_EPOCH={};
+function crBump(id){CRIMG_EPOCH[id]=(CRIMG_EPOCH[id]||0)+1;delete CRIMG_INFLIGHT[id];return CRIMG_EPOCH[id];}
+/* an image the founder put there by hand is never treated as discovered */
+function crIsCurated(it){
+ if(!it)return false;
+ return !!(it.manual||it.pack||it.kind==="founder"||it.kind==="portrait"||
+           it.kind==="demo"||it.tier==="owned"||it.source==="founder");
+}
+/* ---- clearing a card: remembered, and discovery stops until you say so ---- */
+function crImgForget(id){
+ var cur=crImgGet(id);
+ if(cur&&cur.url)crNoAdd(id,cur);
+ var n=crNo(id);n.cleared=1;n.ts=Date.now();
+ delete crImgState()[id];
+ crBump(id);
+ save();
+ if(typeof crPaint==="function")crPaint();
+}
+/* ---- deleting a gallery item: it never comes back, and the card follows ---- */
+function crGalDel(id,i){
+ var g=crGalState();
+ if(!g[id]||!g[id][i])return;
+ var it=g[id][i];
+ crNoAdd(id,it);
+ g[id].splice(i,1);
+ if(!g[id].length)delete g[id];
+ var cur=crImgGet(id);
+ if(cur&&cur.url&&it.url&&cur.url===it.url){
+  delete crImgState()[id];
+  crNo(id).cleared=1;                 /* the card was showing it, so leave it blank */
+ }
+ crBump(id);
+ save();
+ if(typeof crPaint==="function")crPaint();
+}
+/* ---- discovery may only run again when the founder asks ---- */
+function crImgAllow(id,forgetRejections){
+ var n=crNo(id);
+ n.cleared=0;
+ if(forgetRejections)n.fp=[];
+ save();
+ return crImgResolve(id,true);
+}
+function crImgRejectCount(id){return crNo(id).fp.length;}
+/* ---- bulk: drop what was discovered, keep everything you put there ---- */
+function crImgPurgeDiscovered(alsoBlock){
+ var removed=0,kept=0;
+ refLive().forEach(function(r){
+  var id=r[0],g=crGal(id)||[],keep=[];
+  g.forEach(function(it){
+   if(crIsCurated(it)){keep.push(it);kept++;return;}
+   if(alsoBlock)crNoAdd(id,it);
+   removed++;
+  });
+  if(keep.length)crGalState()[id]=keep;else delete crGalState()[id];
+  var cur=crImgGet(id);
+  if(cur&&!crIsCurated(cur)){
+   if(alsoBlock)crNoAdd(id,cur);
+   delete crImgState()[id];
+   if(alsoBlock)crNo(id).cleared=1;
+   /* a curated image still in the gallery takes the card back */
+   if(keep.length)crImgState()[id]=JSON.parse(JSON.stringify(keep[0]));
+  }
+  crBump(id);
+ });
+ save();
+ if(typeof crPaint==="function")crPaint();
+ if(typeof toast==="function")
+  toast(removed+" discovered image"+(removed===1?"":"s")+" removed, "+kept+" of yours kept"+
+        (alsoBlock?" and blocked from coming back":"")+".");
+ return {removed:removed,kept:kept};
+}
+/* ---- discovery, now aware of what you have already thrown out ---- */
+function crImgResolve(id,force){
+ var r=refById(id);
+ if(!r)return Promise.resolve(null);
+ /* a card you cleared stays cleared until you press "look again" */
+ if(crCleared(id)&&!force)return Promise.resolve(crImgGet(id)||null);
+ var cur=crImgGet(id);
+ if(cur&&cur.manual)return Promise.resolve(cur);
+ if(cur&&!force&&cur.kind!=="placeholder"&&cur.kind!=="none")return Promise.resolve(cur);
+ if(crImgWanted(r)==="none"&&!force)return Promise.resolve(crImgPut(id,{kind:"none",ts:Date.now()}));
+ if(CRIMG_INFLIGHT[id])return CRIMG_INFLIGHT[id];
+ var epoch=CRIMG_EPOCH[id]||0;
+ var terms=crImgTerms(r),hits=[],i=0;
+ function next(){
+  if(i>=terms.length)return Promise.resolve();
+  var t=terms[i++];
+  return crFetchJSON(crImgQuery(t))
+   .then(function(j){
+     var pages=(j&&j.query&&j.query.pages)||{};
+     crImgPick(pages,r).forEach(function(h){
+      if(crNoHas(id,imgFingerprint(h.url)))return;        /* already rejected */
+      if(!hits.some(function(x){return x.url===h.url;}))hits.push(h);
+     });
+   })
+   .catch(function(){})
+   .then(function(){return (hits.length>=4)?null:next();});
+ }
+ var p=next().then(function(){
+  delete CRIMG_INFLIGHT[id];
+  /* anything deleted while this was in flight wins over this result */
+  if((CRIMG_EPOCH[id]||0)!==epoch)return crImgGet(id)||null;
+  hits.sort(function(a,b){return (CRIMG_RANK[a.kind]||9)-(CRIMG_RANK[b.kind]||9);});
+  /* merge, never overwrite: your own images and anything still held stay put */
+  var prev=(crGal(id)||[]).filter(function(it){return !crNoHas(id,imgFingerprint(it.url));});
+  var merged=prev.slice();
+  hits.forEach(function(h){
+   if(!merged.some(function(x){return x.url===h.url;}))merged.push(h);
+  });
+  if(merged.length)crGalState()[id]=merged.slice(0,8);
+  var demo=crImgDemo(id);
+  var best=hits[0]||demo||null;
+  if(best&&!crNoHas(id,imgFingerprint(best.url)))return crImgPut(id,best);
+  var want=crImgWanted(r);
+  return crImgPut(id,{kind:(want==="none")?"none":"placeholder",ts:Date.now(),
+   title:"no permitted representative image found",author:"",license:"",page:""});
+ }).catch(function(){
+  delete CRIMG_INFLIGHT[id];
+  if((CRIMG_EPOCH[id]||0)!==epoch)return crImgGet(id)||null;
+  return crImgPut(id,{kind:"placeholder",ts:Date.now(),title:"lookup failed",author:"",license:"",page:""});
+ });
+ CRIMG_INFLIGHT[id]=p;
+ return p;
+}
+/* a cleared card renders blank, and never silently falls back to an old hit */
+function crImgNow(r){
+ var id=r[0],c=crImgGet(id);
+ if(c&&(c.kind==="founder"||c.kind==="portrait"))return c;
+ if(c&&c.url&&crNoHas(id,imgFingerprint(c.url)))c=null;
+ if(c&&c.thumb&&c.kind!=="placeholder"&&c.kind!=="none")return c;
+ if(crCleared(id))
+  return {kind:crImgWanted(r)==="none"?"none":"placeholder",cleared:1,
+          title:"cleared by you",author:"",license:"",page:""};
+ var demo=crImgDemo(id);
+ if(demo&&!crNoHas(id,imgFingerprint(demo.url)))return demo;
+ if(c)return c;
+ return {kind:crImgWanted(r)==="none"?"none":"placeholder",title:"",author:"",license:"",page:""};
+}
+/* the batch leaves cleared cards alone */
+function crImgBulk(limit,includeOptional){
+ if(CRIMG_BULK.on)return;
+ var todo=refLive().filter(function(r){
+  var want=crImgWanted(r);
+  if(want==="none")return false;
+  if(want==="optional"&&!includeOptional)return false;
+  if(crCleared(r[0]))return false;
+  var c=crImgGet(r[0]);
+  return !c||c.kind==="placeholder";
+ });
+ todo.sort(function(a,b){return (crImgWanted(a)==="required"?0:1)-(crImgWanted(b)==="required"?0:1);});
+ if(limit)todo=todo.slice(0,limit);
+ CRIMG_BULK={on:1,done:0,total:todo.length,fail:0,found:{},stopped:0};
+ var i=0,retried={};
+ function step(){
+  if(CRIMG_BULK.stopped||i>=todo.length){
+   CRIMG_BULK.on=0;save();
+   if(typeof crPaint==="function")crPaint();
+   if(typeof crSettingsOpen==="function"&&$("crImgProg"))crSettingsOpen();
+   return;
+  }
+  var id=todo[i++][0];
+  if(crCleared(id)){setTimeout(step,0);return;}
+  crImgResolve(id,false).then(function(c){
+   var k=(c&&c.kind)||"placeholder";
+   if(k==="placeholder"&&!retried[id]){retried[id]=1;i--;CRIMG_BULK.fail++;setTimeout(step,400);return;}
+   CRIMG_BULK.done++;CRIMG_BULK.found[k]=(CRIMG_BULK.found[k]||0)+1;
+   if(CRIMG_BULK.done%5===0&&typeof crPaintProgress==="function")crPaintProgress();
+   setTimeout(step,140);
+  });
+ }
+ step();
+}
+/* an import is an explicit founder action, so it reopens a cleared card */
+function crGalAdd(id,item){
+ var g=crGalState();g[id]=g[id]||[];g[id].push(item);
+ if(crIsCurated(item)){
+  var n=crNo(id);n.cleared=0;
+  var fp=imgFingerprint(item.url);
+  var k=n.fp.indexOf(fp);if(k>-1)n.fp.splice(k,1);
+ }
+ save();
+}
+/* ---- the gallery panel, now honest about what has been cleared ---- */
+function crGalleryHTML(id){
+ var r=refById(id);if(!r)return "";
+ var g=crGal(id),im=crImgNow(r),cleared=crCleared(id),nrej=crImgRejectCount(id),H=[];
+ H.push('<div class="rlab">Reference gallery</div>');
+ if(cleared){
+  H.push('<div class="crfacts" style="color:#e0b46a">This card is cleared. '+
+   (nrej?(nrej+' image'+(nrej===1?' has':'s have')+' been rejected and will not come back. '):"")+
+   'Automatic discovery is off for this creator until you turn it back on.</div>');
+ }else if(!g.length&&im.kind!=="founder"&&im.kind!=="portrait"){
+  H.push('<div class="crfacts">Nothing found yet. Use <b>look up images</b> in settings, upload your own below, or follow the links to the real work.</div>');
+ }
+ if(g.length)H.push('<div class="crgal">'+g.map(function(it,i){
+  var on=(im.url&&it.url===im.url);
+  return '<figure class="crgi'+(on?" on":"")+'">'+
+   '<img loading="lazy" src="'+esc(it.thumb)+'" alt="'+esc(it.title)+'">'+
+   '<figcaption>'+esc(CRIMG_KIND[it.kind]||it.kind)+' &middot; '+esc(it.title)+
+    '<br>'+esc(it.author)+' &middot; '+esc(it.license||CRIMG_LIC_LABEL[it.tier||"unknown"])+
+    (it.study?' &middot; <b style="color:#e0b46a">study only</b>':"")+
+    (crIsCurated(it)?' &middot; <b style="color:#9ac6a0">yours</b>':"")+'</figcaption>'+
+   '<div class="rbtns"><button class="btn '+(on?"green":"ghost")+' sm" onclick="crGalPrimary(&quot;'+id+'&quot;,'+i+')">'+(on?"primary":"make primary")+'</button>'+
+   '<button class="btn ghost sm" onclick="crGalDel(&quot;'+id+'&quot;,'+i+');crSheet(&quot;'+id+'&quot;)">delete</button></div></figure>';
+ }).join("")+'</div>');
+ H.push('<div class="rlab">The work itself</div><div class="rbtns">'+
+  crWorkLinks(r).map(function(l){
+   return '<a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join("")+'</div>');
+ H.push('<div class="crfacts">Where a work cannot be embedded under a permitted licence it is linked, never copied. '+
+  'Everything here is historical study material and is never an approved S&amp;M production asset or a Style Lock target.</div>');
+ H.push('<div class="rbtns">'+
+  (cleared
+   ?('<button class="btn green sm" onclick="crImgAllow(&quot;'+id+'&quot;,false).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})">look again (keeps rejections)</button>'+
+     (nrej?('<button class="btn ghost sm" onclick="crImgAllow(&quot;'+id+'&quot;,true).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})">look again, forget the '+nrej+' rejected</button>'):""))
+   :('<button class="btn ghost sm" onclick="crImgResolve(&quot;'+id+'&quot;,1).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})">look up images</button>'+
+     '<button class="btn ghost sm" onclick="crImgForget(&quot;'+id+'&quot;);crSheet(&quot;'+id+'&quot;)">clear this card</button>'))+
+  '</div>');
+ return H.join("");
+}
+/* reopening a profile must not re-fetch a card you cleared */
+function crSheetAutoResolve(id){
+ if(crCleared(id))return;
+ var c=crImgGet(id);
+ if(c&&c.manual)return;
+ crImgResolve(id).then(function(c2){
+  if(croState().sheet===id&&c2&&c2.thumb){
+   var box=$("crSheetIn"),h=box&&box.querySelector(".crhero img");
+   if(h&&h.src!==c2.url)crSheet(id);
+  }
  });
 }
 

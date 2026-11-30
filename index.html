@@ -368,6 +368,49 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 .crlart img{width:100%;height:100%;object-fit:cover;display:block}
 .crlart .crph b{font-size:14px}
 
+/* v11.60 */
+.crcard.txt .crnm{margin-top:2px}
+.crcard .crwk{font-size:11px;color:var(--bone-dim);margin-top:3px;opacity:.85;line-height:1.3}
+.crph b{font-size:12px;font-weight:700;color:var(--ph);opacity:.9;letter-spacing:.04em;
+ text-transform:uppercase;text-align:center;padding:0 10px;line-height:1.3}
+.crbtn{min-width:44px;min-height:44px;width:44px;height:44px;border-radius:9px}
+.crbtn svg{width:17px;height:17px}
+.crmode{min-height:44px}
+.crscope{min-height:40px}
+.crsub,.crchip{min-height:36px}
+.crviewall{min-height:40px;padding:0 4px}
+.crgear{width:44px;height:44px}
+.crlart.txt{background:transparent;border:0;width:0;margin:0}
+.crgal{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.crgi{margin:0;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:7px}
+.crgi.on{border-color:var(--bud)}
+.crgi img{width:100%;height:84px;object-fit:cover;border-radius:5px;display:block}
+.crgi figcaption{font-size:9.5px;color:var(--bone-dim);line-height:1.35;margin-top:5px}
+.crgi figcaption a{color:var(--bud)}
+.crgi .rbtns{margin-top:6px;gap:5px}
+.crgi .btn{padding:6px 8px;font-size:10.5px}
+.swbanner{position:fixed;left:10px;right:10px;bottom:96px;z-index:120;background:var(--panel);
+ border:1px solid var(--bud);border-radius:10px;padding:11px 12px;display:flex;align-items:center;gap:9px;
+ font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.6)}
+.swbanner span{flex:1}
+.crwvax{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.crwvax .btn{min-height:44px}
+
+.crstat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.crstat>div{background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.crstat b{display:block;font-size:17px;color:var(--bud);line-height:1.1}
+.crstat span{font-size:10px;color:var(--bone-dim);letter-spacing:.04em}
+.crpkg{border:1px solid var(--bud-deep);border-radius:9px;padding:10px;margin-top:6px;background:#0d0d0d}
+.crpkl{max-height:300px;overflow:auto;margin:8px 0}
+.crpkr{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #1a1a1a}
+.crpkr img{width:46px;height:46px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--line)}
+.crpkr .noimg{width:46px;height:46px;border-radius:5px;border:1px dashed rgba(255,255,255,.18);flex:0 0 auto}
+.crpkr b{font-size:12px;display:block}
+.crpkr em{font-style:normal;display:block;font-size:10px;color:var(--bone-dim);line-height:1.35}
+.crpkr.ok b{color:var(--bone)}
+.crpkr.warn em{color:var(--gold)}
+.crpkr.bad em{color:#e08a7e}
+
 </style>
 </head>
 <body>
@@ -1488,7 +1531,7 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
   <label class="fld" style="margin-top:14px">Restore from backup (replaces everything)</label>
   <input type="file" accept=".json,application/json" onchange="bkImport(this)">
 </div>
-<div class="appfooter">Smoke &amp; Mirrors v11.50 · Stoneralia Studio · runs on <a href="https://fal.ai" target="_blank">fal</a></div>
+<div class="appfooter">Smoke &amp; Mirrors v11.60 · Stoneralia Studio · runs on <a href="https://fal.ai" target="_blank">fal</a></div>
 </section>
 </main>
 </div></div>
@@ -1498,10 +1541,15 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 "use strict";
 window.addEventListener("error",function(ev){try{errStrip((ev.message||"Script error")+(ev.lineno?" @ "+ev.lineno+":"+(ev.colno||0):""));}catch(_e){}});
 window.addEventListener("unhandledrejection",function(ev){try{var r=ev.reason;errStrip("Promise: "+((r&&r.message)||r||"unknown"));}catch(_e){}});
-function errStrip(msg){var d=document.getElementById("errstrip");
+function errStrip(msg){
+ if(typeof errEnvironmental==="function"&&errEnvironmental(msg)){
+  try{console.info("[environment] "+msg+" - this is the viewer, not the app.");}catch(_e){}
+  return;
+ }
+ var d=document.getElementById("errstrip");
  if(!d){d=document.createElement("div");d.id="errstrip";d.style.cssText="position:fixed;left:8px;right:8px;bottom:64px;z-index:99998;background:#2b0f0f;border:1px solid #a33;color:#f2ead8;font:12px/1.4 monospace;padding:8px 10px;border-radius:10px;display:flex;gap:8px;align-items:flex-start";
   var sp=document.createElement("span");sp.id="errstriptxt";sp.style.cssText="flex:1;word-break:break-word";
-  var cp=document.createElement("button");cp.textContent="copy";cp.style.cssText="background:none;border:1px solid #a33;color:#f2ead8;border-radius:6px;padding:2px 8px";cp.onclick=function(){try{navigator.clipboard.writeText(document.getElementById("errstriptxt").textContent);}catch(_e){}};
+  var cp=document.createElement("button");cp.textContent="copy";cp.style.cssText="background:none;border:1px solid #a33;color:#f2ead8;border-radius:6px;padding:2px 8px";cp.onclick=function(){try{clipWrite(document.getElementById("errstriptxt").textContent);}catch(_e){}};
   var x=document.createElement("button");x.textContent="✕";x.style.cssText=cp.style.cssText;x.onclick=function(){d.remove();};
   d.appendChild(sp);d.appendChild(cp);d.appendChild(x);
   if(document.body)document.body.appendChild(d);else document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(d);});}
@@ -1637,7 +1685,7 @@ function idbGC(){
  IDB.map.forEach(function(v,k){if(!used.has(k))dead.push(k);});
  dead.forEach(function(k){var v=IDB.map.get(k);IDB.map.delete(k);if(v)IDB.rev.delete(v);});
  return Promise.all(dead.map(idbDel)).then(function(){return dead.length;});}
-function lsBytes(){try{return (localStorage.getItem(LS)||"").length;}catch(e){return 0;}}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){};
+function lsBytes(){try{return (localStorage.getItem(LS)||"").length;}catch(e){return 0;}}try{if(typeof storagePersist==="function")storagePersist();}catch(e){};
 const blank={
   apiKey:"",llmModel:"google/gemini-2.5-flash",llmProvider:"fal",openaiKey:"",openaiModel:"gpt-4o-mini",taskBrains:{lyrics:"fal:anthropic/claude-sonnet-4.5",suno:"openai:gpt-5.6-luna",storyboard:"openai:gpt-5.6-sol",ideas:"fal:anthropic/claude-sonnet-4.5",continuity:"fal:anthropic/claude-sonnet-4.5"},station:"image",
   picked:{image:"fal-ai/nano-banana-2",edit:"fal-ai/nano-banana-2/edit",video:"bytedance/seedance-2.5/reference-to-video",audio:"fal-ai/elevenlabs/sound-effects"},
@@ -1767,10 +1815,11 @@ async function keyTest(which){
   }
  }catch(e){keyStat(which==="fal"?"falKeyStat":"oaKeyStat","Error — network",false);}
 }
-function bkExport(){
+function bkExport(silent){
  try{
   S.lastBackup=Date.now();save();var _prev=0;try{(S.reel||[]).forEach(function(r){if(r&&r.src&&String(r.src).indexOf("data:")===0)_prev++;});}catch(e){}
-  var pay={app:"smoke-and-mirrors",exported:new Date().toISOString(),appVersion:"v9.98",fileVersion:2,previewsIncluded:_prev,falUrlsPreserved:true,data:S};
+  var _inc=silent?false:bkAskSecrets();
+  var pay=bkPayload(_inc);pay.previewsIncluded=_prev;pay.falUrlsPreserved=true;
   var bl=new Blob([JSON.stringify(pay)],{type:"application/json"});
   var u=URL.createObjectURL(bl);var a=document.createElement("a");
   var d=new Date();var nm="smoke-mirrors-backup-"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+".json";
@@ -1839,7 +1888,7 @@ function bkPaint(){
  var used=lsBytes(),cap=5*1024*1024,pct=Math.min(100,Math.round(used/cap*100));
  var col=pct>=80?"var(--red)":(pct>=60?"#c9a94a":"var(--bud)");
  el.innerHTML='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--bone-dim)"><span>'+(Math.round(used/1048576*100)/100)+' MB used</span><span>~5 MB browser limit</span></div>'+(IDB.ok?'<div style="font-size:11px;color:var(--bud);margin-top:2px">🗄 '+IDB.map.size+' image'+(IDB.map.size===1?'':'s')+' in the vault (unlimited, outside this bar)</div>':'')+'<div style="height:8px;border:1px solid var(--line);border-radius:999px;margin-top:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+col+'"></div></div><div id="bkPersist" class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px"></div>';
- try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(function(p){var t=$("bkPersist");if(t)t.textContent=p?"✓ Android granted persistent storage — data protected from auto-eviction.":"⚠ Persistent storage not granted yet — install as app + revisit often to earn it.";});}catch(e){}}
+ try{storagePersisted().then(function(p){if(p===null)return;var t=$("bkPersist");if(t)t.textContent=p?"✓ Android granted persistent storage — data protected from auto-eviction.":"⚠ Persistent storage not granted yet — install as app + revisit often to earn it.";});}catch(e){}}
 function save(){try{try{var _fresh=DropStore.read();if(_fresh)S.dropRun=_fresh;}catch(e){}
  var j=JSON.stringify(IDB.ok?smDehydrate(S):S);localStorage.setItem(LS,j);
  if(IDB.ok)idbFlush();
@@ -2264,9 +2313,9 @@ $("testKey").addEventListener("click",async()=>{
 });
 
 function smStamp(){var d=new Date(),p=function(n){return(n<10?"0":"")+n;};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes());}
-function smExport(){try{var blob=new Blob([JSON.stringify(S)],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="smoke-mirrors-backup-"+smStamp()+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);toast("Backup downloaded.");}catch(e){toast("Export failed: "+(e.message||e),true);}}
+function smExport(){try{var blob=new Blob([JSON.stringify(bkPayload(bkAskSecrets()))],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="smoke-mirrors-backup-"+smStamp()+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);toast("Backup downloaded.");}catch(e){toast("Export failed: "+(e.message||e),true);}}
 function smFallbackCopy(t){try{var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();document.execCommand("copy");ta.remove();toast("Backup copied.");}catch(e){toast("Couldn\u2019t copy \u2014 use Export instead.",true);}}
-function smCopyBackup(){var data=JSON.stringify(S);try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data).then(function(){toast("Backup copied to clipboard.");},function(){smFallbackCopy(data);});}else{smFallbackCopy(data);}}catch(e){smFallbackCopy(data);}}
+function smCopyBackup(){var data=JSON.stringify(bkPayload(false));try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data).then(function(){toast("Backup copied to clipboard.");},function(){smFallbackCopy(data);});}else{smFallbackCopy(data);}}catch(e){smFallbackCopy(data);}}
 function smRestore(text){var parsed;try{parsed=JSON.parse(text);}catch(e){toast("That isn\u2019t valid backup text.",true);return;}if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)){toast("That isn\u2019t a Smoke & Mirrors backup.",true);return;}var known=["cast","sets","csb","board","apiKey","comics","episodes","fight","sunoStruct","taskBrains"],ok=false,i;for(i=0;i<known.length;i++){if(known[i] in parsed){ok=true;break;}}if(!ok&&!confirm("This doesn\u2019t look like a Smoke & Mirrors backup. Import it anyway?"))return;if(!confirm("Restore this backup? It replaces everything currently in the app."))return;try{localStorage.setItem(LS,JSON.stringify(parsed));toast("Restored \u2014 reloading\u2026");setTimeout(function(){location.reload();},700);}catch(e){toast("Restore failed (storage full?): "+(e.message||e),true);}}
 function smImportFile(file){if(!file)return;var reader=new FileReader();reader.onload=function(){smRestore(String(reader.result||""));};reader.onerror=function(){toast("Couldn\u2019t read that file.",true);};reader.readAsText(file);}
 /* ============================================================
@@ -6620,14 +6669,10 @@ function cr2Law(){
   var R=CR2_RESP.filter(function(x){return x[0]===resp;})[0];
   var law=refCraftLaw(C.chairs[resp],R?R[1]:resp,cr2ChairTarget(resp));
   if(law){
+   var _t=cr2ChairTarget(resp);
    var qual=(C.chairs[resp]||[]).map(function(ref){
-    var sl=(C.slots&&C.slots[resp]&&C.slots[resp][ref])||{},o=refById(ref),bits=[];
-    if(!o)return "";
-    if(sl.role==="support")bits.push("supporting influence only");
-    if(sl.scope==="scene")bits.push("this scene only, then it reverts");
-    if(sl.tech)bits.push("take specifically: "+sl.tech);
-    if(sl.note)bits.push(sl.note);
-    return bits.length?(" ("+o[1]+": "+bits.join("; ")+".)"):"";
+    var sl=(C.slots&&C.slots[resp]&&C.slots[resp][ref])||{};
+    return crQualifier(ref,sl,_t);
    }).join("");
    parts.push(law.trim()+qual);
   }
@@ -7227,7 +7272,11 @@ function masterState(){S.master=S.master||{brief:"",shot:"",model:"",cam:"",tmp:
    another. The live keys stay where every module already reads them; a snapshot
    per project is parked in S.projCreative and swapped on switch. ------------ */
 var PROJ_CREATIVE_KEYS=["art","stylelock","styleCand","croom2","story2","spec","refPick",
- "refNameMode","mxPick","conseq","creatures","action","intensity","rhythm","master","camFav"];
+ "refNameMode","mxPick","conseq","creatures","action","intensity","rhythm","master","camFav",
+ /* v11.60: a pending consequence plan and the per-production prompt target are
+    production state and must not follow you into another project. Teams and
+    favorites are deliberately NOT here - they are reusable libraries. */
+ "cqxPlan","crPrev"];
 function projCreativeSnapshot(){
  var out={};
  PROJ_CREATIVE_KEYS.forEach(function(k){out[k]=(S[k]===undefined)?null:S[k];});
@@ -8145,6 +8194,9 @@ function refExampleHTML(id){
     return '<div style="text-align:center">'+
      (imgIsReal(x.img)?imgThumb(x.img,76,x.desc,"imgZoom(&quot;"+zk+"&quot;)")
        :'<div style="width:76px;height:76px;border-radius:6px;border:1px dashed rgba(255,255,255,.2);display:grid;place-items:center;font-size:10px;color:#9a9aa2">no image</div>')+
+     (imgIsReal(x.img)?('<div class="rbtns" style="gap:4px;margin-top:3px;justify-content:center">'+
+       '<button class="btn ghost sm" style="padding:3px 6px;font-size:9.5px" onclick="crImgUseExample(&quot;'+id+'&quot;,&quot;'+x.id+'&quot;)">card</button>'+
+       '<button class="btn ghost sm" style="padding:3px 6px;font-size:9.5px" onclick="crImgGalleryFromExample(&quot;'+id+'&quot;,&quot;'+x.id+'&quot;)">gallery</button></div>'):"")+
      '<div class="hint" style="margin:2px 0 0;font-size:10px;color:'+(x.origin==="original"?"#9ac6a0":"#e0b46a")+'">'+(x.origin==="original"?"original":"historical")+'</div>'+
      '</div>';}).join("")+'</div>');
   ex.forEach(function(x){
@@ -11510,7 +11562,7 @@ function renderRegistry(){
   if(REG_OPEN&&g.records[REG_OPEN]){
     host.innerHTML=regDetail(g.records[REG_OPEN]);
     var bb=$("regBack");if(bb)bb.onclick=function(){REG_OPEN=null;renderRegistry();};
-    var cb=$("regCopy");if(cb)cb.onclick=function(){var t=JSON.stringify(g.records[REG_OPEN],null,2);if(navigator.clipboard)navigator.clipboard.writeText(t);toast("Record JSON copied.");};
+    var cb=$("regCopy");if(cb)cb.onclick=function(){var t=JSON.stringify(g.records[REG_OPEN],null,2);if(navigator.clipboard)clipWrite(t,"Record JSON copied.","Copy failed.");};
     host.querySelectorAll(".regx").forEach(function(el){el.onclick=function(){var f=el.querySelector(".regfull");if(!f)return;var open=f.style.display!=="none";f.style.display=open?"none":"inline";var m=el.querySelector("span[style*=\"opacity:.55\"]");if(m)m.style.display=open?"inline":"none";};});
     return;
   }
@@ -16304,7 +16356,9 @@ boot();
  }).catch(function(e){console.warn("IDB boot failed, localStorage still active",e);});
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+<script>try{refAliasBoot();}catch(e){}
+try{swWatch();}catch(e){}
+try{swRegister();}catch(e){}
 /* ===== SM-CREATIVE-REF-LIB v3 ===== */
 /* ==================== SM-CREATIVE-REF-LIB v3 : facets, delete, shelves ==== */
 var REF_RACE_OPTS=[["","not set"],["black","Black"],["white","White"]];
@@ -16786,7 +16840,7 @@ function crSearchRows(){
  return pool.filter(function(r){
   var hay=[r[1],(r[2]||[]).map(function(d){return REF_DISCIPLINES[d]||d;}).join(" "),
    r[3],r[4],r[12],r[13],r[5],r[6],(r[7]||[]).join(" "),(r[8]||[]).join(" "),
-   refColl(r),refTagsOf(r[0]).join(" "),
+   refColl(r),refTagsOf(r[0]).join(" "),refAliases(r[0]).join(" "),
    (r[9]||[]).map(function(x){var o=refById(x);return o?o[1]:"";}).join(" ")].join(" ").toLowerCase();
   return hay.indexOf(q)>-1;
  });
@@ -17017,6 +17071,7 @@ function crSheet(id){
   ' &middot; <span style="color:'+(refVerified(id)>=2?"#9ac6a0":"#e0b46a")+'">'+esc(rec.verification)+'</span></div>');
  H.push('<div class="rtags">'+crShelvesOf(r).map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>');
  H.push('<div class="crfacts">'+esc(r[5])+'</div>');
+ H.push('<div class="rlab">Credited as</div><div class="crfacts">'+esc(refCreditedAs(r))+(refCredits(id)?(' &middot; '+esc(refCredits(id))):"")+'</div>');
  H.push('<div class="rlab">Representative works</div><div class="crfacts">'+esc(r[12]||r[4]||"none registered")+'</div>');
  H.push('<div class="rlab">Creative DNA &mdash; signature techniques</div><div class="crfacts">'+esc(r[6])+'</div>');
  H.push('<div class="rlab">Recommended production types</div><div class="crfacts">'+esc(r[7].join(", "))+' &middot; '+esc(r[8].join(", "))+'</div>');
@@ -17034,20 +17089,9 @@ function crSheet(id){
   '</div>');
  H.push('<div id="crAssign"></div>');
  /* gallery, links, evidence, notes */
- H.push('<details class="collapse" style="margin-top:12px"><summary>Artwork, sources and verification</summary><div class="body">'+
-  refLinksHTML(id)+
-  '<label class="fld">Verification status</label><select onchange="refSetVerify(&quot;'+id+'&quot;,this.value)">'+
-   REF_VERIFY.map(function(v,i){return '<option value="'+i+'"'+(refVerified(id)===i?' selected':'')+'>'+v+'</option>';}).join("")+'</select>'+
-  crEvidenceHTML(id)+
-  '<label class="fld">Your own source note</label><input value="'+esc(refNotes(id).source)+'" placeholder="where you checked it" oninput="refSetSource(&quot;'+id+'&quot;,this.value)">'+
-  '<label class="fld">Founder notes</label><input value="'+esc(refNotes(id).note)+'" placeholder="your own note" oninput="refSetNote(&quot;'+id+'&quot;,this.value)">'+
-  '<label class="fld">Race</label><select onchange="refSetRace(&quot;'+id+'&quot;,this.value);crSheet(&quot;'+id+'&quot;)">'+
-   REF_RACE_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(refRace(id)===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>'+
-  '<label class="fld">Replace the card image</label>'+refExampleHTML(id)+
-  '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px">Anything you add here marked <b>original</b> becomes this creator&rsquo;s card image, ahead of any external picture. Historical reference stays study material and never becomes an approved production asset.</div>'+
-  '<div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px">'+
-   '<button class="btn sm" style="border-color:#B8392B;color:#e08a7e" onclick="refDelete(&quot;'+id+'&quot;);crPaint()">delete '+esc(r[1])+'</button></div>'+
-  '</div></details>');
+ H.push(refLinkedHTML(id));
+ H.push(crGalleryHTML(id));
+ H.push(crSourcesHTML(id));
  /* collapsed by default, at the bottom */
  H.push('<details class="collapse" style="margin-top:10px" ontoggle="if(this.open)crPreviewPaint(&quot;'+id+'&quot;)"><summary>Prompt preview</summary><div class="body" id="crPrev">'+
   '<div class="hint">open to compile</div></div></details>');
@@ -17256,19 +17300,15 @@ function crTeamLaw(t){
   var ids=(t.chairs[resp]||[]).filter(function(x){return refById(x)&&!refDeleted(x);});
   if(!ids.length)return "";
   var law=refCraftLaw(ids,R?R[1]:resp,cr2ChairTarget(resp));
+  var _t=cr2ChairTarget(resp);
   var extra=ids.map(function(ref){
    var sl=(t.slots&&t.slots[resp]&&t.slots[resp][ref])||{};
-   var bits=[];
-   if(sl.role==="support")bits.push("supporting influence only");
-   if(sl.scope==="scene")bits.push("this scene only, then it reverts");
-   if(sl.tech)bits.push("take specifically: "+sl.tech);
-   if(sl.note)bits.push(sl.note);
-   return bits.length?(" ("+refById(ref)[1]+": "+bits.join("; ")+".)"):"";
+   return crQualifier(ref,sl,_t);
   }).join("");
   return (law||"").trim()+extra;
  }).filter(Boolean);
  if(!parts.length)return "";
- return "CREATIVE ROOM - team \""+t.name+"\". "+(t.brief?(t.brief+" "):"")+parts.join(" ");
+ return "CREATIVE ROOM - team \""+t.name+"\". "+(t.brief?(refScrubNames(t.brief,"picture")+" "):"")+parts.join(" ");
 }
 /* assign straight from a profile */
 function crAssignOpen(ref){
@@ -17375,8 +17415,11 @@ function wvPanelHTML(brief){
     '<div class="hint" style="text-transform:none;letter-spacing:0">matched on '+esc(p.why.join(", ")||"discipline fit")+
     (p.alts.length?(' &middot; alternatives: '+esc(p.alts.map(function(r){return r[1];}).join(", "))):"")+'</div></div>';}).join("")+
   (P.clash.length?('<div class="hint" style="text-transform:none;letter-spacing:0;color:#e0b46a;margin-top:8px">Registered clash: '+esc(P.clash.join("; "))+'</div>'):"")+
-  '<div class="rbtns"><button class="btn green sm" onclick="wvApply()">approve and configure</button>'+
-  '<button class="btn ghost sm" onclick="S.cr.wv=&quot;&quot;;save();crPaintBody()">discard</button></div>'+
+  '<div class="crwvax">'+
+  '<button class="btn green sm" onclick="wvApprove()">approve &amp; apply</button>'+
+  '<button class="btn ghost sm" onclick="wvSave()">save for later</button>'+
+  '<button class="btn ghost sm" onclick="wvModify()">modify proposal</button>'+
+  '<button class="btn ghost sm" onclick="wvReject()">reject</button></div>'+
   '<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px">Nothing is written to the production until you approve it. '+
   'These are creative references, not participation or endorsement by the people named.</div></div>';
 }
@@ -17395,6 +17438,1257 @@ function crOpenFrom(dept){
  var C=croState(),sid=CR_ENTRY[dept]||"";
  C.scope="all";C.q="";C.sub="";C.shelf=sid;if(sid)C.view="grid";
  save();go("croom2");
+}
+
+
+/* =================== v11.60 MAINTENANCE + WORK-FIRST ================== */
+/* ============ v11.60 : credentials, isolation, naming policy ============== */
+/* ---- 1. credentials never ride in a backup unless explicitly asked for ---- */
+var BK_SECRETS=["apiKey","openaiKey"];
+function bkSafe(includeSecrets){
+ var out={},k;
+ for(k in S){if(!Object.prototype.hasOwnProperty.call(S,k))continue;
+  if(!includeSecrets&&BK_SECRETS.indexOf(k)>-1)continue;
+  out[k]=S[k];}
+ return out;
+}
+function bkSecretsHeld(){
+ return BK_SECRETS.filter(function(k){return S[k]&&String(S[k]).length>4;});
+}
+function bkPayload(includeSecrets){
+ return {app:"smoke-and-mirrors",exported:new Date().toISOString(),
+  appVersion:"v11.60",fileVersion:3,
+  credentialsIncluded:!!includeSecrets,
+  credentialsWithheld:includeSecrets?[]:bkSecretsHeld(),
+  data:bkSafe(includeSecrets)};
+}
+function bkAskSecrets(){
+ if(!bkSecretsHeld().length)return false;
+ return confirm("Include your API keys in this backup?\n\nKeys are left out by default. "+
+  "Say yes only if this file is going somewhere private — anyone holding it could spend on your account.");
+}
+/* ---- 2. production isolation: pending plans and per-production room state --- */
+var PROJ_EXTRA_KEYS=["cqxPlan","crPrev","crSel"];
+function projIsolationAudit2(){
+ var miss=[],k;
+ PROJ_EXTRA_KEYS.forEach(function(x){if(PROJ_CREATIVE_KEYS.indexOf(x)<0)miss.push(x);});
+ return miss;
+}
+/* ---- 3. the naming policy has to survive team qualifiers and free text ----- */
+function refNamesAllowed(target){
+ var m=refNameMode();
+ return (m==="all")||(m==="text"&&target!=="picture");
+}
+/* every registered creator name, longest first, for redaction */
+var REF_NAME_RE=null;
+/* words that happen to be somebody's surname but are also ordinary English */
+var REF_NAME_STOP={"young":1,"brown":1,"moore":1,"miller":1,"baker":1,"rock":1,"stone":1,
+ "price":1,"page":1,"wood":1,"fresh":1,"hart":1,"key":1,"carr":1,"ross":1,"lee":1,"judge":1,
+ "parker":1,"murray":1,"wade":1,"hope":1,"marx":1,"bruce":1,"glover":1,"burr":1,"jay":1};
+function refNameRegex(){
+ if(REF_NAME_RE)return REF_NAME_RE;
+ var parts={};
+ REF_LIB.forEach(function(r){
+  var n=r[1];if(!n)return;
+  if(n.length>3)parts[n]=1;
+  /* a founder types "the Giger ribbing", not "the H.R. Giger ribbing" */
+  n.split(/[\s&]+/).forEach(function(tok){
+   tok=tok.replace(/[^A-Za-z'\-]/g,"");
+   if(tok.length>=5&&!REF_NAME_STOP[tok.toLowerCase()])parts[tok]=1;
+  });
+ });
+ var names=Object.keys(parts)
+  .sort(function(a,b){return b.length-a.length;})
+  .map(function(n){return n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");});
+ REF_NAME_RE=new RegExp("\\b("+names.join("|")+")\\b","gi");
+ return REF_NAME_RE;
+}
+/* free text the founder typed can name anyone; under a craft-only policy it is
+   redacted rather than dropped, so the instruction still carries its meaning. */
+function refScrubNames(txt,target){
+ if(!txt)return "";
+ if(refNamesAllowed(target))return txt;
+ return String(txt).replace(refNameRegex(),"the registered reference");
+}
+function crQualifier(ref,sl,target){
+ var o=refById(ref);if(!o)return "";
+ var bits=[];
+ if(sl.role==="support")bits.push("supporting influence only");
+ if(sl.scope==="scene")bits.push("this scene only, then it reverts");
+ if(sl.tech)bits.push("take specifically: "+refScrubNames(sl.tech,target));
+ if(sl.note)bits.push(refScrubNames(sl.note,target));
+ if(!bits.length)return "";
+ var who=refNamesAllowed(target)?o[1]:("the "+(o[13]||"registered")+" reference");
+ return " ("+who+": "+bits.join("; ")+".)";
+}
+/* ===================== v11.60 : WORK-FIRST VISUAL REFERENCE ================
+   The purpose of a card image is to show what a creator is KNOWN FOR, not what
+   they look like. Portraits are never an automatic fallback. An image with no
+   positive evidence that it depicts the work is rejected, not guessed at. */
+var CRIMG_KIND={
+ artwork:"Representative artwork",
+ production:"Production imagery",
+ technique:"Technique demonstration",
+ demo:"S&M demonstration",
+ founder:"Founder image",
+ portrait:"Portrait (founder override)",
+ placeholder:"No permitted image",
+ none:"Text only"};
+var CRIMG_RANK={artwork:1,production:2,technique:3,demo:4,founder:0,portrait:9,placeholder:8,none:9};
+/* which disciplines a picture actually helps */
+var CRIMG_WANT={
+ animdir:"required",manga:"required",artist:"required",creature:"required",
+ comic:"required",filmdir:"required",choreo:"required",performer:"required",
+ producer:"required",composer:"required",dop:"required",editor:"optional",
+ author:"optional",writer:"optional",screen:"optional",
+ comedian:"none",satirist:"none"};
+function crImgWanted(r){
+ var d=(r&&r[2])||[],best="none";
+ for(var i=0;i<d.length;i++){
+  var w=CRIMG_WANT[d[i]]||"optional";
+  if(w==="required")return "required";
+  if(w==="optional")best="optional";
+ }
+ return best;
+}
+/* official places the real work lives, by discipline, for link-out */
+var CRIMG_OFFICIAL={
+ producer:["Discogs","https://www.discogs.com/search/?type=release&q="],
+ composer:["Discogs","https://www.discogs.com/search/?type=release&q="],
+ comic:["Grand Comics Database","https://www.comics.org/search/advanced/process/?target=series&series="],
+ manga:["AniList","https://anilist.co/search/manga?search="],
+ animdir:["AniList","https://anilist.co/search/anime?search="],
+ filmdir:["BFI","https://www.bfi.org.uk/search/"],
+ choreo:["BFI","https://www.bfi.org.uk/search/"],
+ performer:["BFI","https://www.bfi.org.uk/search/"],
+ author:["Open Library","https://openlibrary.org/search?q="],
+ writer:["Open Library","https://openlibrary.org/search?q="],
+ screen:["BFI","https://www.bfi.org.uk/search/"],
+ artist:["Wikimedia Commons","https://commons.wikimedia.org/w/index.php?search="],
+ creature:["Wikimedia Commons","https://commons.wikimedia.org/w/index.php?search="]};
+/* ---------------------------- state ---------------------------- */
+function crImgState(){S.crImg=S.crImg||{};return S.crImg;}
+function crImgGet(id){return crImgState()[id]||null;}
+function crImgPut(id,o){crImgState()[id]=o;save();return o;}
+function crImgForget(id){delete crImgState()[id];save();}
+function crGalState(){S.crGal=S.crGal||{};return S.crGal;}
+function crGal(id){return crGalState()[id]||[];}
+function crGalAdd(id,item){var g=crGalState();g[id]=g[id]||[];g[id].push(item);save();}
+function crGalDel(id,i){var g=crGalState();if(g[id]){g[id].splice(i,1);save();}}
+function crGalPrimary(id,i){
+ var g=crGal(id),it=g[i];if(!it)return;
+ crImgPut(id,JSON.parse(JSON.stringify(it)));
+ crPaint();crSheet(id);
+}
+function crImgManual(id,dataUrl,desc,isPortrait){
+ return crImgPut(id,{kind:isPortrait?"portrait":"founder",url:dataUrl,thumb:dataUrl,
+  title:desc||"founder image",author:"Founder",license:"owned or cleared by the founder",
+  page:"",manual:1,ts:Date.now()});
+}
+/* ------------------- relevance: must depict the WORK ------------------- */
+var CRIMG_PORTRAIT=/(portrait|headshot|photo of|photograph of|speaking|interview|press|premiere|festival|red carpet|comic.?con|panel at|signing|award|ceremony|selfie|mugshot|passport|at the |visits|attends)/i;
+var CRIMG_WORKWORD={
+ creature:/(creature|monster|animatronic|sculpt|prosthetic|maquette|puppet|model|effects|alien|dinosaur|xenomorph|design)/i,
+ artist:/(artwork|illustration|painting|drawing|sketch|concept|design|print|poster|mural|cover)/i,
+ manga:/(manga|panel|cover|volume|chapter|character design|artwork|illustration)/i,
+ animdir:/(animation|anime|still|frame|cel|storyboard|background|character design|poster)/i,
+ comic:/(comic|cover|panel|issue|graphic novel|artwork|illustration)/i,
+ filmdir:/(film|movie|still|poster|scene|set|production|title|trailer)/i,
+ choreo:/(fight|combat|choreograph|stunt|martial|sword|action|scene|still|poster|demonstration|kick|strike|form)/i,
+ performer:/(fight|combat|choreograph|stunt|martial|sword|action|scene|still|poster|demonstration|performance)/i,
+ producer:/(album|cover|record|sleeve|single|lp|soundtrack|artwork|release|vinyl)/i,
+ composer:/(score|soundtrack|album|cover|sheet|recording|artwork)/i,
+ author:/(cover|book|edition|jacket|manuscript|first edition)/i,
+ writer:/(cover|book|edition|jacket|script|manuscript)/i,
+ screen:/(script|screenplay|poster|still|film)/i};
+function crWorkTitles(r){
+ var src=(r[12]||r[4]||"");
+ return src.split(";").map(function(x){
+  return x.replace(/\(\d{4}\)/g,"").replace(/[^A-Za-z0-9' ]/g," ").trim();
+ }).filter(function(x){return x.length>=4;});
+}
+function crImgBare(title){
+ return String(title||"").replace(/^File:/,"").replace(/\.(jpg|jpeg|png|gif|svg|webp|tiff?)$/i,"")
+  .replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
+}
+/* returns the kind the file qualifies as, or "" when it is not usable */
+function crImgClassify(title,r){
+ var bare=crImgBare(title),low=bare.toLowerCase();
+ if(CRIMG_PORTRAIT.test(bare))return "";          /* never auto-used */
+ var name=String(r[1]||"").toLowerCase();
+ /* a file whose whole name is the person is a picture OF them */
+ var stripped=low.replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();
+ var nameOnly=name.replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();
+ if(stripped===nameOnly)return "";
+ if(new RegExp("^"+nameOnly.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*(\\d{4}|at |in |on |\\()").test(stripped))return "";
+ /* positive evidence 1: it names one of the documented works */
+ var titles=crWorkTitles(r);
+ for(var i=0;i<titles.length;i++){
+  if(low.indexOf(titles[i].toLowerCase())>-1){
+   return /(poster|still|scene|screenshot|trailer|set)/i.test(bare)?"production":"artwork";}
+ }
+ /* positive evidence 2: a discipline work-word */
+ var ds=(r[2]||[]);
+ for(var j=0;j<ds.length;j++){
+  var re=CRIMG_WORKWORD[ds[j]];
+  if(re&&re.test(bare)){
+   if(/(demonstration|technique|form|kata|movement|tutorial)/i.test(bare))return "technique";
+   if(/(poster|still|scene|screenshot|set|production)/i.test(bare))return "production";
+   return "artwork";
+  }
+ }
+ return "";   /* no evidence it depicts the work - rejected */
+}
+var CRIMG_FREE=/^(cc|public domain|pd|no restrictions|gfdl)/i;
+function crImgFree(meta){
+ var l=(meta&&meta.LicenseShortName&&meta.LicenseShortName.value)||"";
+ return CRIMG_FREE.test(String(l).trim());
+}
+function crImgStrip(h){return String(h||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,90);}
+function crImgPick(pages,r){
+ var out=[],k;
+ for(k in pages){
+  var p=pages[k],ii=(p.imageinfo||[])[0];if(!ii)continue;
+  var meta=ii.extmetadata||{};
+  if(!crImgFree(meta))continue;                 /* licence gate */
+  var kind=crImgClassify(p.title,r);
+  if(!kind)continue;                            /* relevance gate */
+  out.push({kind:kind,url:ii.url,thumb:ii.thumburl||ii.url,
+   title:crImgBare(p.title),
+   author:crImgStrip((meta.Artist&&meta.Artist.value)||"unknown"),
+   license:(meta.LicenseShortName&&meta.LicenseShortName.value)||"free licence",
+   page:ii.descriptionurl||"",source:"Wikimedia Commons",ts:Date.now()});
+ }
+ out.sort(function(a,b){return (CRIMG_RANK[a.kind]||9)-(CRIMG_RANK[b.kind]||9);});
+ return out;
+}
+/* ------------------- discovery, batching, link-out ------------------- */
+var CRIMG_API="https://commons.wikimedia.org/w/api.php";
+var CRIMG_FETCH=null;               /* injectable, so the ladder is testable offline */
+var CRIMG_INFLIGHT={};
+function crFetchJSON(url){
+ if(CRIMG_FETCH)return CRIMG_FETCH(url);
+ if(typeof fetch!=="function")return Promise.reject(new Error("no fetch"));
+ return fetch(url,{mode:"cors",credentials:"omit"}).then(function(x){
+  if(!x.ok)throw new Error("HTTP "+x.status);return x.json();});
+}
+function crImgQuery(term){
+ return CRIMG_API+"?action=query&generator=search&gsrsearch="+encodeURIComponent(term)+
+  "&gsrnamespace=6&gsrlimit=16&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=480&format=json&origin=*";
+}
+/* search the WORK first, the person only as a qualifier */
+function crImgTerms(r){
+ var titles=crWorkTitles(r),out=[];
+ titles.slice(0,3).forEach(function(t){out.push(t);});
+ if(titles.length)out.push(titles[0]+" "+r[1]);
+ var d=(r[2]||[])[0];
+ if(d==="producer"||d==="composer")out.push(r[1]+" album cover");
+ else if(d==="creature")out.push(r[1]+" creature design");
+ else if(d==="artist"||d==="manga"||d==="comic")out.push(r[1]+" artwork");
+ else if(d==="choreo"||d==="performer")out.push(r[1]+" fight scene");
+ else if(d==="filmdir"||d==="animdir")out.push(r[1]+" film still");
+ if(!out.length)out.push(r[1]);
+ return out.slice(0,4);
+}
+function crImgDemo(id){
+ try{
+  var ex=(refNotes(id).examples||[]).filter(function(e){return e&&e.img&&e.origin==="original";});
+  if(!ex.length)return null;
+  return {kind:"demo",url:ex[0].img,thumb:ex[0].img,title:ex[0].desc||"technique demonstration",
+   author:"Smoke & Mirrors",license:"original S&M asset",page:"",source:"Smoke & Mirrors",ts:Date.now()};
+ }catch(e){return null;}
+}
+/* resolve one creator. tries each term in turn, keeps the best hits for the
+   gallery, and records an honest miss rather than falling back to a face. */
+function crImgResolve(id,force){
+ var r=refById(id);
+ if(!r)return Promise.resolve(null);
+ var cur=crImgGet(id);
+ if(cur&&cur.manual)return Promise.resolve(cur);
+ if(cur&&!force&&cur.kind!=="placeholder"&&cur.kind!=="none")return Promise.resolve(cur);
+ if(crImgWanted(r)==="none"&&!force)return Promise.resolve(crImgPut(id,{kind:"none",ts:Date.now()}));
+ if(CRIMG_INFLIGHT[id])return CRIMG_INFLIGHT[id];
+ var terms=crImgTerms(r),hits=[],i=0;
+ function next(){
+  if(i>=terms.length)return Promise.resolve();
+  var t=terms[i++];
+  return crFetchJSON(crImgQuery(t))
+   .then(function(j){
+     var pages=(j&&j.query&&j.query.pages)||{};
+     crImgPick(pages,r).forEach(function(h){
+      if(!hits.some(function(x){return x.url===h.url;}))hits.push(h);});
+   })
+   .catch(function(){ /* one term failing is not the lookup failing */ })
+   .then(function(){ return (hits.length>=4)?null:next(); });
+ }
+ var p=next().then(function(){
+  delete CRIMG_INFLIGHT[id];
+  hits.sort(function(a,b){return (CRIMG_RANK[a.kind]||9)-(CRIMG_RANK[b.kind]||9);});
+  var g=crGalState();g[id]=hits.slice(0,6);
+  var demo=crImgDemo(id);
+  var best=hits[0]||demo||null;
+  if(best)return crImgPut(id,best);
+  var want=crImgWanted(r);
+  return crImgPut(id,{kind:(want==="none")?"none":"placeholder",ts:Date.now(),
+   title:"no permitted representative image found",author:"",license:"",page:""});
+ }).catch(function(){
+  delete CRIMG_INFLIGHT[id];
+  return crImgPut(id,{kind:"placeholder",ts:Date.now(),title:"lookup failed",author:"",license:"",page:""});
+ });
+ CRIMG_INFLIGHT[id]=p;
+ return p;
+}
+/* what to paint right now, with no network */
+function crImgNow(r){
+ var c=crImgGet(r[0]);
+ if(c&&(c.kind==="founder"||c.kind==="portrait"))return c;
+ if(c&&c.thumb&&c.kind!=="placeholder"&&c.kind!=="none")return c;
+ var demo=crImgDemo(r[0]);
+ if(demo)return demo;
+ if(c)return c;
+ return {kind:crImgWanted(r)==="none"?"none":"placeholder",title:"",author:"",license:"",page:""};
+}
+function crImgCredit(c){
+ if(!c)return "";
+ if(c.kind==="none")return "Text-only card — a picture adds nothing here";
+ if(c.kind==="placeholder")return "No permitted representative image found yet";
+ var bits=[CRIMG_KIND[c.kind]||c.kind];
+ if(c.title)bits.push(c.title);
+ if(c.author)bits.push(c.author);
+ if(c.license)bits.push(c.license);
+ if(c.source)bits.push("via "+c.source);
+ return bits.join(" · ");
+}
+/* where the real work lives, when it cannot be embedded */
+function crWorkLinks(r){
+ var out=[],ds=(r[2]||[]),titles=crWorkTitles(r);
+ var off=null;
+ for(var i=0;i<ds.length&&!off;i++)off=CRIMG_OFFICIAL[ds[i]];
+ if(off&&titles.length)out.push({label:off[0]+": "+titles[0],url:off[1]+encodeURIComponent(titles[0])});
+ if(off&&titles.length>1)out.push({label:off[0]+": "+titles[1],url:off[1]+encodeURIComponent(titles[1])});
+ out.push({label:"Commons: search the work",
+  url:"https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent((titles[0]||r[1])+" "+((r[2]||[])[0]||""))});
+ return out;
+}
+/* ----------------------------- batch ----------------------------- */
+var CRIMG_BULK={on:0,done:0,total:0,fail:0,found:{},stopped:0};
+function crImgBulkStop(){CRIMG_BULK.stopped=1;}
+function crImgBulk(limit,includeOptional){
+ if(CRIMG_BULK.on)return;
+ var todo=refLive().filter(function(r){
+  var want=crImgWanted(r);
+  if(want==="none")return false;
+  if(want==="optional"&&!includeOptional)return false;
+  var c=crImgGet(r[0]);
+  return !c||c.kind==="placeholder";
+ });
+ /* disciplines where a picture actually helps go first */
+ todo.sort(function(a,b){return (crImgWanted(a)==="required"?0:1)-(crImgWanted(b)==="required"?0:1);});
+ if(limit)todo=todo.slice(0,limit);
+ CRIMG_BULK={on:1,done:0,total:todo.length,fail:0,found:{},stopped:0};
+ var i=0,retried={};
+ function step(){
+  if(CRIMG_BULK.stopped||i>=todo.length){
+   CRIMG_BULK.on=0;save();
+   if(typeof crPaint==="function")crPaint();
+   if(typeof crSettingsOpen==="function"&&$("crImgProg"))crSettingsOpen();
+   return;
+  }
+  var id=todo[i++][0];
+  crImgResolve(id,true).then(function(c){
+   var k=(c&&c.kind)||"placeholder";
+   if(k==="placeholder"&&!retried[id]){retried[id]=1;i--;CRIMG_BULK.fail++;setTimeout(step,400);return;}
+   CRIMG_BULK.done++;CRIMG_BULK.found[k]=(CRIMG_BULK.found[k]||0)+1;
+   if(CRIMG_BULK.done%5===0&&typeof crPaintProgress==="function")crPaintProgress();
+   setTimeout(step,140);
+  });
+ }
+ step();
+}
+/* honest counts, never rounded up */
+function crImgStats(){
+ var s={artwork:0,production:0,technique:0,demo:0,founder:0,portrait:0,placeholder:0,none:0,unlooked:0,textOnlyByDesign:0};
+ refLive().forEach(function(r){
+  if(crImgWanted(r)==="none")s.textOnlyByDesign++;
+  var c=crImgGet(r[0]);
+  if(!c){s.unlooked++;return;}
+  s[c.kind]=(s[c.kind]||0)+1;
+ });
+ s.realImages=s.artwork+s.production+s.technique+s.demo+s.founder+s.portrait;
+ return s;
+}
+/* ============ v11.60 : work-first cards, no verification clutter ========== */
+function crArtHTML(r){
+ var im=crImgNow(r);
+ if(im&&im.thumb&&im.kind!=="placeholder"&&im.kind!=="none")
+  return '<img loading="lazy" decoding="async" src="'+esc(im.thumb)+'" alt="'+esc(im.title||("work by "+r[1]))+'" onerror="crArtFail(this,&quot;'+r[0]+'&quot;)">';
+ return crPhHTML(r);
+}
+function crPhHTML(r){
+ var d=(r[2]||[])[0]||"artist",c=CRIMG_HUE[d]||"#5a5a5a";
+ var lbl=(r[13]||REF_DISCIPLINES[d]||"").slice(0,22);
+ return '<span class="crph" style="--ph:'+c+'"><b>'+esc(lbl)+'</b></span>';
+}
+function crArtFail(el,id){var r=refById(id);if(r)el.outerHTML=crPhHTML(r);}
+function crLeadWorkLine(r){
+ var w=(r[12]||r[4]||"").split(";")[0].trim();
+ return w||"";
+}
+function crCard(r,compact){
+ var id=r[0],fav=crFav(id),sel=crSelected().indexOf(id)>-1,P=crPrefs();
+ var im=crImgNow(r),showArt=(!P.textOnly&&im.kind!=="none");
+ var lead=crLeadWorkLine(r);
+ return '<div class="crcard'+(sel?" sel":"")+(compact?" sm":"")+(showArt?"":" txt")+'" data-ref="'+id+'" onclick="crSheet(&quot;'+id+'&quot;)">'+
+  (showArt?('<div class="crart">'+crArtHTML(r)+
+   (P.showCredit&&im.kind!=="placeholder"?('<span class="crkind">'+esc((CRIMG_KIND[im.kind]||"").split(" ")[0])+'</span>'):"")+'</div>'):"")+
+  '<div class="crnm">'+esc(r[1])+'</div>'+
+  '<div class="crsp">'+esc(r[13]||"")+'</div>'+
+  (P.showEra&&r[3]?('<div class="crera">'+esc(r[3])+'</div>'):"")+
+  (lead?('<div class="crwk">'+esc(lead)+'</div>'):"")+
+  '<div class="crfoot">'+
+   '<button class="crbtn'+(fav?" on":"")+'" onclick="event.stopPropagation();crFavToggle(&quot;'+id+'&quot;)" aria-label="favorite '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.3A5.4 5.4 0 0112 6a5.4 5.4 0 019.3 6.7C19 16.6 12 21 12 21z"/></svg></button>'+
+   '<button class="crbtn'+(sel?" on":"")+'" onclick="event.stopPropagation();crSelectToggle(&quot;'+id+'&quot;);crPaint()" aria-label="select '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">'+(sel?'<path d="M20 6L9 17l-5-5"/>':'<path d="M12 5v14"/><path d="M5 12h14"/>')+'</svg></button>'+
+  '</div></div>';
+}
+function crRow(r){
+ var id=r[0],sel=crSelected().indexOf(id)>-1,fav=crFav(id),im=crImgNow(r);
+ return '<div class="crlist'+(sel?" sel":"")+'" onclick="crSheet(&quot;'+id+'&quot;)">'+
+  (im.kind==="none"?'<span class="crlart txt"></span>':('<span class="crlart">'+crArtHTML(r)+'</span>'))+
+  '<span class="crlnm">'+esc(r[1])+'</span>'+
+  '<span class="crlsp">'+esc(r[13]||"")+'</span>'+
+  (r[3]?('<span class="crlera">'+esc(String(r[3]).split("-")[0])+'</span>'):"")+
+  '<button class="crbtn'+(fav?" on":"")+'" onclick="event.stopPropagation();crFavToggle(&quot;'+id+'&quot;)" aria-label="favorite">'+
+   '<svg viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.3A5.4 5.4 0 0112 6a5.4 5.4 0 019.3 6.7C19 16.6 12 21 12 21z"/></svg></button>'+
+  '</div>';
+}
+/* ------------------------ gallery + attribution ------------------------ */
+function crGalleryHTML(id){
+ var r=refById(id);if(!r)return "";
+ var g=crGal(id),im=crImgNow(r),H=[];
+ H.push('<div class="rlab">Reference gallery</div>');
+ if(!g.length&&im.kind!=="founder"&&im.kind!=="portrait")
+  H.push('<div class="crfacts">Nothing found yet. Use <b>look up images</b> in settings, upload your own below, or follow the links to the real work.</div>');
+ if(g.length)H.push('<div class="crgal">'+g.map(function(it,i){
+  var on=(im.url&&it.url===im.url);
+  return '<figure class="crgi'+(on?" on":"")+'">'+
+   '<img loading="lazy" src="'+esc(it.thumb)+'" alt="'+esc(it.title)+'">'+
+   '<figcaption>'+esc(CRIMG_KIND[it.kind]||it.kind)+' &middot; '+esc(it.title)+
+    '<br>'+esc(it.author)+' &middot; '+esc(it.license||CRIMG_LIC_LABEL[it.tier||"unknown"])+
+    (it.study?' &middot; <b style="color:#e0b46a">study only</b>':"")+
+    (it.page?(' &middot; <a href="'+esc(it.page)+'" target="_blank" rel="noopener">source</a>'):"")+'</figcaption>'+
+   '<div class="rbtns"><button class="btn '+(on?"green":"ghost")+' sm" onclick="crGalPrimary(&quot;'+id+'&quot;,'+i+')">'+(on?"primary":"make primary")+'</button>'+
+   '<button class="btn ghost sm" onclick="crGalDel(&quot;'+id+'&quot;,'+i+');crSheet(&quot;'+id+'&quot;)">remove</button></div></figure>';
+ }).join("")+'</div>');
+ H.push('<div class="rlab">The work itself</div><div class="rbtns">'+
+  crWorkLinks(r).map(function(l){
+   return '<a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join("")+'</div>');
+ H.push('<div class="crfacts">Where a work cannot be embedded under a permitted licence it is linked, never copied. '+
+  'Everything here is historical study material and is never an approved S&amp;M production asset or a Style Lock target.</div>');
+ H.push('<div class="rbtns">'+
+  '<button class="btn ghost sm" onclick="crImgResolve(&quot;'+id+'&quot;,1).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})">look up images</button>'+
+  '<button class="btn ghost sm" onclick="crImgForget(&quot;'+id+'&quot;);crPaint();crSheet(&quot;'+id+'&quot;)">clear image</button></div>');
+ return H.join("");
+}
+function crSourcesHTML(id){
+ var vn=refVerified(id);
+ return '<details class="collapse" style="margin-top:10px"><summary>Sources &amp; attribution</summary><div class="body">'+
+  crEvidenceHTML(id)+
+  '<label class="fld">Verification status</label><select onchange="refSetVerify(&quot;'+id+'&quot;,this.value)">'+
+   REF_VERIFY.map(function(v,i){return '<option value="'+i+'"'+(vn===i?' selected':'')+'>'+v+'</option>';}).join("")+'</select>'+
+  '<div class="crfacts">Status is a research note. It never blocks selection, a team assignment, a recommendation or a compile.</div>'+
+  '<label class="fld">Your own source note</label><input value="'+esc(refNotes(id).source)+'" placeholder="where you checked it" oninput="refSetSource(&quot;'+id+'&quot;,this.value)">'+
+  '<label class="fld">Founder notes</label><input value="'+esc(refNotes(id).note)+'" placeholder="your own note" oninput="refSetNote(&quot;'+id+'&quot;,this.value)">'+
+  '<label class="fld">Race</label><select onchange="refSetRace(&quot;'+id+'&quot;,this.value);crSheet(&quot;'+id+'&quot;)">'+
+   REF_RACE_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(refRace(id)===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>'+
+  refLinksHTML(id)+
+  '<label class="fld">Upload your own image</label>'+refExampleHTML(id)+
+  '<label class="crsw"><input type="checkbox" id="crPortraitOK-'+id+'"> Allow a portrait as this card\'s image (manual override only)</label>'+
+  '<div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px">'+
+   '<button class="btn sm" style="border-color:#B8392B;color:#e08a7e" onclick="refDelete(&quot;'+id+'&quot;);crPaint()">delete '+esc(refById(id)[1])+'</button></div>'+
+  '</div></details>';
+}
+/* ============ v11.60 : collectives, aliases, credits, Wondervizion ======== */
+/* ---- collaborative identities: the group AND its members, linked ---- */
+var REF_MEMBERS=[
+ ["R-270","DJ Paul",["producer"],"","Three 6 Mafia catalogue","Half of the Memphis sound, and the darker half.",
+  "horror-sample selection and minor-key menace; distorted low end; chanted group hooks",
+  ["horrorcore","trap","southern"],["threats","rituals"],[],[],0,"","Memphis Horrorcore"],
+ ["R-271","Juicy J",["producer"],"","Three 6 Mafia catalogue","Bounce and menace in the same bar.",
+  "triplet rhythmic phrasing; chant-led hooks; saturated drums; party energy under horror texture",
+  ["horrorcore","trap","party"],["parties","threats"],[],[],0,"","Memphis Horrorcore"],
+ ["R-272","Rico Wade",["producer"],"","Organized Noize catalogue","The architect of the Dungeon.",
+  "live instrumentation over programmed foundations; gospel and funk harmony; Southern atmosphere built from performance",
+  ["southern","soul","funk"],["openings","community"],[],[],0,"","Live Southern Soul"],
+ ["R-273","Ray Murray",["producer"],"","Organized Noize catalogue","Arrangement and low end.",
+  "bass arrangement and groove construction; layered live percussion; harmonic movement under rap cadence",
+  ["southern","soul","funk"],["grooves","transitions"],[],[],0,"","Live Southern Soul"],
+ ["R-274","Sleepy Brown",["producer","composer"],"","Organized Noize catalogue","The voice and the hook.",
+  "sung hooks woven into rap arrangement; falsetto counter-melody; soul phrasing over live rhythm",
+  ["southern","soul","funk"],["hooks","closings"],[],[],0,"","Live Southern Soul"],
+ ["R-275","Trey Parker",["satirist","animdir","screen"],"","South Park","Voice, song and the turnaround.",
+  "musical comedy written into episode structure; multi-character voice performance; escalation from a domestic premise to a national absurdity",
+  ["satire","animation","comedy"],["escalations","songs"],[],[],0,"","Rapid Topical Animation"],
+ ["R-276","Matt Stone",["satirist","animdir","screen"],"","South Park","Structure and the counter-argument.",
+  "argument built so both sides indict themselves; deadpan counterpoint to a louder character; targets chosen from every direction",
+  ["satire","animation","comedy"],["debates","cold opens"],[],[],0,"","Rapid Topical Animation"]
+];
+(function(){var h={},i;for(i=0;i<REF_LIB.length;i++)h[REF_LIB[i][0]]=1;
+ for(i=0;i<REF_MEMBERS.length;i++)if(!h[REF_MEMBERS[i][0]])REF_LIB.push(REF_MEMBERS[i]);})();
+var REF_GROUP_OF={"R-270":"R-121","R-271":"R-121",
+ "R-272":"R-123","R-273":"R-123","R-274":"R-123",
+ "R-275":"R-124","R-276":"R-124"};
+var REF_GROUP_MEMBERS={};
+(function(){var k;for(k in REF_GROUP_OF){var g=REF_GROUP_OF[k];(REF_GROUP_MEMBERS[g]=REF_GROUP_MEMBERS[g]||[]).push(k);}})();
+function refIsGroup(id){return !!REF_GROUP_MEMBERS[id];}
+function refMembersOf(id){return (REF_GROUP_MEMBERS[id]||[]).filter(function(x){return !refDeleted(x);});}
+function refGroupOf(id){var g=REF_GROUP_OF[id];return (g&&!refDeleted(g))?g:null;}
+function refLinkedHTML(id){
+ var mem=refMembersOf(id),grp=refGroupOf(id),H=[];
+ if(mem.length)H.push('<div class="rlab">Members</div><div class="rbtns">'+
+  mem.map(function(m){return '<button class="btn ghost sm" onclick="crSheet(&quot;'+m+'&quot;)">'+esc(refById(m)[1])+'</button>';}).join("")+'</div>');
+ if(grp)H.push('<div class="rlab">Works as part of</div><div class="rbtns">'+
+  '<button class="btn ghost sm" onclick="crSheet(&quot;'+grp+'&quot;)">'+esc(refById(grp)[1])+'</button></div>');
+ return H.join("");
+}
+/* ---- aliases: what you actually type when you search ---- */
+var REF_ALIAS_SEED={
+ "R-121":["Three 6 Mafia","Triple Six"],"R-123":["Dungeon Family"],"R-124":["South Park","Parker and Stone"],
+ "R-270":["Paul Beauregard","Three 6 Mafia"],"R-271":["Jordan Houston","Three 6 Mafia"],
+ "R-272":["Organized Noize","Dungeon Family"],"R-273":["Organized Noize"],"R-274":["Organized Noize","Patrick Brown"],
+ "R-275":["South Park"],"R-276":["South Park"]
+};
+function refAliasState(){S.refAlias=S.refAlias||{};return S.refAlias;}
+function refAliases(id){
+ var f=refAliasState();
+ return (f[id]||[]).concat(REF_ALIAS_SEED[id]||[]);
+}
+function refSetAliases(id,txt){
+ refAliasState()[id]=String(txt||"").split(",").map(function(x){return x.trim();}).filter(Boolean);
+ save();
+}
+function refAliasBoot(){
+ var m={"DJ Premier":["Premo","Primo","Gang Starr"],"J Dilla":["Jay Dee","Dilla","Slum Village"],
+  "RZA":["Bobby Digital","Prince Rakeem","Wu-Tang"],"The Alchemist":["ALC","Alan Maman"],
+  "Madlib":["Quasimoto","Lord Quas","Madvillain"],"Kanye West":["Ye"],"Metro Boomin":["Metro"],
+  "Pharrell Williams":["The Neptunes","Skateboard P"],"Dr. Dre":["Andre Young"],
+  "Hayao Miyazaki":["Studio Ghibli","Ghibli"],"Moebius":["Jean Giraud","Gir"],
+  "Katsuhiro Otomo":["Akira"],"Akira Toriyama":["Dragon Ball","Bird Studio"],
+  "Yuen Woo-ping":["Yuen Wo-ping","Woo-ping"],"Jackie Chan":["Chan Kong-sang","JC Stunt Team"],
+  "Sammo Hung":["Hung Kam-bo"],"Iko Uwais":["The Raid"],"Chad Stahelski":["87Eleven","John Wick"],
+  "David Leitch":["87Eleven"],"H.R. Giger":["Hans Ruedi Giger","Giger","Xenomorph"],
+  "Stan Winston":["Winston Studio"],"Guillermo del Toro":["GDT"],
+  "Alan Moore":["Watchmen"],"Jack Kirby":["The King"],"Stan Lee":["Smilin Stan"],
+  "Norm Macdonald":["Norm MacDonald","Norm McDonald"],"Louis C.K.":["Louis CK"],
+  "Keegan-Michael Key":["Key and Peele"],"Jordan Peele":["Key and Peele"],
+  "George Carlin":["Carlin"],"Richard Pryor":["Pryor"],"Patrice O'Neal":["Patrice"],
+  "Bernie Mac":["Kings of Comedy"],"Quinta Brunson":["Abbott Elementary"],
+  "Simon Stalenhag":["Simon Stålenhag","Tales from the Loop"],
+  "Kentaro Miura":["Berserk"],"Junji Ito":["Uzumaki"],"Tsutomu Nihei":["Blame"],
+  "Yoji Shinkawa":["Metal Gear"],"Syd Mead":["Blade Runner"]};
+ var f=refAliasState(),k;
+ for(k in m){
+  var row=REF_LIB.filter(function(r){return r[1]===k;})[0];
+  if(row&&!f[row[0]])f[row[0]]=m[k];
+ }
+}
+/* ---- credited as: the registered disciplines, not invented per-work roles --- */
+function refCreditedAs(r){
+ return (r[2]||[]).map(function(d){return REF_DISCIPLINES[d]||d;}).join(" · ");
+}
+function refCreditState(){S.refCredit=S.refCredit||{};return S.refCredit;}
+function refCredits(id){return refCreditState()[id]||"";}
+function refSetCredits(id,v){refCreditState()[id]=v;save();}
+/* ---- Wondervizion: four distinct actions ---- */
+function wvProposal(){
+ var C=croState();
+ if(!C.wvProp||C.wvProp.brief!==(C.wv||""))C.wvProp={brief:C.wv||"",res:wvRecommend(C.wv||"")};
+ return C.wvProp;
+}
+function wvSave(){
+ var P=wvProposal();if(!P.res.picks.length)return null;
+ var t=crTeamBlank("Wondervizion: "+String(P.brief).slice(0,40));
+ P.res.picks.forEach(function(p){t.chairs[p.resp]=[p.ref];t.prio[p.resp]=5;crTeamSlot(t,p.resp,p.ref);});
+ crTeams().unshift(t);save();crPaint();
+ toast("Saved as “"+t.name+"”. Nothing applied to the production.");
+ return t;
+}
+function wvApprove(){
+ var t=wvSave();if(!t)return;
+ crTeamApply(t.id);
+ croState().wv="";croState().wvProp=null;save();crPaint();
+ toast("Applied to this production.");
+}
+function wvModify(){
+ var t=wvSave();if(!t)return;
+ var C=croState();C.team=t.id;C.scope="teams";C.wv="";C.wvProp=null;save();crPaint();
+ toast("Open for editing. Apply it when it reads right.");
+}
+function wvReject(){
+ var C=croState();C.wv="";C.wvProp=null;save();crPaint();toast("Proposal discarded.");
+}
+/* keep the old entry point working */
+function wvApply(){wvApprove();}
+/* ============ v11.60 : PWA update detection and safe refresh ============= */
+var SW_REG=null;
+function swWatch(){
+ if(!("serviceWorker" in navigator))return;
+ try{
+  navigator.serviceWorker.addEventListener("message",function(e){
+   var d=e.data||{};
+   if(d.sm==="activated"&&typeof toast==="function")toast("Updated to "+d.version+".");
+   if(d.sm==="cacheCleared")location.reload();
+  });
+  navigator.serviceWorker.getRegistration().then(function(reg){
+   if(!reg)return;SW_REG=reg;
+   if(reg.waiting)swBanner();
+   reg.addEventListener("updatefound",function(){
+    var n=reg.installing;if(!n)return;
+    n.addEventListener("statechange",function(){
+     if(n.state==="installed"&&navigator.serviceWorker.controller)swBanner();
+    });
+   });
+   setInterval(function(){try{reg.update();}catch(e){}},15*60*1000);
+  }).catch(function(){});
+ }catch(e){}
+}
+function swBanner(){
+ if($("swBanner"))return;
+ var b=document.createElement("div");
+ b.id="swBanner";b.className="swbanner";
+ b.innerHTML='<span>A newer build is ready.</span>'+
+  '<button class="btn green sm" onclick="swApply()">load it</button>'+
+  '<button class="btn ghost sm" onclick="this.parentNode.remove()">later</button>';
+ document.body.appendChild(b);
+}
+/* your work is written to storage before the swap, and storage is never cleared */
+function swApply(){
+ try{save();}catch(e){}
+ var b=$("swBanner");if(b)b.remove();
+ if(SW_REG&&SW_REG.waiting){
+  SW_REG.waiting.postMessage({sm:"skipWaiting"});
+  setTimeout(function(){location.reload();},350);
+ }else location.reload();
+}
+/* drops the cached shell only. projects, assets, teams and settings stay. */
+function swHardRefresh(){
+ try{save();}catch(e){}
+ if(!("serviceWorker" in navigator)||!navigator.serviceWorker.controller){location.reload();return;}
+ if(typeof toast==="function")toast("Clearing the cached build — your data stays.");
+ navigator.serviceWorker.controller.postMessage({sm:"clearCache"});
+ setTimeout(function(){location.reload();},1200);
+}
+
+
+/* ============ v11.60 FINAL MAINTENANCE CORRECTIONS ============ */
+/* ============ v11.60 correction : backup restore, both shapes ============ */
+/* a v3 payload wraps the state in .data; every older backup IS the state. */
+function bkUnwrap(o){
+ if(!o||typeof o!=="object"||Array.isArray(o))return null;
+ if(o.data&&typeof o.data==="object"&&!Array.isArray(o.data))return o.data;
+ return o;
+}
+var BK_SIGNATURE=["cast","sets","projects","reel","csb","board","comics","episodes",
+ "fight","refNotes","croom2","cr","crImg","apiKey","taskBrains","sunoStruct","dropRun"];
+function bkLooksReal(d){
+ if(!d||typeof d!=="object"||Array.isArray(d))return false;
+ for(var i=0;i<BK_SIGNATURE.length;i++)if(BK_SIGNATURE[i] in d)return true;
+ return false;
+}
+/* a credential-free backup must not wipe the keys already on this device */
+function bkKeepCreds(d){
+ var kept=[];
+ BK_SECRETS.forEach(function(k){
+  var incoming=d[k];
+  if((incoming===undefined||incoming===null||incoming==="")&&S[k]){d[k]=S[k];kept.push(k);}
+ });
+ return kept;
+}
+/* one restore path for every entry point. nothing is written until the data
+   has been unwrapped, recognised and parsed. */
+function bkRestore(obj,label,opts){
+ opts=opts||{};
+ var d=bkUnwrap(obj);
+ if(!bkLooksReal(d)){
+  toast("That is not a Smoke & Mirrors backup — nothing was changed.",true);
+  return false;
+ }
+ var wrapped=(obj&&obj.data)?obj:null;
+ var when=(wrapped&&wrapped.exported)||label||"an unknown date";
+ if(!opts.silent){
+  if(confirm("Make a safety backup of your CURRENT data first? (recommended)")){
+   try{bkExport(true);}catch(e){}
+  }
+  if(!confirm("Replace everything in this app with the backup from "+when+"?"))return false;
+ }
+ var kept=bkKeepCreds(d);
+ var json;
+ try{json=JSON.stringify(d);}catch(e){
+  toast("That backup could not be read — nothing was changed.",true);return false;}
+ try{
+  localStorage.setItem(LS,json);
+ }catch(e){
+  toast("Restore failed (storage full?): "+(e.message||e),true);return false;}
+ toast("Restored"+(kept.length?(" — your API keys on this device were kept"):"")+" — reloading…");
+ setTimeout(function(){location.reload();},800);
+ return true;
+}
+function smRestore(text){
+ var parsed;
+ try{parsed=JSON.parse(text);}catch(e){
+  toast("That isn’t valid backup text — nothing was changed.",true);return;}
+ bkRestore(parsed,"pasted text");
+}
+function bkImport(inp){
+ var f=inp.files&&inp.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){
+  var o=null;
+  try{o=JSON.parse(String(r.result||""));}catch(e){
+   toast("That file is not valid JSON — nothing was changed.",true);inp.value="";return;}
+  bkRestore(o,f.name);
+  inp.value="";
+ };
+ r.onerror=function(){toast("Could not read that file.",true);inp.value="";};
+ r.readAsText(f);
+}
+/* ========= v11.60 correction : licence tiers, manual assignment, stats ==== */
+/* three tiers, never conflated. only the first is discovered automatically. */
+var CRIMG_LIC_COMMERCIAL=/^(cc0|cc[\s-]?by([\s-]?sa)?([\s-]|$|\d)|public domain|pd[\s-]|pd$|no restrictions|gfdl|attribution(\s|$)|copyrighted free use)/i;
+var CRIMG_LIC_RESTRICTED=/(nc|nd|non[\s-]?commercial|no[\s-]?deriv)/i;
+function crLicTier(license){
+ var l=String(license||"").trim();
+ if(!l)return "unknown";
+ if(CRIMG_LIC_RESTRICTED.test(l))return "restricted";
+ if(CRIMG_LIC_COMMERCIAL.test(l))return "commercial";
+ return "unknown";
+}
+var CRIMG_LIC_LABEL={
+ commercial:"freely licensed",
+ restricted:"restricted licence — study reference only",
+ study:"private study reference — not cleared for production",
+ owned:"owned or cleared by the founder",
+ unknown:"licence unknown"};
+/* the discovery gate: commercial only. anything else has to come in by hand. */
+function crImgFree(meta){
+ var l=(meta&&meta.LicenseShortName&&meta.LicenseShortName.value)||"";
+ return crLicTier(l)==="commercial";
+}
+/* an image may only reach a generation payload if it is cleared for it */
+function crImgClearedForProduction(c){
+ if(!c)return false;
+ if(c.tier==="owned")return true;
+ return crLicTier(c.license)==="commercial"&&c.study!==1;
+}
+/* ---------------- manual assignment, wired to the card ---------------- */
+function crImgFromUpload(id,dataUrl,desc,origin,url){
+ var study=(origin!=="original");
+ var item={kind:study?"artwork":"demo",
+  url:dataUrl,thumb:dataUrl,title:desc||"founder image",
+  author:study?"founder import":"Smoke & Mirrors",
+  license:study?CRIMG_LIC_LABEL.study:CRIMG_LIC_LABEL.owned,
+  tier:study?"study":"owned",study:study?1:0,
+  page:url||"",source:"founder",manual:1,ts:Date.now()};
+ crGalAdd(id,item);
+ crImgPut(id,JSON.parse(JSON.stringify(item)));   /* becomes the card image now */
+ if(typeof crPaint==="function")crPaint();
+ return item;
+}
+function crImgUseExample(id,eid){
+ var ex=(refNotes(id).examples||[]).filter(function(x){return x.id===eid;})[0];
+ if(!ex||!ex.img){toast("That entry has no image.",true);return;}
+ crImgFromUpload(id,ex.img,ex.desc,ex.origin,ex.url);
+ crSheet(id);toast("Set as the card image.");
+}
+function crImgGalleryFromExample(id,eid){
+ var ex=(refNotes(id).examples||[]).filter(function(x){return x.id===eid;})[0];
+ if(!ex||!ex.img){toast("That entry has no image.",true);return;}
+ var study=(ex.origin!=="original");
+ crGalAdd(id,{kind:study?"artwork":"demo",url:ex.img,thumb:ex.img,title:ex.desc||"founder image",
+  author:study?"founder import":"Smoke & Mirrors",
+  license:study?CRIMG_LIC_LABEL.study:CRIMG_LIC_LABEL.owned,
+  tier:study?"study":"owned",study:study?1:0,page:ex.url||"",source:"founder",manual:1,ts:Date.now()});
+ crSheet(id);toast("Added to the gallery.");
+}
+/* refExAdd keeps recording attributions; an attached image now also lands on
+   the card and in the gallery, which is what an upload is for. */
+function refExAdd(id){
+ var f=$("refExFile_"+id),d=$("refEx_"+id),o=$("refExO_"+id),u=$("refExUrl_"+id);
+ var desc=((d||{}).value||"").trim(),origin=((o||{}).value||"historical"),url=((u||{}).value||"").trim();
+ var file=(f&&f.files&&f.files[0])||null;
+ if(!desc&&!file){toast("Describe it or attach an image",1);return;}
+ var push=function(img){
+  refNotes(id).examples.push({id:uid(),desc:desc||(file?file.name:"untitled"),origin:origin,
+   url:url,img:img||"",ts:Date.now()});
+  save();
+  if(d)d.value="";if(u)u.value="";if(f)f.value="";
+  if(img)crImgFromUpload(id,img,desc||(file?file.name:"founder image"),origin,url);
+  if(typeof crSheet==="function"&&croState().sheet===id)crSheet(id);
+  else if(typeof crPaint==="function")crPaint();
+  toast(img?"Image added and set as the card image":"Attribution added");
+ };
+ if(file)imgRead(file,function(dataUrl,err){if(err){toast(err,1);return;}push(dataUrl);});
+ else push("");
+}
+/* ------------------------- honest statistics ------------------------- */
+function crImgStatHTML(){
+ var s=crImgStats(),tot=refLive().length;
+ var rows=[
+  ["Representative artwork",s.artwork],
+  ["Production imagery",s.production],
+  ["Technique demonstrations",s.technique],
+  ["S&M demonstrations",s.demo],
+  ["Founder images",s.founder+s.portrait],
+  ["Placeholder (wanted, none found)",s.placeholder],
+  ["Text-only by design",s.textOnlyByDesign],
+  ["Not looked up yet",s.unlooked]];
+ return '<div class="crstat">'+rows.map(function(r){
+  return '<div><b>'+r[1]+'</b><span>'+esc(r[0])+'</span></div>';}).join("")+'</div>'+
+  '<div class="crfacts"><b>'+s.realImages+'</b> of '+tot+' profiles currently show a real image. '+
+  'Nothing here is rounded up: a placeholder is counted as a placeholder.</div>';
+}
+function crPaintProgress(){
+ var el=$("crImgProg");if(!el)return;
+ el.textContent=CRIMG_BULK.on?(CRIMG_BULK.done+" of "+CRIMG_BULK.total+
+  (CRIMG_BULK.fail?(" · "+CRIMG_BULK.fail+" retried"):"")):"";
+}
+/* ============ v11.60 : visual reference packages (import / export) =======
+   A package is a .zip holding manifest.json and an images/ folder. Nothing in
+   the application has to change to add a new package. Schema: SMVRP-1. */
+var SMVRP_SCHEMA=1;
+/* ------------------------------ zip reading ------------------------------ */
+function zipU16(b,o){return b[o]|(b[o+1]<<8);}
+function zipU32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;}
+function zipFindEOCD(b){
+ for(var i=b.length-22;i>=0&&i>b.length-66000;i--)if(zipU32(b,i)===0x06054b50)return i;
+ return -1;
+}
+function zipEntries(buf){
+ var b=new Uint8Array(buf),e=zipFindEOCD(b);
+ if(e<0)throw new Error("Not a zip file.");
+ var n=zipU16(b,e+10),off=zipU32(b,e+16),out=[],p=off,i;
+ for(i=0;i<n;i++){
+  if(zipU32(b,p)!==0x02014b50)throw new Error("Damaged zip directory.");
+  var method=zipU16(b,p+10),csize=zipU32(b,p+20),usize=zipU32(b,p+24);
+  var nlen=zipU16(b,p+28),elen=zipU16(b,p+30),clen=zipU16(b,p+32);
+  var lho=zipU32(b,p+42);
+  var name=new TextDecoder().decode(b.subarray(p+46,p+46+nlen));
+  out.push({name:name,method:method,csize:csize,usize:usize,lho:lho});
+  p+=46+nlen+elen+clen;
+ }
+ out.forEach(function(en){
+  if(zipU32(b,en.lho)!==0x04034b50)throw new Error("Damaged entry: "+en.name);
+  var nlen=zipU16(b,en.lho+26),elen=zipU16(b,en.lho+28);
+  en.start=en.lho+30+nlen+elen;
+ });
+ return {bytes:b,entries:out};
+}
+/* raw DEFLATE, so a package never depends on a browser API being present */
+function inflateRaw(src,expect){
+ var out=new Uint8Array(expect||(src.length*8+64)),op=0,bp=0,bb=0,bc=0,p=0;
+ function grow(n){if(op+n<=out.length)return;var m=new Uint8Array(Math.max(out.length*2,op+n+64));m.set(out);out=m;}
+ function bits(n){
+  while(bc<n){if(p>=src.length)throw new Error("Truncated deflate stream.");bb|=src[p++]<<bc;bc+=8;}
+  var v=bb&((1<<n)-1);bb>>>=n;bc-=n;return v;
+ }
+ function build(lengths){
+  var maxLen=0,i;
+  for(i=0;i<lengths.length;i++)if(lengths[i]>maxLen)maxLen=lengths[i];
+  var blCount=new Array(maxLen+1).fill(0);
+  for(i=0;i<lengths.length;i++)blCount[lengths[i]]++;
+  blCount[0]=0;
+  var next=new Array(maxLen+1).fill(0),code=0;
+  for(i=1;i<=maxLen;i++){code=(code+blCount[i-1])<<1;next[i]=code;}
+  var map={};
+  for(i=0;i<lengths.length;i++){var L=lengths[i];if(!L)continue;map[L+"_"+(next[L]++)]=i;}
+  return {map:map,max:maxLen};
+ }
+ function decode(t){
+  var code=0;
+  for(var L=1;L<=t.max;L++){
+   code=(code<<1)|bits(1);
+   var v=t.map[L+"_"+code];
+   if(v!==undefined)return v;
+  }
+  throw new Error("Bad Huffman code.");
+ }
+ var LBASE=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+ var LEXT=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+ var DBASE=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+ var DEXT=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+ var ORD=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+ var fixedLit=null,fixedDist=null;
+ for(;;){
+  var last=bits(1),type=bits(2),lt,dt,i;
+  if(type===0){
+   bb=0;bc=0;
+   var len=src[p]|(src[p+1]<<8);p+=4;
+   grow(len);out.set(src.subarray(p,p+len),op);op+=len;p+=len;
+  }else{
+   if(type===1){
+    if(!fixedLit){
+     var ll=new Array(288),dl=new Array(30).fill(5);
+     for(i=0;i<144;i++)ll[i]=8;for(;i<256;i++)ll[i]=9;for(;i<280;i++)ll[i]=7;for(;i<288;i++)ll[i]=8;
+     fixedLit=build(ll);fixedDist=build(dl);
+    }
+    lt=fixedLit;dt=fixedDist;
+   }else if(type===2){
+    var hlit=bits(5)+257,hdist=bits(5)+1,hclen=bits(4)+4;
+    var cl=new Array(19).fill(0);
+    for(i=0;i<hclen;i++)cl[ORD[i]]=bits(3);
+    var ct=build(cl),all=[],prev=0;
+    while(all.length<hlit+hdist){
+     var sym=decode(ct);
+     if(sym<16){all.push(sym);prev=sym;}
+     else if(sym===16){var r=bits(2)+3;while(r--)all.push(prev);}
+     else if(sym===17){var r2=bits(3)+3;while(r2--)all.push(0);}
+     else{var r3=bits(7)+11;while(r3--)all.push(0);}
+    }
+    lt=build(all.slice(0,hlit));dt=build(all.slice(hlit));
+   }else throw new Error("Bad deflate block type.");
+   for(;;){
+    var s2=decode(lt);
+    if(s2===256)break;
+    if(s2<256){grow(1);out[op++]=s2;}
+    else{
+     var li=s2-257,ln=LBASE[li]+bits(LEXT[li]);
+     var di=decode(dt),dist=DBASE[di]+bits(DEXT[di]);
+     grow(ln);
+     for(i=0;i<ln;i++){out[op]=out[op-dist];op++;}
+    }
+   }
+  }
+  if(last)break;
+ }
+ return out.subarray(0,op);
+}
+function zipRead(z,en){
+ var raw=z.bytes.subarray(en.start,en.start+en.csize);
+ if(en.method===0)return Promise.resolve(raw);
+ if(en.method!==8)return Promise.reject(new Error("Unsupported compression in "+en.name));
+ try{return Promise.resolve(inflateRaw(raw,en.usize));}
+ catch(e){
+  if(typeof DecompressionStream==="function"){
+   var ds=new DecompressionStream("deflate-raw");
+   return new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer()
+    .then(function(a){return new Uint8Array(a);});
+  }
+  return Promise.reject(new Error("Could not decompress "+en.name+": "+(e.message||e)));
+ }
+}
+function zipMime(name){
+ var n=name.toLowerCase();
+ if(/\.png$/.test(n))return "image/png";
+ if(/\.jpe?g$/.test(n))return "image/jpeg";
+ if(/\.webp$/.test(n))return "image/webp";
+ if(/\.gif$/.test(n))return "image/gif";
+ if(/\.svg$/.test(n))return "image/svg+xml";
+ return "application/octet-stream";
+}
+function bytesToDataURL(u8,mime){
+ var s="",CH=0x8000;
+ for(var i=0;i<u8.length;i+=CH)s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));
+ return "data:"+mime+";base64,"+btoa(s);
+}
+/* cheap content fingerprint, enough to spot the same file twice */
+function imgFingerprint(dataUrl){
+ var s=String(dataUrl||""),h=0x811c9dc5;
+ for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*0x01000193)>>>0;}
+ return s.length+"-"+h.toString(16);
+}
+/* ----------------------------- import ----------------------------- */
+var SMVRP_STAGE=null;
+function smvrpPick(inp){
+ var f=inp.files&&inp.files[0];if(!f)return;
+ inp.value="";
+ f.arrayBuffer().then(function(buf){return smvrpStage(buf,f.name);})
+  .catch(function(e){toast(e.message||"Could not read that package.",true);});
+}
+function smvrpStage(buf,fname){
+ var z;
+ try{z=zipEntries(buf);}catch(e){return Promise.reject(e);}
+ var man=z.entries.filter(function(e){return /(^|\/)manifest\.json$/i.test(e.name);})[0];
+ if(!man)return Promise.reject(new Error("No manifest.json in that package."));
+ return zipRead(z,man).then(function(bytes){
+  var M=JSON.parse(new TextDecoder().decode(bytes));
+  if(!M||!Array.isArray(M.items))throw new Error("manifest.json has no items array.");
+  if(M.schema&&+M.schema>SMVRP_SCHEMA)throw new Error("That package needs a newer app (schema "+M.schema+").");
+  var byName={};z.entries.forEach(function(e){byName[e.name.replace(/^\.?\//,"")]=e;});
+  var seen={};
+  var jobs=M.items.map(function(it){
+   var row={refId:String(it.refId||"").trim(),creator:it.creator||"",file:String(it.file||"").replace(/^\.?\//,""),
+    work:it.work||"",year:it.year||"",era:it.era||"",specialty:it.specialty||"",
+    attribution:it.attribution||"",source:it.source||"",license:it.license||"",
+    assign:(it.assign==="primary")?"primary":"gallery",
+    classification:it.classification||"study",status:"",dataUrl:"",fp:""};
+   var row_ref=refById(row.refId);
+   if(!row_ref){row.status="unmatched";return Promise.resolve(row);}
+   row.name=row_ref[1];
+   if(row.creator&&row.creator.toLowerCase()!==row_ref[1].toLowerCase())row.renamed=row_ref[1];
+   var en=byName[row.file];
+   if(!en){row.status="missing-file";return Promise.resolve(row);}
+   return zipRead(z,en).then(function(bytes2){
+    row.dataUrl=bytesToDataURL(bytes2,zipMime(row.file));
+    row.fp=imgFingerprint(row.dataUrl);
+    if(seen[row.fp]){row.status="duplicate-in-package";return row;}
+    seen[row.fp]=1;
+    var have=(crGal(row.refId)||[]).some(function(g){return imgFingerprint(g.url)===row.fp;});
+    if(have){row.status="already-held";return row;}
+    var prim=crImgGet(row.refId);
+    row.replaces=(row.assign==="primary"&&prim&&prim.url)?(prim.title||"the current card image"):"";
+    row.status="ready";
+    return row;
+   }).catch(function(e){row.status="unreadable: "+(e.message||"");return row;});
+  });
+  return Promise.all(jobs).then(function(rows){
+   SMVRP_STAGE={name:M.name||fname,author:M.author||"",created:M.created||"",rows:rows,allowReplace:false};
+   crSettingsOpen();
+   return SMVRP_STAGE;
+  });
+ });
+}
+function smvrpCount(st){
+ var c={ready:0,unmatched:0,dupe:0,held:0,bad:0,replace:0};
+ (st.rows||[]).forEach(function(r){
+  if(r.status==="ready"){c.ready++;if(r.replaces)c.replace++;}
+  else if(r.status==="unmatched")c.unmatched++;
+  else if(r.status==="duplicate-in-package")c.dupe++;
+  else if(r.status==="already-held")c.held++;
+  else c.bad++;});
+ return c;
+}
+function smvrpToggleReplace(v){if(SMVRP_STAGE){SMVRP_STAGE.allowReplace=!!v;crSettingsOpen();}}
+function smvrpCancel(){SMVRP_STAGE=null;crSettingsOpen();}
+function smvrpCommit(){
+ var st=SMVRP_STAGE;if(!st)return;
+ var done=0,skipped=0;
+ st.rows.forEach(function(r){
+  if(r.status!=="ready"){skipped++;return;}
+  var tier=(r.classification==="commercial")?"commercial":(r.classification==="owned"?"owned":"study");
+  var item={kind:"artwork",url:r.dataUrl,thumb:r.dataUrl,
+   title:(r.work||r.name)+(r.year?(" ("+r.year+")"):""),
+   author:r.attribution||st.author||"package import",
+   license:r.license||CRIMG_LIC_LABEL[tier],
+   tier:tier,study:(tier==="study")?1:0,
+   page:r.source||"",source:st.name||"imported package",
+   work:r.work||"",year:r.year||"",era:r.era||"",specialty:r.specialty||"",
+   pack:st.name||"",manual:1,ts:Date.now()};
+  crGalAdd(r.refId,item);
+  var prim=crImgGet(r.refId);
+  var mayPrimary=(r.assign==="primary")&&(!prim||!prim.url||st.allowReplace);
+  if(mayPrimary)crImgPut(r.refId,JSON.parse(JSON.stringify(item)));
+  done++;
+ });
+ save();SMVRP_STAGE=null;
+ if(typeof crPaint==="function")crPaint();
+ crSettingsOpen();
+ toast(done+" image"+(done===1?"":"s")+" imported"+(skipped?(", "+skipped+" skipped"):"")+".");
+}
+/* ----------------------------- export ----------------------------- */
+function smvrpExport(){
+ var items=[],files=[],n=0;
+ refLive().forEach(function(r){
+  var g=crGal(r[0])||[],prim=crImgGet(r[0]);
+  var all=g.slice();
+  if(prim&&prim.url&&!all.some(function(x){return x.url===prim.url;}))all.unshift(prim);
+  all.forEach(function(it,i){
+   if(!it||!it.url||String(it.url).indexOf("data:")!==0)return;   /* linked, not held */
+   var ext=(/^data:image\/(png|jpeg|webp|gif|svg\+xml)/.exec(it.url)||[,"png"])[1].replace("+xml","");
+   if(ext==="jpeg")ext="jpg";
+   var path="images/"+r[0]+"-"+(i+1)+"."+ext;
+   var b64=String(it.url).split(",")[1]||"";
+   var bin=atob(b64),u8=new Uint8Array(bin.length),k;
+   for(k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+   files.push({name:path,bytes:u8});
+   items.push({refId:r[0],creator:r[1],file:path,
+    work:it.work||it.title||"",year:it.year||"",era:it.era||r[3]||"",
+    specialty:it.specialty||r[13]||"",attribution:it.author||"",source:it.page||"",
+    license:it.license||"",assign:(prim&&prim.url===it.url)?"primary":"gallery",
+    classification:it.tier||"study"});
+   n++;
+  });
+ });
+ if(!n){toast("No held images to export yet.",true);return;}
+ var man={package:"sm-visual-reference",schema:SMVRP_SCHEMA,
+  name:"S&M visual reference export",author:"Smoke & Mirrors",
+  created:new Date().toISOString().slice(0,10),app:"v11.60",items:items};
+ var enc=new TextEncoder();
+ files.unshift({name:"manifest.json",bytes:enc.encode(JSON.stringify(man,null,1))});
+ var blob=zipStore(files);
+ var u=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=u;a.download="sm-visual-reference-"+new Date().toISOString().slice(0,10)+".zip";
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(u);a.remove();},900);
+ toast(n+" images exported.");
+}
+/* ============ v11.60 correction : settings, stats and packages =========== */
+function smvrpPreviewHTML(){
+ var st=SMVRP_STAGE;if(!st)return "";
+ var c=smvrpCount(st);
+ var H=['<div class="crpkg"><div class="rlab">Package: '+esc(st.name)+
+  (st.author?(" · "+esc(st.author)):"")+(st.created?(" · "+esc(st.created)):"")+'</div>'];
+ H.push('<div class="crstat">'+
+  '<div><b>'+c.ready+'</b><span>ready to import</span></div>'+
+  '<div><b>'+c.replace+'</b><span>would replace a card image</span></div>'+
+  '<div><b>'+c.held+'</b><span>already held</span></div>'+
+  '<div><b>'+c.dupe+'</b><span>duplicate in package</span></div>'+
+  '<div><b>'+c.unmatched+'</b><span>unmatched creator id</span></div>'+
+  '<div><b>'+c.bad+'</b><span>unreadable</span></div></div>');
+ H.push('<div class="crpkl">'+st.rows.slice(0,60).map(function(r){
+  var cls=(r.status==="ready")?"ok":(r.status==="unmatched"||r.status.indexOf("unreadable")===0)?"bad":"warn";
+  return '<div class="crpkr '+cls+'">'+
+   (r.dataUrl?('<img src="'+esc(r.dataUrl)+'" alt="">'):'<span class="noimg"></span>')+
+   '<div><b>'+esc(r.refId)+(r.name?(" · "+esc(r.name)):"")+'</b>'+
+   '<em>'+esc(r.work||r.file)+(r.year?(" ("+esc(String(r.year))+")"):"")+'</em>'+
+   '<em>'+esc(r.status)+(r.replaces?(" · replaces "+esc(r.replaces)):"")+
+   (r.renamed?(" · manifest says "+esc(r.creator)+", registry says "+esc(r.renamed)):"")+
+   ' · '+esc(CRIMG_LIC_LABEL[(r.classification==="commercial")?"commercial":(r.classification==="owned"?"owned":"study")])+'</em></div></div>';
+ }).join("")+(st.rows.length>60?('<div class="crfacts">and '+(st.rows.length-60)+' more</div>'):"")+'</div>');
+ if(c.replace)H.push('<label class="crsw"><input type="checkbox"'+(st.allowReplace?" checked":"")+
+  ' onchange="smvrpToggleReplace(this.checked)"> Allow these to replace existing card images ('+c.replace+')</label>');
+ H.push('<div class="rbtns">'+
+  '<button class="btn green sm" onclick="smvrpCommit()">import '+c.ready+'</button>'+
+  '<button class="btn ghost sm" onclick="smvrpCancel()">cancel</button></div>');
+ H.push('<div class="crfacts">Nothing is written until you press import. Existing images are kept '+
+  'unless you tick the box above. Imported artwork is stored on this device only and is classified as '+
+  'study material, never an approved production asset.</div></div>');
+ return H.join("");
+}
+function crSettingsOpen(){
+ var s=$("crSheet"),box=$("crSheetIn");if(!s||!box)return;
+ var P=crPrefs(),C=croState();
+ var tot=refLive().length,ver=refLive().filter(function(r){return refVerified(r[0])>=1;}).length;
+ var ev=(typeof REF_EVIDENCE_SEED!=="undefined")?Object.keys(REF_EVIDENCE_SEED).length:0;
+ box.innerHTML='<div class="rgrab"></div><h2 style="margin:0;font-size:18px">Creative Room settings</h2>'+
+  '<div class="rlab">Creator naming policy</div>'+
+  '<select onchange="refSetNameMode(this.value);crSettingsOpen()">'+
+   REF_NAMEMODE.map(function(m){return '<option value="'+m[0]+'"'+(refNameMode()===m[0]?' selected':'')+'>'+m[1]+'</option>';}).join("")+'</select>'+
+  '<div class="crfacts">'+esc((REF_NAMEMODE.filter(function(m){return m[0]===refNameMode();})[0]||REF_NAMEMODE[0])[2])+'</div>'+
+  '<div class="rlab">Default viewing mode</div>'+
+  '<select onchange="S.cr.view=this.value;save();crPaint()">'+
+   CR_VIEWS.map(function(v){return '<option value="'+v[0]+'"'+(C.view===v[0]?' selected':'')+'>'+v[1]+'</option>';}).join("")+'</select>'+
+  '<div class="crfacts">Your layout is remembered between sessions.</div>'+
+  '<div class="rlab">Presentation</div>'+
+  '<label class="crsw"><input type="checkbox"'+(P.textOnly?" checked":"")+' onchange="S.crPrefs.textOnly=this.checked?1:0;save();crPaint()"> Text only, no card images</label>'+
+  '<label class="crsw"><input type="checkbox"'+(P.showEra?" checked":"")+' onchange="S.crPrefs.showEra=this.checked?1:0;save();crPaint()"> Show era on cards</label>'+
+  '<label class="crsw"><input type="checkbox"'+(P.showCredit?" checked":"")+' onchange="S.crPrefs.showCredit=this.checked?1:0;save();crPaint()"> Show image credit badge</label>'+
+  '<div class="rlab">Reference images</div>'+
+  crImgStatHTML()+
+  '<div class="rbtns"><button class="btn green sm" onclick="crImgBulk(60)">look up 60 more</button>'+
+   '<button class="btn ghost sm" onclick="crImgBulk(0,true)">look up all remaining</button>'+
+   '<button class="btn ghost sm" onclick="crImgBulkStop()">stop</button>'+
+   '<span class="hint" id="crImgProg"></span></div>'+
+  '<div class="crfacts">Discovery accepts freely licensed images only, and only where the file '+
+   'evidences the creator&rsquo;s work. Portraits are never used automatically. Where nothing is '+
+   'permitted the profile keeps direct links to the real work.</div>'+
+  '<div class="rlab">Visual reference packages</div>'+
+  (SMVRP_STAGE?smvrpPreviewHTML():
+   ('<div class="crfacts">Import a prepared .zip holding <b>manifest.json</b> and an <b>images/</b> folder. '+
+    'Assignments are previewed before anything is written. Schema SMVRP-'+SMVRP_SCHEMA+'.</div>'+
+    '<input type="file" accept=".zip,application/zip" onchange="smvrpPick(this)">'+
+    '<div class="rbtns"><button class="btn ghost sm" onclick="smvrpExport()">export my collection</button></div>'))+
+  '<div class="rlab">Verification</div>'+
+  '<div class="crfacts">'+ver+' of '+tot+' profiles carry a source check'+
+   (ev?(' &middot; '+ev+' with cited evidence from the v'+esc(REF_EVIDENCE_REV)+' audit'):"")+
+   '. Status is a research note and never blocks selection, a team, a recommendation or a compile.</div>'+
+  '<div class="rlab">App</div>'+
+  '<div class="rbtns"><button class="btn ghost sm" onclick="swHardRefresh()">reload the app safely</button></div>'+
+  '<div class="crfacts">Clears the cached build only. Projects, assets, teams and settings are untouched.</div>'+
+  '<div class="rlab">Removed profiles</div>'+refRemovedHTML()+
+  '<div class="rbtns"><button class="btn ghost sm" onclick="crSheetClose()">close</button></div>';
+ s.classList.add("on");
+}
+
+
+/* ---- v11.60: guarded service-worker access ---- */
+/* ============ v11.60 : service worker access is not always legal =========
+   In a sandboxed frame without allow-same-origin (the in-app file preview, an
+   embedded viewer) merely READING navigator.serviceWorker throws a
+   SecurityError. The "in" test passes, because the property exists on the
+   prototype - it is the read that fails. Everything goes through swNav(). */
+function swNav(){
+ try{
+  if(!("serviceWorker" in navigator))return null;
+  return navigator.serviceWorker||null;
+ }catch(e){return null;}
+}
+function swSupported(){return !!swNav();}
+function swWatch(){
+ var sw=swNav();if(!sw)return;
+ try{
+  sw.addEventListener("message",function(e){
+   var d=e.data||{};
+   if(d.sm==="activated"&&typeof toast==="function")toast("Updated to "+d.version+".");
+   if(d.sm==="cacheCleared")location.reload();
+  });
+  sw.getRegistration().then(function(reg){
+   if(!reg)return;SW_REG=reg;
+   if(reg.waiting)swBanner();
+   reg.addEventListener("updatefound",function(){
+    var n=reg.installing;if(!n)return;
+    n.addEventListener("statechange",function(){
+     if(n.state==="installed"&&swNav()&&swNav().controller)swBanner();
+    });
+   });
+   setInterval(function(){try{reg.update();}catch(e){}},15*60*1000);
+  }).catch(function(){});
+ }catch(e){}
+}
+function swHardRefresh(){
+ try{save();}catch(e){}
+ var sw=swNav();
+ if(!sw||!sw.controller){location.reload();return;}
+ if(typeof toast==="function")toast("Clearing the cached build — your data stays.");
+ try{sw.controller.postMessage({sm:"clearCache"});}catch(e){location.reload();return;}
+ setTimeout(function(){location.reload();},1200);
+}
+function swRegister(){
+ var sw=swNav();if(!sw)return;
+ try{sw.register("sw.js").catch(function(){});}catch(e){}
+}
+
+
+/* ---- v11.60: environment capability guard ---- */
+/* ====== v11.60 : capability failures are not application errors ==========
+   A restricted context - the in-app file preview, an embedded viewer, a
+   sandboxed frame - refuses APIs that a normal deploy allows. Those refusals
+   are environmental. They are logged, never shown as an app error, and never
+   allowed to stop a boot. Real errors still raise the strip. */
+var ENV_REFUSAL=/(sandboxed|allow-same-origin|not supported in this context|notsupportederror|securityerror|not allowed by the user agent|document is not focused|permissions policy|user activation is required|failed to execute 'persist'|failed to execute 'persisted'|failed to read the 'serviceworker')/i;
+function errEnvironmental(msg){return ENV_REFUSAL.test(String(msg||""));}
+/* promise-safe wrapper: anything that may reject for capability reasons */
+function envTry(fn,label){
+ try{
+  var r=fn();
+  if(r&&typeof r.then==="function")return r.catch(function(e){
+   try{console.info("[environment] "+(label||"")+": "+((e&&e.message)||e));}catch(_){}
+   return null;});
+  return Promise.resolve(r);
+ }catch(e){
+  try{console.info("[environment] "+(label||"")+": "+((e&&e.message)||e));}catch(_){}
+  return Promise.resolve(null);
+ }
+}
+function storagePersist(){
+ return envTry(function(){
+  return (navigator.storage&&navigator.storage.persist)?navigator.storage.persist():null;
+ },"storage.persist");
+}
+function storagePersisted(){
+ return envTry(function(){
+  return (navigator.storage&&navigator.storage.persisted)?navigator.storage.persisted():null;
+ },"storage.persisted");
+}
+function clipWrite(text,okMsg,failMsg){
+ return envTry(function(){
+  if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error("no clipboard");
+  return navigator.clipboard.writeText(String(text==null?"":text));
+ },"clipboard.writeText").then(function(r){
+  if(r===null){if(failMsg&&typeof toast==="function")toast(failMsg,true);return false;}
+  if(okMsg&&typeof toast==="function")toast(okMsg);
+  return true;
+ });
 }
 
 </script>

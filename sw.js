@@ -10,7 +10,7 @@
      decides when to switch, so a running session is not swapped out mid-edit.
    - clearing the cache never touches localStorage or IndexedDB, so projects,
      registered assets, teams and settings survive a refresh. */
-var VERSION = "v11.60";
+var VERSION = "v11.60.5";
 var CACHE = "smokemirrors-" + VERSION;
 var SHELL = ["./", "./index.html", "./manifest.webmanifest",
              "./icon-192.png", "./icon-512.png",

@@ -295,16 +295,8 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 .crstrip{display:flex;gap:10px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .crstrip::-webkit-scrollbar{display:none}
 .crgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:8px}
-.crcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column}
-.crstrip .crcard{flex:0 0 46%;max-width:46%}
 .crcard.sel{border-color:var(--bud)}
-.crart{position:relative;border-radius:9px;overflow:hidden;background:var(--panel-2);aspect-ratio:16/10;margin-bottom:9px}
-.crart img{width:100%;height:100%;object-fit:cover;display:block}
 .crkind{position:absolute;left:6px;bottom:6px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);background:rgba(0,0,0,.66);border-radius:3px;padding:1px 5px}
-.crnm{font-size:16px;font-weight:700;line-height:1.2}
-.crsp{font-size:13px;color:var(--bud);margin-top:4px;line-height:1.3}
-.crera{font-size:12px;color:var(--bone-dim);margin-top:3px}
-.crfoot{display:flex;align-items:center;gap:6px;margin-top:8px}
 .crver{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 auto}
 .crver.ok{background:var(--bud)}
 .crbtn{margin-left:auto;background:none;border:1px solid var(--line);border-radius:7px;color:var(--bone-dim);width:28px;height:26px;padding:0;display:flex;align-items:center;justify-content:center}
@@ -369,9 +361,7 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 .crlart .crph b{font-size:14px}
 
 /* v11.60 */
-.crcard.txt .crnm{margin-top:2px}
-.crcard .crwk{font-size:11px;color:var(--bone-dim);margin-top:3px;opacity:.85;line-height:1.3}
-.crph b{font-size:12px;font-weight:700;color:var(--ph);opacity:.9;letter-spacing:.04em;
+.crcard.txt .crph b{font-size:12px;font-weight:700;color:var(--ph);opacity:.9;letter-spacing:.04em;
  text-transform:uppercase;text-align:center;padding:0 10px;line-height:1.3}
 .crbtn{min-width:44px;min-height:44px;width:44px;height:44px;border-radius:9px}
 .crbtn svg{width:17px;height:17px}
@@ -415,24 +405,71 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 .crstrip{align-items:flex-start}
 .crgrid{align-items:start}
 .crcard{justify-content:flex-start}
-.crcard.txt{padding:11px 10px 9px}
-.crcard.txt .crnm{font-size:15px;line-height:1.25}
-.crcard.txt .crsp{font-size:12px;margin-top:3px}
-.crcard.txt .crera{font-size:11px;margin-top:2px}
-.crcard.txt .crwk{font-size:10.5px;margin-top:2px}
-.crcard.txt .crfoot{margin-top:7px}
-.crcard.txt .crbtn{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:8px}
-.crcard.txt .crbtn svg{width:15px;height:15px}
 /* a text-heavy shelf packs tighter */
-.crstrip.dense .crcard{flex:0 0 40%;max-width:40%}
-.crstrip.dense .crcard.txt{flex:0 0 37%;max-width:37%}
-@media (min-width:520px){
- .crstrip.dense .crcard{flex:0 0 27%;max-width:27%}
- .crstrip.dense .crcard.txt{flex:0 0 25%;max-width:25%}
-}
 /* a left rule gives the text card a shape of its own without a picture */
-.crcard.txt{border-left:2px solid var(--bud-deep)}
+.crcard.txt{border-left:3px solid var(--bud)}
 .crcard.txt.sel{border-left-color:var(--bud)}
+
+/* ============ two card sizes, and only two ============ */
+:root{
+ --crcw:158px;--crcwt:124px;        /* one card width, every shelf */
+ --crch:276px;        /* visual card height */
+ --crcht:168px;       /* compact card height */
+ --crpad:10px;
+}
+/* --- shared shell --- */
+.crcard,
+.crgrid .crcard,
+.crstrip .crcard{
+ box-sizing:border-box;
+ display:flex;flex-direction:column;
+ padding:var(--crpad);
+ border-radius:12px;
+ background:var(--panel);border:1px solid var(--line);
+ overflow:hidden;
+}
+/* horizontal shelves: one fixed footprint, never stretched or squeezed */
+.crstrip .crcard{flex:0 0 var(--crcw);width:var(--crcw);max-width:var(--crcw);height:var(--crch)}
+.crstrip .crcard.txt{flex:0 0 var(--crcwt);width:var(--crcwt);max-width:var(--crcwt);height:var(--crcht)}
+/* two-column grid: width follows the column, height is still fixed */
+.crgrid{grid-auto-rows:min-content}
+.crgrid .crcard{width:auto;max-width:none;height:var(--crch)}
+.crgrid .crcard.txt{height:var(--crcht)}
+/* the dense shelf shows more cards. it does NOT resize them. */
+.crstrip.dense .crcard{flex:0 0 var(--crcw);width:var(--crcw);max-width:var(--crcw)}
+.crstrip.dense .crcard.txt{flex:0 0 var(--crcwt);width:var(--crcwt);max-width:var(--crcwt)}
+/* --- the image well: one aspect ratio everywhere --- */
+.crart{flex:0 0 auto;width:calc(100% - 6px);margin:3px auto 8px;aspect-ratio:16/10;
+ border-radius:10px;overflow:hidden;background:var(--panel-2);position:relative}
+.crart img{width:100%;height:100%;object-fit:cover;display:block}
+/* --- the text block: every field keeps its slot whether filled or not --- */
+.crtxt{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:2px}
+.crnm,.crsp,.crera,.crwk{
+ overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;
+ text-overflow:ellipsis;word-break:break-word;margin:0}
+.crnm{-webkit-line-clamp:2;font-size:14.5px;font-weight:700;line-height:1.2;min-height:calc(2 * 1.2em)}
+.crsp{-webkit-line-clamp:2;font-size:11.5px;color:var(--bud);line-height:1.25;min-height:calc(2 * 1.25em)}
+.crera{-webkit-line-clamp:1;font-size:10.5px;color:var(--bone-dim);line-height:1.3;min-height:1.3em}
+.crwk{-webkit-line-clamp:2;font-size:10px;color:var(--bone-dim);opacity:.85;line-height:1.25;min-height:calc(2 * 1.25em)}
+.crcard.txt .crnm{font-size:15px}
+.crcard.txt .crsp{font-size:12px}
+/* --- controls pinned to the bottom of both templates --- */
+.crfoot{flex:0 0 auto;margin-top:auto;padding-top:7px;display:flex;align-items:center;justify-content:center;gap:8px}
+.crcard .crbtn,
+.crcard.txt .crbtn{
+ width:44px;height:44px;min-width:44px;min-height:44px;border-radius:9px;
+ display:flex;align-items:center;justify-content:center;
+ background:none;border:1px solid var(--line);color:var(--bone-dim);padding:0;margin:0}
+.crcard .crbtn+.crbtn{margin-left:auto}
+.crcard .crbtn svg{width:17px;height:17px}
+.crcard .crbtn.on{color:var(--bud);border-color:var(--bud)}
+/* --- compact keeps its own identity without changing footprint --- */
+.crcard.txt{border-left:3px solid var(--bud)}
+.crcard.txt.sel{border-left-color:var(--bud)}
+.crcard.sel{border-color:var(--bud)}
+/* --- a slightly wider card where the screen allows, still uniform --- */
+@media (min-width:430px){ :root{--crcw:172px;--crcwt:134px} }
+@media (min-width:560px){ :root{--crcw:186px;--crcwt:146px;--crch:292px;--crcht:176px} }
 
 </style>
 </head>
@@ -19101,6 +19138,48 @@ function smvrpApplyEra(refId,era){
  if(!row||row[3]||crEraState()[refId])return false;
  crEraState()[refId]=String(era).trim();
  return true;
+}
+
+
+/* ---- uniform card templates ---- */
+/* ============ Two standardised card templates ===========================
+   Every field is always emitted, empty or not, so a missing era or work can
+   never pull the footer up. Height is fixed in CSS, not derived from content.
+   Only two sizes exist in the whole room: visual and compact. */
+function crField(cls,txt){
+ return '<div class="'+cls+'">'+(txt?esc(txt):"")+'</div>';
+}
+function crCard(r,compact){
+ var id=r[0],fav=crFav(id),sel=crSelected().indexOf(id)>-1,P=crPrefs();
+ var visual=crHasImage(r),im=visual?crImgNow(r):null;
+ return '<div class="crcard'+(sel?" sel":"")+(visual?"":" txt")+'" data-ref="'+id+'" onclick="crSheet(&quot;'+id+'&quot;)">'+
+  (visual?('<div class="crart">'+crArtHTML(r)+
+   (P.showCredit?('<span class="crkind">'+esc((CRIMG_KIND[im.kind]||"").split(" ")[0])+'</span>'):"")+'</div>'):"")+
+  '<div class="crtxt">'+
+   crField("crnm",r[1])+
+   crField("crsp",r[13]||"")+
+   crField("crera",P.showEra?refEra(r):"")+
+   crField("crwk",crLeadWorkLine(r))+
+  '</div>'+
+  '<div class="crfoot">'+
+   '<button class="crbtn'+(fav?" on":"")+'" onclick="event.stopPropagation();crFavToggle(&quot;'+id+'&quot;)" aria-label="favorite '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.3A5.4 5.4 0 0112 6a5.4 5.4 0 019.3 6.7C19 16.6 12 21 12 21z"/></svg></button>'+
+   '<button class="crbtn'+(sel?" on":"")+'" onclick="event.stopPropagation();crSelectToggle(&quot;'+id+'&quot;);crPaint()" aria-label="select '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">'+(sel?'<path d="M20 6L9 17l-5-5"/>':'<path d="M12 5v14"/><path d="M5 12h14"/>')+'</svg></button>'+
+  '</div></div>';
+}
+/* a text-heavy shelf shows MORE cards, at the same size as every other card */
+function crShelvesHTML(rows){
+ var out=[];
+ CR_SHELVES.forEach(function(sh){
+  var g=rows.filter(function(r){return crShelfRow(sh,r);});
+  if(!g.length)return;
+  var shown=g.slice().sort(crByName).slice(0,crDense(g)?16:10);
+  out.push('<div class="crshelf"><div class="crshead"><h3>'+esc(sh[1])+'</h3>'+
+   '<button class="crviewall" onclick="crSetShelf(&quot;'+sh[0]+'&quot;)">View all</button></div>'+
+   '<div class="crstrip'+(crDense(g)?" dense":"")+'">'+shown.map(function(r){return crCard(r);}).join("")+'</div></div>');
+ });
+ return out.join("")||'<div class="card"><div class="hint">Nothing matches that.</div></div>';
 }
 
 </script>

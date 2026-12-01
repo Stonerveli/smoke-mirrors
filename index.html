@@ -481,6 +481,10 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
  border:2px solid rgba(255,255,255,.16);background:var(--panel-2);cursor:pointer}
 .crpk.on{border-color:var(--bud)}
 .crpk img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* p27 */
+.crown{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;font-size:12px}
+.crown input{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -1594,7 +1598,7 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 <div class="card"><label class="fld">🛟 Backup &amp; restore</label>
   <div class="hint" style="margin:4px 0 8px;text-transform:none;letter-spacing:0">Everything — canon, cast, comics, slang, datasets, LoRAs — lives in this browser’s storage. One backup file protects the whole universe.</div>
   <div id="bkMeter" style="margin-bottom:10px"></div>
-  <button class="btn green" style="width:100%" onclick="bkExport()">⬇ Export everything (.json)</button><div id="bkMeta"></div>
+  <button class="btn green" style="width:100%" onclick="bkExport()">⬇ Export everything (.json)</button><div id="bkMeta"></div><div class="hint" id="appVerLine" style="text-transform:none;letter-spacing:0;margin-top:8px"></div>
   <label class="fld" style="margin-top:14px">Add characters / locations / terms (merge — keeps everything you have)</label>
   <div class="hint" style="text-transform:none;letter-spacing:0;margin-bottom:6px">Drop a cast pack here — adds new characters, locations and slang without touching your existing work. Dupes are skipped.</div>
   <input type="file" accept=".json,application/json" onchange="castMerge(this)">
@@ -2330,6 +2334,7 @@ function go(name){
   if(name==="chief")renderChief();
   if(name==="registry")renderRegistry();
   if(name==="settings"&&typeof bkPaint==="function")bkPaint();
+  if(name==="settings")try{appVersionPaint();}catch(e){}
   if(name==="chiefinese")renderChiefinese();
   if(name==="shows")renderShows();
   if(name==="networks")renderNetworks();
@@ -2340,7 +2345,7 @@ function go(name){
    var _bm=$("bkMeta");
    if(_bm){var lb=S.lastBackup?new Date(S.lastBackup):null;var days=lb?Math.floor((Date.now()-S.lastBackup)/864e5):null;
     var sz="~"+Math.round(lsBytes()/1024)+" KB";
-    _bm.innerHTML='<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px">'+(IDB.ok?("🗄 Vault: "+IDB.map.size+" image"+(IDB.map.size===1?"":"s")+" in IndexedDB (outside the 5 MB limit)<br>"):"")+(lb?("Last backup: "+lb.toLocaleDateString()+" (· "+sz+" · app v9.98)"):"No backup yet")+'</div>'+((days===null||days>7)?'<div class="hint" style="text-transform:none;letter-spacing:0;color:#e0b46a">'+String.fromCharCode(0x23F0)+' Over 7 days since a backup — Export first. Clean second. Restore carefully.</div>':"");}
+    _bm.innerHTML='<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px">'+(IDB.ok?("🗄 Vault: "+IDB.map.size+" image"+(IDB.map.size===1?"":"s")+" in IndexedDB (outside the 5 MB limit)<br>"):"")+(lb?("Last backup: "+lb.toLocaleDateString()+" (· "+sz+" · app "+APP_LABEL+" build "+APP_BUILD+")"):"No backup yet")+'</div>'+((days===null||days>7)?'<div class="hint" style="text-transform:none;letter-spacing:0;color:#e0b46a">'+String.fromCharCode(0x23F0)+' Over 7 days since a backup — Export first. Clean second. Restore carefully.</div>':"");}
    if(S.apiKey&&$("apiKey"))$("apiKey").placeholder="saved "+String.fromCharCode(0x2022,0x2022,0x2022,0x2022)+String(S.apiKey).slice(-4);
    if(S.openaiKey&&$("openaiKey"))$("openaiKey").placeholder="saved "+String.fromCharCode(0x2022,0x2022,0x2022,0x2022)+String(S.openaiKey).slice(-4);
   }catch(e){}
@@ -17525,7 +17530,7 @@ function bkSecretsHeld(){
 }
 function bkPayload(includeSecrets){
  return {app:"smoke-and-mirrors",exported:new Date().toISOString(),
-  appVersion:"v11.60",fileVersion:3,
+  appVersion:APP_LABEL,appBuild:APP_BUILD,fileVersion:3,
   credentialsIncluded:!!includeSecrets,
   credentialsWithheld:includeSecrets?[]:bkSecretsHeld(),
   data:bkSafe(includeSecrets)};
@@ -18581,7 +18586,7 @@ function smvrpExport(){
  if(!n){toast("No held images to export yet.",true);return;}
  var man={package:"sm-visual-reference",schema:SMVRP_SCHEMA,
   name:"S&M visual reference export",author:"Smoke & Mirrors",
-  created:new Date().toISOString().slice(0,10),app:"v11.60",items:items};
+  created:new Date().toISOString().slice(0,10),app:APP_LABEL,build:APP_BUILD,items:items};
  var enc=new TextEncoder();
  files.unshift({name:"manifest.json",bytes:enc.encode(JSON.stringify(man,null,1))});
  var blob=zipStore(files);
@@ -19000,6 +19005,8 @@ function crGalleryHTML(id){
     (it.study?' &middot; <b style="color:#e0b46a">study only</b>':"")+
     (crIsCurated(it)?' &middot; <b style="color:#9ac6a0">yours</b>':"")+'</figcaption>'+
    '<div class="rbtns"><button class="btn '+(on?"green":"ghost")+' sm" onclick="crGalPrimary(&quot;'+id+'&quot;,'+i+')">'+(on?"primary":"make primary")+'</button>'+
+   (crIsCurated(it)?('<button class="btn ghost sm" onclick="crGalClassify(&quot;'+id+'&quot;,'+i+','+(it.tier==="owned"?"false":"true")+')">'+
+     (it.tier==="owned"?"mark as study":"mark as owned")+'</button>'):"")+
    '<button class="btn ghost sm" onclick="crGalDel(&quot;'+id+'&quot;,'+i+');crSheet(&quot;'+id+'&quot;)">delete</button></div></figure>';
  }).join("")+'</div>');
  H.push('<div class="rlab">The work itself</div><div class="rbtns">'+
@@ -19217,16 +19224,19 @@ function crGalUpload(id,toDisplay){
    try{src=await resizeImage(f,1400,.86);}catch(e){src="";}
    if(!src){toast("That image could not be read.");return;}
    var desc=(f.name||"founder image").replace(/\.[^.]+$/,"").slice(0,60);
+   var K=crUploadClass(id);          /* study unless the founder confirmed ownership */
    if(toDisplay){
-    crImgFromUpload(id,src,desc,"original","");   /* adds + makes primary + repaints */
+    crImgFromUpload(id,src,desc,K.origin,"");   /* adds + makes primary + repaints */
    }else{
-    crGalAdd(id,{kind:"artwork",url:src,thumb:src,title:desc,
-     author:"founder import",license:CRIMG_LIC_LABEL.owned,tier:"owned",
-     study:0,page:"",source:"founder",manual:1,ts:Date.now()});
+    crGalAdd(id,{kind:K.kind,url:src,thumb:src,title:desc,
+     author:K.author,license:K.license,tier:K.tier,
+     study:K.study,page:"",source:"founder",manual:1,ts:Date.now()});
     save();
    }
+   crOwnReset(id);
    crPaint();crSheet(id);
-   toast(toDisplay?"Display image set.":"Added to the gallery.");
+   toast((toDisplay?"Display image set":"Added to the gallery")+
+    (K.tier==="owned"?" as owned.":" as a study reference."));
   })();
   inp.onchange=null;inp.value="";
  };
@@ -19259,6 +19269,11 @@ function crGalControlsHTML(id){
  }
  H.push('<button class="btn ghost sm crgclr" '+q('crImgForget(&quot;'+id+'&quot;);crSheet(&quot;'+id+'&quot;)')+'>clear this card</button>');
  H.push('</div>');
+ H.push('<label class="crsw crown"><input type="checkbox" id="'+crOwnBoxId(id)+'"> '+
+  'I own this image, or hold permission to use it in production</label>'+
+  '<div class="crfacts">Leave it unticked and anything you upload is filed as a '+
+  '<b>historical study reference</b> &mdash; never an approved production or Style Lock asset. '+
+  'Tick it only for work you own or have cleared.</div>');
  H.push('<div class="crfacts">'+
   (has?'This creator shows a <b>visual card</b>. Clear it, or delete its primary image, and the card returns to the <b>compact text template</b> on its own.'
      :'This creator shows a <b>compact text card</b>. Assign a display image and the card becomes a <b>visual card</b> on its own.')+
@@ -19275,6 +19290,71 @@ function crGalControlsHTML(id){
  return H.join("");
 }
 
+/* ================= p27 - provenance + version ================= */
+/* ============ v11.60 : provenance + one version constant ==================
+   Sam: crGalUpload classified founder uploads as original/owned. A founder
+   upload is a HISTORICAL STUDY REFERENCE until the founder says otherwise. */
+
+/* the confirmation is per upload and never sticky */
+function crOwnBoxId(id){return "crOwn-"+id;}
+function crOwnClaimed(id){
+ var b=document.getElementById(crOwnBoxId(id));
+ return !!(b&&b.checked);
+}
+function crOwnReset(id){
+ var b=document.getElementById(crOwnBoxId(id));
+ if(b)b.checked=false;
+}
+/* the one place that decides what an upload is */
+function crUploadClass(id){
+ var owned=crOwnClaimed(id);
+ return {
+  origin: owned?"original":"historical",
+  tier:   owned?"owned":"study",
+  study:  owned?0:1,
+  license:owned?CRIMG_LIC_LABEL.owned:CRIMG_LIC_LABEL.study,
+  author: owned?"Smoke & Mirrors":"founder import",
+  kind:   owned?"demo":"artwork"
+ };
+}
+
+/* reclassify an image already in the gallery, after an explicit claim */
+function crGalClassify(id,i,owned){
+ var g=crGal(id),it=g[i];if(!it)return;
+ if(owned&&!window.confirm("Confirm you own this image, or hold permission to use it in production.\n\nIt will stop being a study reference."))return;
+ it.tier=owned?"owned":"study";
+ it.study=owned?0:1;
+ it.kind=owned?"demo":"artwork";
+ it.license=owned?CRIMG_LIC_LABEL.owned:CRIMG_LIC_LABEL.study;
+ it.author=owned?"Smoke & Mirrors":(it.author||"founder import");
+ /* the card image is a copy, so keep it in step */
+ var prim=crImgGet(id);
+ if(prim&&prim.url===it.url)crImgPut(id,JSON.parse(JSON.stringify(it)));
+ save();crPaint();crSheet(id);
+ toast(owned?"Marked as owned.":"Returned to study reference.");
+}
+
+/* clearance is decided by the existing crImgClearedForProduction - no second rule */
+
+/* ---------------- one authoritative version ---------------- */
+var APP_VER="11.60";
+var APP_BUILD="11.60.5";                 /* bump for each maintenance pass */
+var APP_LABEL="v"+APP_VER;
+var APP_FULL="v"+APP_BUILD;
+function appVersionLine(){return "Smoke & Mirrors "+APP_LABEL+" (build "+APP_BUILD+")";}
+function appVersionPaint(){
+ try{
+  var f=document.querySelector(".appfooter");
+  if(f)f.innerHTML="Smoke &amp; Mirrors "+APP_LABEL+" &middot; build "+APP_BUILD+
+   " &middot; Stoneralia Studio &middot; runs on fal";
+  var b=document.getElementById("appVerLine");
+  if(b)b.textContent=appVersionLine();
+ }catch(e){}
+}
+
+
+try{appVersionPaint();}catch(e){}
+try{window.addEventListener("load",appVersionPaint);}catch(e){}
 </script>
 </body>
 </html>

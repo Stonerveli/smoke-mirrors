@@ -411,6 +411,29 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 .crpkr.warn em{color:var(--gold)}
 .crpkr.bad em{color:#e08a7e}
 
+/* ---- adaptive cards: no image area when there is no image ---- */
+.crstrip{align-items:flex-start}
+.crgrid{align-items:start}
+.crcard{justify-content:flex-start}
+.crcard.txt{padding:11px 10px 9px}
+.crcard.txt .crnm{font-size:15px;line-height:1.25}
+.crcard.txt .crsp{font-size:12px;margin-top:3px}
+.crcard.txt .crera{font-size:11px;margin-top:2px}
+.crcard.txt .crwk{font-size:10.5px;margin-top:2px}
+.crcard.txt .crfoot{margin-top:7px}
+.crcard.txt .crbtn{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:8px}
+.crcard.txt .crbtn svg{width:15px;height:15px}
+/* a text-heavy shelf packs tighter */
+.crstrip.dense .crcard{flex:0 0 40%;max-width:40%}
+.crstrip.dense .crcard.txt{flex:0 0 37%;max-width:37%}
+@media (min-width:520px){
+ .crstrip.dense .crcard{flex:0 0 27%;max-width:27%}
+ .crstrip.dense .crcard.txt{flex:0 0 25%;max-width:25%}
+}
+/* a left rule gives the text card a shape of its own without a picture */
+.crcard.txt{border-left:2px solid var(--bud-deep)}
+.crcard.txt.sel{border-left-color:var(--bud)}
+
 </style>
 </head>
 <body>
@@ -17067,7 +17090,7 @@ function crSheet(id){
  H.push('<h2 style="margin:10px 0 0;font-size:20px;line-height:1.2">'+esc(r[1])+'</h2>');
  H.push('<div class="crspec">'+esc(r[13]||"")+'</div>');
  H.push('<div class="hint" style="text-transform:none;letter-spacing:0;margin-top:6px">'+
-  esc(rec.specialty)+(r[3]?(' &middot; '+esc(r[3])):"")+' &middot; '+esc(refColl(r))+
+  esc(rec.specialty)+(refEra(r)?(' &middot; '+esc(refEra(r))):"")+' &middot; '+esc(refColl(r))+
   ' &middot; <span style="color:'+(refVerified(id)>=2?"#9ac6a0":"#e0b46a")+'">'+esc(rec.verification)+'</span></div>');
  H.push('<div class="rtags">'+crShelvesOf(r).map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>');
  H.push('<div class="crfacts">'+esc(r[5])+'</div>');
@@ -17898,6 +17921,8 @@ function crSourcesHTML(id){
   '<div class="crfacts">Status is a research note. It never blocks selection, a team assignment, a recommendation or a compile.</div>'+
   '<label class="fld">Your own source note</label><input value="'+esc(refNotes(id).source)+'" placeholder="where you checked it" oninput="refSetSource(&quot;'+id+'&quot;,this.value)">'+
   '<label class="fld">Founder notes</label><input value="'+esc(refNotes(id).note)+'" placeholder="your own note" oninput="refSetNote(&quot;'+id+'&quot;,this.value)">'+
+  '<label class="fld">Era</label><input value="'+esc(refEra(refById(id)))+'" placeholder="e.g. 1990s-2000s" onchange="refSetEra(&quot;'+id+'&quot;,this.value);crSheet(&quot;'+id+'&quot;)">'+
+  '<div class="crfacts">'+(refById(id)[3]?"Registered with the profile.":"Not registered \u2014 whatever you type here is yours, and nothing is invented for you.")+'</div>'+
   '<label class="fld">Race</label><select onchange="refSetRace(&quot;'+id+'&quot;,this.value);crSheet(&quot;'+id+'&quot;)">'+
    REF_RACE_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(refRace(id)===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>'+
   refLinksHTML(id)+
@@ -18473,6 +18498,7 @@ function smvrpCommit(){
    work:r.work||"",year:r.year||"",era:r.era||"",specialty:r.specialty||"",
    pack:st.name||"",manual:1,ts:Date.now()};
   crGalAdd(r.refId,item);
+  if(r.era)smvrpApplyEra(r.refId,r.era);
   var prim=crImgGet(r.refId);
   var mayPrimary=(r.assign==="primary")&&(!prim||!prim.url||st.allowReplace);
   if(mayPrimary)crImgPut(r.refId,JSON.parse(JSON.stringify(item)));
@@ -18590,6 +18616,9 @@ function crSettingsOpen(){
     'Assignments are previewed before anything is written. Schema SMVRP-'+SMVRP_SCHEMA+'.</div>'+
     '<input type="file" accept=".zip,application/zip" onchange="smvrpPick(this)">'+
     '<div class="rbtns"><button class="btn ghost sm" onclick="smvrpExport()">export my collection</button></div>'))+
+  '<div class="rlab">Eras</div>'+
+  '<div class="crfacts">'+refEraCount()+' of '+refLive().length+' creators show an era. '+
+   'The rest were registered without one and none has been invented \u2014 add them on a profile, or ship them in a package.</div>'+
   '<div class="rlab">Verification</div>'+
   '<div class="crfacts">'+ver+' of '+tot+' profiles carry a source check'+
    (ev?(' &middot; '+ev+' with cited evidence from the v'+esc(REF_EVIDENCE_REV)+' audit'):"")+
@@ -18952,6 +18981,126 @@ function crSheetAutoResolve(id){
    if(h&&h.src!==c2.url)crSheet(id);
   }
  });
+}
+
+
+/* ---- adaptive shelf cards ---- */
+/* ============ Adaptive shelf cards =======================================
+   A card only gets an image area when there is an actual image to put in it.
+   A placeholder is not an image: "wanted one, found none" now renders the
+   compact text card instead of a tall empty box. */
+function crHasImage(r){
+ if(crPrefs().textOnly)return false;
+ var im=crImgNow(r);
+ return !!(im&&im.thumb&&im.kind!=="placeholder"&&im.kind!=="none");
+}
+function crCard(r,compact){
+ var id=r[0],fav=crFav(id),sel=crSelected().indexOf(id)>-1,P=crPrefs();
+ var visual=crHasImage(r),im=visual?crImgNow(r):null;
+ var lead=crLeadWorkLine(r);
+ return '<div class="crcard'+(sel?" sel":"")+(compact?" sm":"")+(visual?"":" txt")+'" data-ref="'+id+'" onclick="crSheet(&quot;'+id+'&quot;)">'+
+  (visual?('<div class="crart">'+crArtHTML(r)+
+   (P.showCredit?('<span class="crkind">'+esc((CRIMG_KIND[im.kind]||"").split(" ")[0])+'</span>'):"")+'</div>'):"")+
+  '<div class="crnm">'+esc(r[1])+'</div>'+
+  '<div class="crsp">'+esc(r[13]||"")+'</div>'+
+  (P.showEra&&r[3]?('<div class="crera">'+esc(r[3])+'</div>'):"")+
+  (lead?('<div class="crwk">'+esc(lead)+'</div>'):"")+
+  '<div class="crfoot">'+
+   '<button class="crbtn'+(fav?" on":"")+'" onclick="event.stopPropagation();crFavToggle(&quot;'+id+'&quot;)" aria-label="favorite '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.3A5.4 5.4 0 0112 6a5.4 5.4 0 019.3 6.7C19 16.6 12 21 12 21z"/></svg></button>'+
+   '<button class="crbtn'+(sel?" on":"")+'" onclick="event.stopPropagation();crSelectToggle(&quot;'+id+'&quot;);crPaint()" aria-label="select '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">'+(sel?'<path d="M20 6L9 17l-5-5"/>':'<path d="M12 5v14"/><path d="M5 12h14"/>')+'</svg></button>'+
+  '</div></div>';
+}
+/* a shelf that is mostly text packs tighter, so more of it fits on screen */
+function crDense(rows){
+ if(!rows||!rows.length)return false;
+ var withImg=0;
+ rows.forEach(function(r){if(crHasImage(r))withImg++;});
+ return (withImg/rows.length)<0.3;
+}
+function crShelvesHTML(rows){
+ var out=[];
+ CR_SHELVES.forEach(function(sh){
+  var g=rows.filter(function(r){return crShelfRow(sh,r);});
+  if(!g.length)return;
+  var shown=g.slice().sort(crByName).slice(0,crDense(g)?16:10);
+  out.push('<div class="crshelf"><div class="crshead"><h3>'+esc(sh[1])+'</h3>'+
+   '<button class="crviewall" onclick="crSetShelf(&quot;'+sh[0]+'&quot;)">View all</button></div>'+
+   '<div class="crstrip'+(crDense(g)?" dense":"")+'">'+shown.map(function(r){return crCard(r);}).join("")+'</div></div>');
+ });
+ return out.join("")||'<div class="card"><div class="hint">Nothing matches that.</div></div>';
+}
+
+
+/* ---- era override ---- */
+/* ---- era: registered, or filled in by you, never invented ---- */
+function crEraState(){S.refEra=S.refEra||{};return S.refEra;}
+function refEra(r){
+ var id=(typeof r==="string")?r:r[0];
+ var row=(typeof r==="string")?refById(r):r;
+ var o=crEraState()[id];
+ if(o)return o;
+ return (row&&row[3])||"";
+}
+function refSetEra(id,v){
+ v=String(v||"").trim();
+ if(v)crEraState()[id]=v;else delete crEraState()[id];
+ save();
+ if(typeof crPaint==="function")crPaint();
+}
+function refEraCount(){
+ var n=0;refLive().forEach(function(r){if(refEra(r))n++;});return n;
+}
+/* the card reads the override */
+function crCard(r,compact){
+ var id=r[0],fav=crFav(id),sel=crSelected().indexOf(id)>-1,P=crPrefs();
+ var visual=crHasImage(r),im=visual?crImgNow(r):null;
+ var lead=crLeadWorkLine(r),era=refEra(r);
+ return '<div class="crcard'+(sel?" sel":"")+(compact?" sm":"")+(visual?"":" txt")+'" data-ref="'+id+'" onclick="crSheet(&quot;'+id+'&quot;)">'+
+  (visual?('<div class="crart">'+crArtHTML(r)+
+   (P.showCredit?('<span class="crkind">'+esc((CRIMG_KIND[im.kind]||"").split(" ")[0])+'</span>'):"")+'</div>'):"")+
+  '<div class="crnm">'+esc(r[1])+'</div>'+
+  '<div class="crsp">'+esc(r[13]||"")+'</div>'+
+  (P.showEra&&era?('<div class="crera">'+esc(era)+'</div>'):"")+
+  (lead?('<div class="crwk">'+esc(lead)+'</div>'):"")+
+  '<div class="crfoot">'+
+   '<button class="crbtn'+(fav?" on":"")+'" onclick="event.stopPropagation();crFavToggle(&quot;'+id+'&quot;)" aria-label="favorite '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.3A5.4 5.4 0 0112 6a5.4 5.4 0 019.3 6.7C19 16.6 12 21 12 21z"/></svg></button>'+
+   '<button class="crbtn'+(sel?" on":"")+'" onclick="event.stopPropagation();crSelectToggle(&quot;'+id+'&quot;);crPaint()" aria-label="select '+esc(r[1])+'">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">'+(sel?'<path d="M20 6L9 17l-5-5"/>':'<path d="M12 5v14"/><path d="M5 12h14"/>')+'</svg></button>'+
+  '</div></div>';
+}
+function crRow(r){
+ var id=r[0],sel=crSelected().indexOf(id)>-1,fav=crFav(id),era=refEra(r);
+ return '<div class="crlist'+(sel?" sel":"")+'" onclick="crSheet(&quot;'+id+'&quot;)">'+
+  (crHasImage(r)?('<span class="crlart">'+crArtHTML(r)+'</span>'):'<span class="crlart txt"></span>')+
+  '<span class="crlnm">'+esc(r[1])+'</span>'+
+  '<span class="crlsp">'+esc(r[13]||"")+'</span>'+
+  (era?('<span class="crlera">'+esc(String(era).split("-")[0])+'</span>'):"")+
+  '<button class="crbtn'+(fav?" on":"")+'" onclick="event.stopPropagation();crFavToggle(&quot;'+id+'&quot;)" aria-label="favorite">'+
+   '<svg viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.3A5.4 5.4 0 0112 6a5.4 5.4 0 019.3 6.7C19 16.6 12 21 12 21z"/></svg></button>'+
+  '</div>';
+}
+function refHasEra(r){return !!refEra(r);}
+/* decade grouping follows the override too */
+function crDecades(r){
+ var out={},m=(r[12]||"").match(/\((\d{4})\)/g)||[];
+ m.forEach(function(x){var y=+x.slice(1,5);out[(Math.floor(y/10)*10)+"s"]=1;});
+ var era=refEra(r);
+ if(!Object.keys(out).length&&era){
+  String(era).split("-").forEach(function(p){
+   var mm=p.match(/(\d{4})s?/);if(mm){var y=+mm[1];out[(Math.floor(y/10)*10)+"s"]=1;}});
+ }
+ return Object.keys(out);
+}
+/* an imported package may carry an era; it fills a blank, never overwrites */
+function smvrpApplyEra(refId,era){
+ if(!era)return false;
+ var row=refById(refId);
+ if(!row||row[3]||crEraState()[refId])return false;
+ crEraState()[refId]=String(era).trim();
+ return true;
 }
 
 </script>

@@ -414,7 +414,7 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 :root{
  --crcw:158px;--crcwt:124px;        /* one card width, every shelf */
  --crch:276px;        /* visual card height */
- --crcht:168px;       /* compact card height */
+ --crcht:190px;       /* compact card height */
  --crpad:10px;
 }
 /* --- shared shell --- */
@@ -469,8 +469,18 @@ nav button.grp.on{color:var(--bud)}nav button.grp.on .ic svg{filter:drop-shadow(
 .crcard.sel{border-color:var(--bud)}
 /* --- a slightly wider card where the screen allows, still uniform --- */
 @media (min-width:430px){ :root{--crcw:172px;--crcwt:134px} }
-@media (min-width:560px){ :root{--crcw:186px;--crcwt:146px;--crch:292px;--crcht:176px} }
+@media (min-width:560px){ :root{--crcw:186px;--crcwt:146px;--crch:292px;--crcht:198px} }
 
+
+/* p26 */
+.crgctl{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 6px}
+.crgctl .btn{min-height:44px;padding:0 13px;font-size:12px;letter-spacing:.02em}
+.crgctl .crgclr{border-color:rgba(184,57,43,.55);color:#e08a7e}
+.crpick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.crpk{width:72px;height:72px;min-width:44px;min-height:44px;padding:0;border-radius:9px;overflow:hidden;
+ border:2px solid rgba(255,255,255,.16);background:var(--panel-2);cursor:pointer}
+.crpk.on{border-color:var(--bud)}
+.crpk img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -17963,8 +17973,6 @@ function crSourcesHTML(id){
   '<label class="fld">Race</label><select onchange="refSetRace(&quot;'+id+'&quot;,this.value);crSheet(&quot;'+id+'&quot;)">'+
    REF_RACE_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(refRace(id)===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>'+
   refLinksHTML(id)+
-  '<label class="fld">Upload your own image</label>'+refExampleHTML(id)+
-  '<label class="crsw"><input type="checkbox" id="crPortraitOK-'+id+'"> Allow a portrait as this card\'s image (manual override only)</label>'+
   '<div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px">'+
    '<button class="btn sm" style="border-color:#B8392B;color:#e08a7e" onclick="refDelete(&quot;'+id+'&quot;);crPaint()">delete '+esc(refById(id)[1])+'</button></div>'+
   '</div></details>';
@@ -18975,6 +18983,7 @@ function crGalleryHTML(id){
  var r=refById(id);if(!r)return "";
  var g=crGal(id),im=crImgNow(r),cleared=crCleared(id),nrej=crImgRejectCount(id),H=[];
  H.push('<div class="rlab">Reference gallery</div>');
+ H.push(crGalControlsHTML(id));
  if(cleared){
   H.push('<div class="crfacts" style="color:#e0b46a">This card is cleared. '+
    (nrej?(nrej+' image'+(nrej===1?' has':'s have')+' been rejected and will not come back. '):"")+
@@ -18998,13 +19007,7 @@ function crGalleryHTML(id){
    return '<a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join("")+'</div>');
  H.push('<div class="crfacts">Where a work cannot be embedded under a permitted licence it is linked, never copied. '+
   'Everything here is historical study material and is never an approved S&amp;M production asset or a Style Lock target.</div>');
- H.push('<div class="rbtns">'+
-  (cleared
-   ?('<button class="btn green sm" onclick="crImgAllow(&quot;'+id+'&quot;,false).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})">look again (keeps rejections)</button>'+
-     (nrej?('<button class="btn ghost sm" onclick="crImgAllow(&quot;'+id+'&quot;,true).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})">look again, forget the '+nrej+' rejected</button>'):""))
-   :('<button class="btn ghost sm" onclick="crImgResolve(&quot;'+id+'&quot;,1).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})">look up images</button>'+
-     '<button class="btn ghost sm" onclick="crImgForget(&quot;'+id+'&quot;);crSheet(&quot;'+id+'&quot;)">clear this card</button>'))+
-  '</div>');
+ H.push(refExampleHTML(id));
  return H.join("");
 }
 /* reopening a profile must not re-fetch a card you cleared */
@@ -19180,6 +19183,96 @@ function crShelvesHTML(rows){
    '<div class="crstrip'+(crDense(g)?" dense":"")+'">'+shown.map(function(r){return crCard(r);}).join("")+'</div></div>');
  });
  return out.join("")||'<div class="card"><div class="hint">Nothing matches that.</div></div>';
+}
+
+/* ====================== p26 - gallery controls ====================== */
+/* ============ v11.60 - accessible manual image management ==================
+   Lifts every image control out of the collapsed Sources & Attribution block
+   and into the visible Reference gallery, for EVERY creator regardless of
+   discipline. Reuses crImgFromUpload / crGalAdd / crImgPut / crImgForget /
+   resizeImage - no second image system, no second store.                   */
+
+function crPickState(){var C=croState();C.pick=C.pick||"";return C;}
+
+/* one hidden input, created once, reused for every upload */
+function crGalInput(){
+ var el=document.getElementById("crGalFile");
+ if(!el){
+  el=document.createElement("input");
+  el.type="file";el.accept="image/*";el.id="crGalFile";
+  el.style.cssText="position:fixed;left:-9999px;width:1px;height:1px";
+  document.body.appendChild(el);
+ }
+ return el;
+}
+
+/* toDisplay: 1 = becomes the card image, 0 = gallery only */
+function crGalUpload(id,toDisplay){
+ var inp=crGalInput();
+ inp.value="";
+ inp.onchange=function(){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  (async function(){
+   var src="";
+   try{src=await resizeImage(f,1400,.86);}catch(e){src="";}
+   if(!src){toast("That image could not be read.");return;}
+   var desc=(f.name||"founder image").replace(/\.[^.]+$/,"").slice(0,60);
+   if(toDisplay){
+    crImgFromUpload(id,src,desc,"original","");   /* adds + makes primary + repaints */
+   }else{
+    crGalAdd(id,{kind:"artwork",url:src,thumb:src,title:desc,
+     author:"founder import",license:CRIMG_LIC_LABEL.owned,tier:"owned",
+     study:0,page:"",source:"founder",manual:1,ts:Date.now()});
+    save();
+   }
+   crPaint();crSheet(id);
+   toast(toDisplay?"Display image set.":"Added to the gallery.");
+  })();
+  inp.onchange=null;inp.value="";
+ };
+ inp.click();
+}
+
+/* change display image: pick from the gallery, or upload when it is empty */
+function crGalChoose(id){
+ var g=crGal(id);
+ if(!g.length){crGalUpload(id,1);return;}
+ var C=crPickState();
+ C.pick=(C.pick===id)?"":id;
+ crSheet(id);
+}
+
+/* the visible control row - shown on every profile, every discipline */
+function crGalControlsHTML(id){
+ var r=refById(id);if(!r)return "";
+ var g=crGal(id),has=crHasImage(r),cleared=crCleared(id),nrej=crImgRejectCount(id);
+ var q=function(f){return 'onclick="'+f+'"';};
+ var H=['<div class="crgctl">'];
+ H.push('<button class="btn green sm" '+q('crGalUpload(&quot;'+id+'&quot;,1)')+'>upload image</button>');
+ H.push('<button class="btn ghost sm" '+q('crGalUpload(&quot;'+id+'&quot;,0)')+'>add to gallery</button>');
+ H.push('<button class="btn ghost sm" '+q('crGalChoose(&quot;'+id+'&quot;)')+'>change display image</button>');
+ if(cleared){
+  H.push('<button class="btn ghost sm" '+q('crImgAllow(&quot;'+id+'&quot;,false).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})')+'>look up images</button>');
+  if(nrej)H.push('<button class="btn ghost sm" '+q('crImgAllow(&quot;'+id+'&quot;,true).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})')+'>forget the '+nrej+' rejected</button>');
+ }else{
+  H.push('<button class="btn ghost sm" '+q('crImgResolve(&quot;'+id+'&quot;,1).then(function(){crPaint();crSheet(&quot;'+id+'&quot;)})')+'>look up images</button>');
+ }
+ H.push('<button class="btn ghost sm crgclr" '+q('crImgForget(&quot;'+id+'&quot;);crSheet(&quot;'+id+'&quot;)')+'>clear this card</button>');
+ H.push('</div>');
+ H.push('<div class="crfacts">'+
+  (has?'This creator shows a <b>visual card</b>. Clear it, or delete its primary image, and the card returns to the <b>compact text template</b> on its own.'
+     :'This creator shows a <b>compact text card</b>. Assign a display image and the card becomes a <b>visual card</b> on its own.')+
+  ' Upload works for every creator, comedians and writers included.</div>');
+ /* the chooser strip */
+ if(crPickState().pick===id&&g.length){
+  H.push('<div class="rlab">Choose the display image</div><div class="crpick">'+
+   g.map(function(it,i){
+    var on=crImgNow(r).url===it.url;
+    return '<button class="crpk'+(on?" on":"")+'" onclick="croState().pick=&quot;&quot;;crGalPrimary(&quot;'+id+'&quot;,'+i+')" title="'+esc(it.title)+'">'+
+     '<img loading="lazy" src="'+esc(it.thumb)+'" alt="'+esc(it.title)+'"></button>';
+   }).join("")+'</div>');
+ }
+ return H.join("");
 }
 
 </script>
